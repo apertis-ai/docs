@@ -333,6 +333,9 @@ Enable 2FA on your Apertis account:
 2. Enable **Two-Factor Authentication**
 3. Use an authenticator app (Google Authenticator, Authy)
 4. Save backup codes securely
+5. After you sign in with a backup code, Apertis tells you how many are left. **Account Settings → Security** shows the same count, and you can regenerate the codes there when they run out
+
+If too many wrong password confirmations lock a security change, the notice names the way out: reset your password for a password change, or sign in again for two-factor.
 
 ## Network Security
 
