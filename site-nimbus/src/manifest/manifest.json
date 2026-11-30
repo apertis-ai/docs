@@ -1599,9 +1599,9 @@
       },
       "markdown": {
         "path": "/security/best-practices.md",
-        "sha256": "eb093e0f006e7dcf1afe5fd2dfd98a399864ebaa1754d7ab58fedfc5fc7f724a"
+        "sha256": "5d42037233c92d3ff830dba7f4243ca64417ed6c0cbca9a1626f41f28f766024"
       },
-      "contentSha256": "eb093e0f006e7dcf1afe5fd2dfd98a399864ebaa1754d7ab58fedfc5fc7f724a"
+      "contentSha256": "5d42037233c92d3ff830dba7f4243ca64417ed6c0cbca9a1626f41f28f766024"
     },
     {
       "id": "default:stimachat",
