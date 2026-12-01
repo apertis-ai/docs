@@ -225,7 +225,7 @@ Search for the latest research papers or academic information:
 
 - **Search costs**: Absorbed by the platform, no additional charge to users
 - **Model costs**: Only the final response token usage is counted
-- **Query generation**: Internal query generation is not counted against user quota
+- **Query generation**: Internal query generation is not charged to your credits
 
 <aside class="admonition admonition-tip">
 <p class="admonition-title">Token Usage</p>

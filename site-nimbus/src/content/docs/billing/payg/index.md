@@ -240,7 +240,7 @@ Team accounts share a common balance:
 Control spending per team member:
 
 1. Create separate API keys for each member
-2. Set quota limits on each key
+2. Set credit limits on each key
 3. Monitor usage per key
 
 ## Cost Optimization
@@ -349,6 +349,6 @@ No minimum balance is required, but we recommend maintaining at least $5 for uni
 ## Related Topics
 
 - [Subscription Plans](/billing/subscription-plans) - Compare with subscriptions
-- [Quota Management](/billing/quota-management) - Understanding quota
+- [Credits and Usage Limits](/billing/quota-management) - Understanding credits
 - [Rate Limits](/billing/rate-limits) - Request limits
 - [API Keys](/authentication/api-keys) - Key management

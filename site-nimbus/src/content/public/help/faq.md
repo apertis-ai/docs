@@ -71,7 +71,7 @@ There's no strict limit. You can create multiple keys for different:
 ### Can I share my API key?
 
 We recommend creating separate keys for each user or application. This allows:
-- Individual quota tracking
+- Individual credit tracking
 - Easy revocation if compromised
 - Better security audit trails
 
@@ -106,7 +106,7 @@ Cost = (Input Tokens × Input Rate) + (Output Tokens × Output Rate)
 
 Different models have different rates. [View current pricing →](https://apertis.ai/models)
 
-### What happens when I run out of quota?
+### What happens when I run out of credits or allowance?
 
 - **Subscription**: Enable PAYG fallback to continue, or wait for cycle reset
 - **PAYG**: Add funds to continue
@@ -313,7 +313,7 @@ Yes, you can set IP whitelists for each API key in the dashboard.
 
 ### I'm getting 402 Payment Required
 
-- Your quota is exhausted
+- Your credits or subscription allowance are exhausted
 - Add funds (PAYG) or wait for cycle reset (subscription)
 - Enable PAYG fallback for subscriptions
 

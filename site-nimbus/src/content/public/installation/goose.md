@@ -109,7 +109,7 @@ Once configured, Goose can assist with:
 
 - Check your network connection
 - Verify firewall settings allow connections
-- Ensure the API key is valid and has sufficient quota
+- Ensure the API key is valid and has sufficient credits
 
 ## Related Resources
 

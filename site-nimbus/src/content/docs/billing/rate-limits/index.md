@@ -61,7 +61,7 @@ Model name variants are unified into a single bucket — for example, `claude-op
 <aside class="admonition admonition-tip">
 <p class="admonition-title">Tip</p>
 
-Requests that are rate-limited return HTTP 429 immediately and **do not consume any quota or credits**. The request never reaches the upstream provider.
+Requests that are rate-limited return HTTP 429 immediately and **do not consume any credits**. The request never reaches the upstream provider.
 
 </aside>
 

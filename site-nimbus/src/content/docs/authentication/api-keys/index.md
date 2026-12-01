@@ -139,15 +139,17 @@ console.log(response.choices[0].message.content);
 
 ## API Key Settings
 
-### Quota Management
+### Credit Limits
 
-Each API key has its own quota allocation:
+Each API key has its own credit allocation, in US dollars:
 
-| Setting             | Description                     |
-| ------------------- | ------------------------------- |
-| **Remaining Quota** | Available balance for API calls |
-| **Used Quota**      | Total amount consumed           |
-| **Unlimited**       | Option to set unlimited quota   |
+| Setting               | Description                     |
+| --------------------- | ------------------------------- |
+| **Remaining credits** | Available balance for API calls |
+| **Used credits**      | Total amount consumed           |
+| **Unlimited**         | Option to set unlimited credits |
+
+In API fields such as `remain_quota` and `used_quota`, the same amounts are in internal units where 1,000,000 = US$1.
 
 ### Model Restrictions
 
@@ -184,13 +186,13 @@ Set an expiration date for temporary or project-specific keys:
 ### Standard API Keys (`sk-apx_`)
 
 - Created manually by users
-- Configurable quota and restrictions
+- Configurable credit limit and restrictions
 - Suitable for development and production use
 
 ### Subscription API Keys (`sk-sub_apx_`)
 
 - Automatically generated for subscription plans
-- Quota synced with subscription cycle
+- Allowance synced with subscription cycle
 - Automatically reset when billing cycle renews
 
 ### Organization API Keys (`sk-org_apx_`)
@@ -324,15 +326,15 @@ For organization access rules, see [Organizations, Members, Projects, Groups, an
 3. **Rotate keys regularly** - Create new keys periodically and deprecate old ones
 
 4. **Use separate keys for different environments**
-   - Development key with limited quota
+   - Development key with a limited credit limit
    - Production key with appropriate restrictions
 
 5. **Enable IP whitelisting** for production keys when possible
 
-### Quota Management Tips
+### Credit Management Tips
 
 - Monitor your usage regularly in the dashboard
-- Set up alerts for low quota warnings
+- Set up alerts for low-credit warnings
 - Use model restrictions to prevent unexpected costs
 - Consider using subscription plans for predictable budgeting
 
@@ -342,10 +344,10 @@ You can create multiple API keys for different purposes:
 
 | Use Case                | Recommended Settings                        |
 | ----------------------- | ------------------------------------------- |
-| Development             | Low quota, all models, no IP restriction    |
-| Production              | Higher quota, specific models, IP whitelist |
-| Testing                 | Limited quota, expiration date set          |
-| Third-party Integration | Minimal quota, specific models only         |
+| Development             | Low credit limit, all models, no IP restriction |
+| Production              | Higher credit limit, specific models, IP whitelist |
+| Testing                 | Limited credit limit, expiration date set   |
+| Third-party Integration | Minimal credit limit, specific models only  |
 
 ## Revoking API Keys
 
@@ -381,10 +383,10 @@ Organization API key rows also provide quick actions:
 | `401 Unauthorized`      | Invalid or missing API key       | Check key is correct and included in header |
 | `403 Forbidden`         | Key doesn't have access to model | Check model restrictions on your key        |
 | `429 Too Many Requests` | Rate limit exceeded              | Reduce request frequency or upgrade plan    |
-| `402 Payment Required`  | Quota exhausted                  | Add more quota or enable PAYG fallback      |
+| `402 Payment Required`  | Credits exhausted                | Add more credits or enable PAYG fallback    |
 
 ## Related Topics
 
-- [Subscription Plans](/billing/subscription-plans) - Learn about quota and billing
+- [Subscription Plans](/billing/subscription-plans) - Learn about plan allowances and billing
 - [Rate Limits](/billing/rate-limits) - Understand request limits
 - [Error Codes](/help/error-codes) - Complete error reference

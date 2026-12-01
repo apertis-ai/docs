@@ -99,10 +99,10 @@ Grant minimum necessary permissions:
 
 | Use Case | Recommended Settings |
 |----------|---------------------|
-| Development | Low quota, all models |
-| Testing | Limited quota, test models only |
-| Production | Appropriate quota, specific models |
-| Third-party | Minimal quota, restricted models |
+| Development | Low credit limit, all models |
+| Testing | Limited credit limit, test models only |
+| Production | Appropriate credit limit, specific models |
+| Third-party | Minimal credit limit, restricted models |
 
 ### Model Restrictions
 

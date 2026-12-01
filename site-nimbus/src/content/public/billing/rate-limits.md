@@ -56,7 +56,7 @@ Model name variants are unified into a single bucket — for example, `claude-op
 
 > **Tip**
 >
-> Requests that are rate-limited return HTTP 429 immediately and **do not consume any quota or credits**. The request never reaches the upstream provider.
+> Requests that are rate-limited return HTTP 429 immediately and **do not consume any credits**. The request never reaches the upstream provider.
 
 ### Effective Rate Limit
 

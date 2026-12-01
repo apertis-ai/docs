@@ -30,7 +30,7 @@ All API errors follow this structure:
 | 200 | Success | Request completed |
 | 400 | Bad Request | Fix request parameters |
 | 401 | Unauthorized | Check API key |
-| 402 | Payment Required | Add quota/funds |
+| 402 | Payment Required | Add credits |
 | 403 | Forbidden | Check permissions |
 | 404 | Not Found | Check endpoint/model |
 | 429 | Too Many Requests | Reduce request rate |
@@ -114,7 +114,7 @@ Create a new API key or extend the expiration date.
 ```
 
 **Causes:**
-- API key quota exhausted
+- API key credits exhausted
 - Account balance depleted
 - Subscription quota used up
 
@@ -122,7 +122,7 @@ Create a new API key or extend the expiration date.
 1. Top up account balance
 2. Enable PAYG fallback (for subscriptions)
 3. Upgrade subscription plan
-4. Wait for quota reset (subscription)
+4. Wait for the allowance reset (subscription)
 
 ### `insufficient_balance`
 

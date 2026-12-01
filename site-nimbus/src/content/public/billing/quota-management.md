@@ -1,26 +1,26 @@
-# Quota Management
+# Credits and Usage Limits
 
-Understanding how quota works is essential for managing your API usage and costs effectively. This guide explains the quota system in detail.
+Understanding how credits work is essential for managing your API usage and costs effectively. This guide explains how credits, key limits and subscription allowances are counted. (This page keeps its original address, `quota-management`, so existing links still work.)
 
-## Quota Overview
+## Credits Overview
 
-Quota represents your available API usage credits. Every API request consumes quota based on token usage and model pricing.
+Credits are your available API usage balance, shown in US dollars. Every API request uses credits based on token usage and model pricing. Some API fields and CSV columns carry the same amount in internal units called `quota`, where 1,000,000 = US$1.
 
 ```
-Request → Token Count → Model Multiplier → Quota Consumed
+Request → Token Count → Model Multiplier → Credits Used
 ```
 
-## Types of Quota
+## Types of Limits
 
-### 1. API Key Quota
+### 1. API Key Credits
 
-Each API key has its own quota allocation:
+Each API key has its own credit allocation, in US dollars:
 
 | Setting | Description |
 |---------|-------------|
-| **Remaining Quota** | Available credits for this key |
-| **Used Quota** | Total consumed by this key |
-| **Unlimited** | No quota limit (uses account balance) |
+| **Remaining credits** | Available credits for this key |
+| **Used credits** | Total consumed by this key |
+| **Unlimited** | No credit limit on the key (uses account balance) |
 
 ### 2. Subscription Quota
 
@@ -41,7 +41,7 @@ Your account balance for Pay-As-You-Go (PAYG) usage:
 | **Balance** | Current available funds |
 | **Used** | Total spent on PAYG |
 
-## Quota Calculation
+## Usage Calculation
 
 ### Subscription Quota — Per-Request Billing
 
@@ -65,20 +65,20 @@ Cost = (Input Tokens × Input Rate) + (Output Tokens × Output Rate)
 
 For current model rates and pricing, visit the [Subscribe page](https://apertis.ai/subscribe).
 
-## Monitoring Quota Usage
+## Monitoring Credit Usage
 
 ### Dashboard Overview
 
-View your quota status in the dashboard:
+View your credit status in the dashboard:
 
 1. **Account Overview** - Total balance and usage
-2. **API Keys** - Per-key quota status
+2. **API Keys** - Per-key credit status
 3. **Subscription** - Cycle quota remaining
 4. **Usage History** - Detailed consumption logs
 
 ### API Endpoints
 
-Check quota programmatically:
+Check credits programmatically:
 
 ```python
 import requests
@@ -92,7 +92,7 @@ credits = response.json()
 payg = credits["payg"]
 
 if payg["token_is_unlimited"]:
-    print("Token quota: unlimited")
+    print("Token credits: unlimited")
 else:
     print(f"Remaining token credits: ${payg['token_remaining']:.2f}")
     print(f"Used token credits: ${payg['token_used']:.2f}")
@@ -116,7 +116,7 @@ API responses include usage information:
 }
 ```
 
-## Managing Quota Effectively
+## Managing Credits Effectively
 
 ### 1. Choose the Right Model
 
@@ -185,23 +185,23 @@ prompt_hash = hashlib.md5(prompt.encode()).hexdigest()
 response = get_cached_response(prompt_hash, "gpt-5.5")
 ```
 
-### 5. Set Quota Limits
+### 5. Set Credit Limits
 
-Configure API key quota limits to prevent overspending:
+Configure API key credit limits to prevent overspending:
 
 1. Go to **API Keys** in dashboard
 2. Edit the key
-3. Set **Quota Limit**
+3. Set the key's credit limit
 4. Save changes
 
-## Quota Alerts
+## Low-Credit Alerts
 
 ### Setting Up Alerts
 
-Configure alerts to be notified when quota is low:
+Configure alerts to be notified when credits are low:
 
 1. Navigate to **Settings** → **Notifications**
-2. Enable **Low Quota Warning**
+2. Enable **Low Credit Warning**
 3. Set threshold percentage (e.g., 20%)
 4. Choose notification method (email)
 
@@ -213,14 +213,14 @@ Configure alerts to be notified when quota is low:
 | Critical | 10% remaining | Top-up soon |
 | Exhausted | 0% remaining | Requests will fail |
 
-## Quota Exhaustion
+## When Credits Run Out
 
 ### What Happens
 
-When quota is exhausted:
+When credits or the subscription allowance are used up:
 
-1. **API Key Quota**: Requests return `402 Payment Required`
-2. **Subscription Quota**: Falls back to PAYG per-token billing (if enabled), otherwise returns `402`
+1. **API Key Credits**: Requests return `402 Payment Required`
+2. **Subscription Quota** (plan allowance): Falls back to PAYG per-token billing (if enabled), otherwise returns `402`
 3. **Account Balance**: All requests fail with `402`
 
 ### Error Response
@@ -239,11 +239,11 @@ When quota is exhausted:
 
 | Situation | Solution |
 |-----------|----------|
-| API key exhausted | Increase key quota or create new key |
+| API key exhausted | Increase the key's credit limit or create a new key |
 | Subscription exhausted | Enable PAYG fallback |
 | Balance exhausted | Add funds to account |
 
-## Quota Reset
+## Resets
 
 ### Subscription Quota Reset
 
@@ -263,9 +263,9 @@ Next Cycle (Feb 1)       → Full Quota Restored
 >
 > Unused quota does not roll over to the next cycle.
 
-### Manual Quota Reset (Admin)
+### Manual Reset (Admin)
 
-Account administrators can reset quota for:
+Account administrators can reset usage for:
 - Individual API keys
 - Subscription cycles
 - User accounts
@@ -318,7 +318,7 @@ The usage export writes one row per model per UTC day for the selected range, up
 | `model_name` | Display name of the model |
 | `provider` | Model provider |
 | `requests` | Charged requests |
-| `quota` | Quota charged (1,000,000 quota = 1 USD) |
+| `quota` | Amount charged in internal units (1,000,000 = US$1). Use `spend_usd` for US dollars |
 | `spend_usd` | Amount charged in USD |
 | `prompt_tokens` | Input tokens |
 | `completion_tokens` | Output tokens |
@@ -390,7 +390,7 @@ The file holds your requests, newest first, up to 10,000 rows. When the range ha
 | `cache_creation_5m_tokens` | Input tokens written to the 5-minute prompt cache |
 | `cache_creation_1h_tokens` | Input tokens written to the 1-hour prompt cache |
 | `reasoning_tokens` | Reasoning tokens. Blank when not counted |
-| `quota` | Quota charged (1,000,000 quota = 1 USD) |
+| `quota` | Amount charged in internal units (1,000,000 = US$1). Use `cost_usd` for US dollars |
 | `cost_usd` | Cost in USD |
 | `charged_to_balance` | Whether the cost was charged to your credits |
 | `is_stream` | Whether the request was streamed. Blank when not recorded |
@@ -419,13 +419,13 @@ Errors answer with `"success": false`, a `message`, and for the cases below an `
 |--------|-------------|
 | Total Requests | Number of API calls |
 | Total Tokens | Tokens consumed |
-| Total Cost | Quota/money spent |
+| Total Cost | Credits spent |
 | Average Latency | Response time |
 | Error Rate | Failed requests percentage |
 
 ## Related Topics
 
-- [Subscription Plans](/billing/subscription-plans) - Plan quotas and features
+- [Subscription Plans](/billing/subscription-plans) - Plan allowances and features
 - [Rate Limits](/billing/rate-limits) - Request rate limits
 - [PAYG](/billing/payg) - Pay-As-You-Go billing
 - [API Keys](/authentication/api-keys) - Key management
