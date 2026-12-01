@@ -240,9 +240,9 @@
     "readingMinutes": 6
   },
   "default:billing/payg": {
-    "updated": "2026-12-01T15:52:33+08:00",
-    "sourceSha256": "207127420e6ca668850b9b6073128e208f7223bf228682e6bc89a290f3a255c6",
-    "readingMinutes": 6
+    "updated": "2026-12-02T00:53:21+08:00",
+    "sourceSha256": "7b99c5a4992a79968da8aef5d5be9d646feae78a3614eb13823ceb7afb113dab",
+    "readingMinutes": 7
   },
   "default:billing/balance-alerts-and-webhooks": {
     "updated": "2026-12-01T15:49:49+08:00",
@@ -250,9 +250,9 @@
     "readingMinutes": 5
   },
   "default:billing/payment-methods": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "567f6c4f84fddeea8df220cf3ebe72271197f275bb082a34117d74513bb02f8c",
-    "readingMinutes": 6
+    "updated": "2026-12-02T00:53:21+08:00",
+    "sourceSha256": "630b3e3b2f5f83727316cf9eeea6f3effabd7e3ae085a7ab739134a604bd0d15",
+    "readingMinutes": 7
   },
   "default:billing/quota-management": {
     "updated": "2026-12-01T15:52:33+08:00",
@@ -310,8 +310,8 @@
     "readingMinutes": 4
   },
   "default:help/faq": {
-    "updated": "2026-12-01T15:52:33+08:00",
-    "sourceSha256": "6995f9e64fea5a1ae4be8942ae0a1cf2a5a4507dc80706f311794926563c4589",
+    "updated": "2026-12-02T00:53:21+08:00",
+    "sourceSha256": "58b425c6a37fae9ca36c9dd7f210943a53b572d710c2210c18995612a969a570",
     "readingMinutes": 7
   },
   "default:help/ideas": {
