@@ -166,6 +166,24 @@ test('every method but POST is 405 with Allow: POST', async () => {
   }
 });
 
+test('a browser GET gets the HTML explainer; MCP-style non-POST requests keep the 405', async () => {
+  const get = (headers: Record<string, string>, method = 'GET') => handleMcp(new Request('https://docs.apertis.ai/mcp', { method, headers }), async () => corpus);
+  const html = await get({ accept: 'text/html,application/xhtml+xml,*/*;q=0.8' });
+  assert.equal(html.status, 200);
+  assert.equal(html.headers.get('content-type'), 'text/html; charset=utf-8');
+  assert.equal(html.headers.get('cache-control'), 'public, max-age=300');
+  assert.equal(html.headers.get('vary'), 'accept');
+  const body = await html.text();
+  assert.match(body, /search_docs/);
+  assert.match(body, /get_page/);
+  for (const [headers, method] of [[{ accept: 'text/event-stream' }, 'GET'], [{ accept: 'text/html, text/event-stream' }, 'GET'], [{}, 'GET'], [{ accept: 'text/html' }, 'DELETE'], [{ accept: 'text/html' }, 'HEAD']] as const) {
+    const res = await get({ ...headers }, method);
+    assert.equal(res.status, 405, `${method} ${JSON.stringify(headers)}`);
+    assert.equal(res.headers.get('allow'), 'POST');
+    assert.equal(res.headers.get('vary'), 'accept');
+  }
+});
+
 test('a corpus that cannot load is a JSON-RPC internal error', async () => {
   const res = await handleMcp(new Request('https://docs.apertis.ai/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_page', arguments: { url: '/intro' } } }) }),
     async () => { throw new Error('assets down'); });
