@@ -22,15 +22,15 @@ Each API key has its own credit allocation, in US dollars:
 | **Used credits** | Total consumed by this key |
 | **Unlimited** | No credit limit on the key (uses account balance) |
 
-### 2. Subscription Quota
+### 2. Subscription Allowance
 
-Subscription plans include monthly quota that resets each billing cycle:
+Subscription plans include a monthly allowance, counted in request units (not US dollars), that resets each billing cycle. The API reports it in the `cycle_quota_*` fields:
 
 | Component | Description |
 |-----------|-------------|
-| **Cycle Limit** | Total quota for current cycle |
-| **Cycle Used** | Quota consumed this cycle |
-| **Reset Date** | When quota resets to full |
+| **Cycle Limit** | Plan allowance for the current cycle |
+| **Cycle Used** | Allowance used this cycle |
+| **Reset Date** | When the allowance resets to full |
 
 ### 3. Account Balance
 
@@ -43,15 +43,15 @@ Your account balance for Pay-As-You-Go (PAYG) usage:
 
 ## Usage Calculation
 
-### Subscription Quota — Per-Request Billing
+### Subscription Allowance — Per-Request Billing
 
-Subscription plans use a **per-request** billing model. Each API request consumes a fixed amount of quota based on the model's multiplier rate:
+Subscription plans use a **per-request** billing model. Each API request consumes a fixed number of allowance units based on the model's multiplier rate:
 
 ```
-Quota Consumed per Request = Model Rate (fixed multiplier)
+Allowance Used per Request = Model Rate (fixed multiplier)
 ```
 
-This is independent of token usage — a short response and a long response cost the same quota for the same model. Different plans offer different rates for the same model — higher-tier plans have lower multipliers, giving you more requests per quota.
+This is independent of token usage — a short response and a long response cost the same allowance for the same model. Different plans offer different rates for the same model — higher-tier plans have lower multipliers, giving you more requests per unit of allowance.
 
 ### PAYG — Per-Token Billing
 
@@ -73,7 +73,7 @@ View your credit status in the dashboard:
 
 1. **Account Overview** - Total balance and usage
 2. **API Keys** - Per-key credit status
-3. **Subscription** - Cycle quota remaining
+3. **Subscription** - Cycle allowance remaining
 4. **Usage History** - Detailed consumption logs
 
 ### API Endpoints
@@ -99,7 +99,7 @@ else:
 
 if credits["is_subscriber"]:
     subscription = credits["subscription"]
-    print(f"Cycle quota remaining: {subscription['cycle_quota_remaining']}")
+    print(f"Cycle allowance remaining: {subscription['cycle_quota_remaining']}")
 ```
 
 ### Response Headers
@@ -220,7 +220,7 @@ Configure alerts to be notified when credits are low:
 When credits or the subscription allowance are used up:
 
 1. **API Key Credits**: Requests return `402 Payment Required`
-2. **Subscription Quota** (plan allowance): Falls back to PAYG per-token billing (if enabled), otherwise returns `402`
+2. **Subscription Allowance**: Falls back to PAYG per-token billing (if enabled), otherwise returns `402`
 3. **Account Balance**: All requests fail with `402`
 
 ### Error Response
@@ -245,22 +245,22 @@ When credits or the subscription allowance are used up:
 
 ## Resets
 
-### Subscription Quota Reset
+### Subscription Allowance Reset
 
-Subscription quota resets automatically at the start of each billing cycle:
+The subscription allowance resets automatically at the start of each billing cycle:
 
 ```
-Cycle Start (e.g., Jan 1) → Full Quota Available
+Cycle Start (e.g., Jan 1) → Full Allowance Available
                           ↓
                     Use Throughout Month
                           ↓
-Cycle End (e.g., Jan 31) → Unused Quota Expires
+Cycle End (e.g., Jan 31) → Unused Allowance Expires
                           ↓
-Next Cycle (Feb 1)       → Full Quota Restored
+Next Cycle (Feb 1)       → Full Allowance Restored
 ```
 
 :::note
-Unused quota does not roll over to the next cycle.
+Unused allowance does not roll over to the next cycle.
 :::
 
 ### Manual Reset (Admin)

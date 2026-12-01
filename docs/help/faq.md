@@ -83,7 +83,7 @@ We recommend creating separate keys for each user or application. This allows:
 
 Apertis offers two billing models:
 
-1. **Subscription Plans**: Monthly quota with fixed pricing
+1. **Subscription Plans**: Monthly allowance with fixed pricing
 2. **Pay-As-You-Go (PAYG)**: Pay per token used
 
 [Learn more about billing →](../billing/subscription-plans)
@@ -111,9 +111,9 @@ Different models have different rates. [View current pricing →](https://aperti
 - **Subscription**: Enable PAYG fallback to continue, or wait for cycle reset
 - **PAYG**: Add funds to continue
 
-### Do unused quotas roll over?
+### Does an unused allowance roll over?
 
-No, subscription quotas reset at each billing cycle and don't roll over.
+No, the subscription allowance resets at each billing cycle and doesn't roll over.
 
 ### Can I get a refund?
 

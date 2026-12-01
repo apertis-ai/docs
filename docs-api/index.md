@@ -41,7 +41,7 @@ The gateway accepts text generation requests in three formats: Chat Completions,
 - [Video](/api/audio-video/video) - Video generation (not currently available)
 
 ### Utilities
-- [Billing Credits](/api/utilities/billing-credits) - Check remaining credits and subscription quota
+- [Billing Credits](/api/utilities/billing-credits) - Check remaining credits and subscription allowance
 - [Model Performance](/api/utilities/model-performance) - Latency, time to first token and success ratio per model
 - [Request Lookup](/api/utilities/request-lookup) - Cost, tokens and timing of one request made with your key
 

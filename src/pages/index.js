@@ -174,7 +174,7 @@ const features = [
   {
     title: 'Flexible Pricing',
     badge: 'Save up to 50%',
-    description: 'Subscription plans with fixed quota per request, or pay-as-you-go per token.',
+    description: 'Subscription plans with a fixed allowance per request, or pay-as-you-go per token.',
     cta: 'View plans',
     link: '/billing/subscription-plans',
     icon: (
