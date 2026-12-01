@@ -126,8 +126,52 @@ async function callTool(params: Record<string, unknown>, corpus: () => Promise<D
   throw new RpcError(-32602, `Unknown tool: ${String(params.name)}`);
 }
 
+const BROWSER_PAGE = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apertis docs MCP server</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:680px;margin:2rem auto;padding:0 1rem;background:#fff;color:#1a1a1a}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+pre{background:#f2f2f2;padding:.75rem 1rem;border-radius:6px;overflow-x:auto}
+a{color:#0b5fd1}
+@media (prefers-color-scheme:dark){body{background:#111;color:#e8e8e8}pre{background:#1e1e1e}a{color:#6ea8fe}}
+</style>
+</head>
+<body>
+<h1>Apertis docs MCP server</h1>
+<p>This URL is an MCP server (Streamable HTTP) that your coding agent can use to search and read the Apertis docs.</p>
+<h2>Tools</h2>
+<ul>
+<li><code>search_docs</code>: search the docs and get matching pages with titles, URLs and snippets.</li>
+<li><code>get_page</code>: read the full Markdown of one docs page by URL.</li>
+</ul>
+<h2>Setup</h2>
+<p>Claude Code:</p>
+<pre>claude mcp add --transport http apertis-docs https://docs.apertis.ai/mcp</pre>
+<p>Other clients (JSON config):</p>
+<pre>{"mcpServers":{"apertis-docs":{"url":"https://docs.apertis.ai/mcp"}}}</pre>
+<h2>Links</h2>
+<ul>
+<li><a href="/llms.txt">/llms.txt</a></li>
+<li><a href="/llms-full.txt">/llms-full.txt</a></li>
+<li><a href="/">Docs home</a></li>
+</ul>
+</body>
+</html>
+`;
+
 export async function handleMcp(request: Request, corpus: () => Promise<DocsCorpus>): Promise<Response> {
-  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } });
+  if (request.method !== 'POST') {
+    const accept = (request.headers.get('accept') ?? '').toLowerCase();
+    if (request.method === 'GET' && accept.includes('text/html') && !accept.includes('text/event-stream')) {
+      return new Response(BROWSER_PAGE, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', vary: 'accept' } });
+    }
+    return new Response(null, { status: 405, headers: { allow: 'POST', vary: 'accept' } });
+  }
   const version = request.headers.get('mcp-protocol-version');
   if (version && !PROTOCOL_VERSIONS.includes(version)) return failure(400, null, -32600, `Unsupported MCP-Protocol-Version ${version}`);
   let msg: unknown;
