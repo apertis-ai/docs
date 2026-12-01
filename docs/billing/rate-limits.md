@@ -55,7 +55,7 @@ Model name variants are unified into a single bucket — for example, `claude-op
 | **PAYG** | 500 |
 
 :::tip
-Requests that are rate-limited return HTTP 429 immediately and **do not consume any quota or credits**. The request never reaches the upstream provider.
+Requests that are rate-limited return HTTP 429 immediately and **do not consume any credits**. The request never reaches the upstream provider.
 :::
 
 ### Effective Rate Limit
@@ -361,5 +361,5 @@ If you suddenly start getting rate limited:
 ## Related Topics
 
 - [API Keys](../authentication/api-keys) - Manage API keys and access
-- [Subscription Plans](./subscription-plans) - Plan limits and quotas
+- [Subscription Plans](./subscription-plans) - Plan limits and allowances
 - [Error Codes](../help/error-codes) - Understanding error responses

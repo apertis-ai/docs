@@ -8,7 +8,7 @@ Apertis offers flexible subscription plans designed to meet different usage need
 
 | Feature | Lite | Pro | Max |
 |---------|------|-----|-----|
-| Monthly Quota | Basic | Standard | Premium |
+| Monthly Allowance | Basic | Standard | Premium |
 | Model Access | Lite + Free models | Pro + Lite + Free models | All models |
 | Priority Support | - | Email | Priority |
 | PAYG Fallback | Optional | Optional | Optional |
@@ -24,52 +24,52 @@ All plans are available with three billing cycle options:
 | **Quarterly** | ~10% savings | Regular usage |
 | **Yearly** | ~20% savings | Long-term commitment |
 
-## Quota System
+## Plan Allowance
 
-### How Quota Works
+### How the Allowance Works
 
-Each subscription includes a monthly quota that resets at the start of each billing cycle:
+Each subscription includes a monthly allowance, counted in request units, that resets at the start of each billing cycle:
 
 ```
-Cycle Start → Use Quota → Cycle End → Quota Reset
+Cycle Start → Use Allowance → Cycle End → Allowance Reset
      ↓                         ↓
-  Full Quota              New Cycle Begins
+  Full Allowance          New Cycle Begins
 ```
 
 ### How Billing Works
 
-Every API request consumes a **fixed amount of quota** based on the model's **multiplier rate** — regardless of how many tokens you use:
+Every API request consumes a **fixed number of allowance units** based on the model's **multiplier rate** — regardless of how many tokens you use:
 
 ```
-Quota Consumed per Request = Model Rate (fixed multiplier)
+Allowance Used per Request = Model Rate (fixed multiplier)
 ```
 
-Each request deducts the model's rate from your monthly allowance — whether the response is 10 tokens or 10,000 tokens. Higher-tier plans offer lower rates, giving you more usage per quota.
+Each request deducts the model's rate from your monthly allowance — whether the response is 10 tokens or 10,000 tokens. Higher-tier plans offer lower rates, giving you more usage per unit of allowance.
 
 > **Tip**
 >
-> This is different from PAYG (Pay-As-You-Go), which charges per token. Subscription billing is simpler: one request = one fixed quota deduction.
+> This is different from PAYG (Pay-As-You-Go), which charges per token. Subscription billing is simpler: one request = one fixed allowance deduction.
 
 ### Free Models
 
-Every plan includes a selection of models that consume **no quota** — typically fast, lightweight models suited to high-volume or everyday tasks. Because this lineup changes over time, we don't list specific models here. See the [Subscribe page](https://apertis.ai/subscribe) for the models currently available free on your plan.
+Every plan includes a selection of models that consume **no allowance** — typically fast, lightweight models suited to high-volume or everyday tasks. Because this lineup changes over time, we don't list specific models here. See the [Subscribe page](https://apertis.ai/subscribe) for the models currently available free on your plan.
 
 ### Model Rates by Plan
 
-Each model has a different rate depending on your plan. Higher-tier plans offer lower rates, giving you more usage per quota. For the full model list and up-to-date rates, see the [Subscribe page](https://apertis.ai/subscribe).
+Each model has a different rate depending on your plan. Higher-tier plans offer lower rates, giving you more usage per unit of allowance. For the full model list and up-to-date rates, see the [Subscribe page](https://apertis.ai/subscribe).
 
 You can also query the current rates programmatically using the [Models API](/api/utilities/models) with your subscription key — the response includes a `multiplier` field for each model.
 
 > **Tip: Coding Tools**
 >
-> When using coding tools such as Claude Code, Roo Code, Cline, Kilo Code, OpenCode, Crush, or Goose, add the `code:` prefix to Claude model IDs (e.g., `code:claude-opus-4-8`). This routes requests through optimized coding channels. The same subscription quota and rates apply. See the [Claude Code guide](/installation/claude-code#coding-model-ids) for details.
+> When using coding tools such as Claude Code, Roo Code, Cline, Kilo Code, OpenCode, Crush, or Goose, add the `code:` prefix to Claude model IDs (e.g., `code:claude-opus-4-8`). This routes requests through optimized coding channels. The same plan allowance and rates apply. See the [Claude Code guide](/installation/claude-code#coding-model-ids) for details.
 
 ### Estimated Uses per Month
 
-You can estimate how many requests you get per month by dividing your plan's quota by the model rate:
+You can estimate how many requests you get per month by dividing your plan's allowance by the model rate:
 
 ```
-Estimated Uses = Monthly Quota ÷ Model Rate
+Estimated Uses = Monthly Allowance ÷ Model Rate
 ```
 
 > **Note**
@@ -80,10 +80,10 @@ Estimated Uses = Monthly Quota ÷ Model Rate
 
 ### What is PAYG Fallback?
 
-When your subscription quota is exhausted, PAYG fallback allows you to continue using the API by charging to your account balance:
+When your subscription allowance is exhausted, PAYG fallback allows you to continue using the API by charging to your account balance:
 
 ```
-Subscription Quota Exhausted → PAYG Kicks In → Continue Using API
+Subscription Allowance Exhausted → PAYG Kicks In → Continue Using API
 ```
 
 ### Configuring PAYG
@@ -101,7 +101,7 @@ Set a spending limit to control costs:
 ```
 Example: Spending Limit = $50/month
 
-If subscription quota runs out:
+If the subscription allowance runs out:
 - PAYG activates
 - Maximum $50 additional spending allowed
 - After $50, requests will be rejected until next cycle
@@ -122,7 +122,7 @@ If subscription quota runs out:
 
 At the start of each billing cycle:
 
-1. Quota is reset to your plan's limit
+1. Allowance is reset to your plan's limit
 2. PAYG spending counter resets to zero
 3. Usage history is preserved for reporting
 
@@ -141,7 +141,7 @@ If a payment fails:
 Access your subscription details via **Settings** → **Subscription** tab ([direct link](https://apertis.ai/setting?tab=subscription)):
 
 - Current plan and billing cycle
-- Quota usage (used / limit)
+- Allowance usage (used / limit)
 - Next billing date
 - Payment history
 
@@ -155,12 +155,12 @@ You can upgrade or downgrade your plan at any time:
 
 **Upgrading:**
 - Takes effect immediately
-- Quota is prorated for the remaining period
-- Additional quota added instantly
+- Allowance is prorated for the remaining period
+- Additional allowance added instantly
 
 **Downgrading:**
 - Takes effect at next billing cycle
-- Current quota remains until cycle ends
+- Current allowance remains until cycle ends
 
 ### Cancelling Subscription
 
@@ -216,8 +216,8 @@ When balance drops below $10 → Automatically charge $50 to your card
 Each subscription comes with a dedicated API token:
 
 - **Format**: `sk-sub-xxxxxxxxxxxx`
-- **Auto-sync**: Quota automatically synced with subscription
-- **Cycle Reset**: Token quota resets with billing cycle
+- **Auto-sync**: Allowance automatically synced with subscription
+- **Cycle Reset**: Token allowance resets with billing cycle
 - **Separate from Regular Tokens**: Managed independently
 
 ### Finding Your Subscription Token
@@ -238,7 +238,7 @@ client = OpenAI(
     base_url="https://api.apertis.ai/v1"
 )
 
-# Quota is tracked against your subscription
+# Allowance is tracked against your subscription
 response = client.chat.completions.create(
     model="claude-sonnet-4-6",
     messages=[{"role": "user", "content": "Hello!"}]
@@ -256,11 +256,11 @@ for model in models:
     print(model.id)
 ```
 
-The `/v1/models` endpoint returns only models included in your current plan, along with extra fields like `multiplier` (quota cost) and `tier` (model origin). See [Models API](/api/utilities/models) for details.
+The `/v1/models` endpoint returns only models included in your current plan, along with extra fields like `multiplier` (allowance cost) and `tier` (model origin). See [Models API](/api/utilities/models) for details.
 
 ## FAQ
 
-### What happens when my quota runs out?
+### What happens when my allowance runs out?
 
 - **With PAYG enabled**: API continues working, charged to your balance
 - **Without PAYG**: API returns `402 Payment Required` error

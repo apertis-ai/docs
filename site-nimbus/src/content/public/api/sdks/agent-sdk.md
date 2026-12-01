@@ -72,7 +72,7 @@ Also available: `getReasoningStream()`, `getToolCallsStream()`, `getToolStream()
 
 ### How `maxCost` measures cost
 
-`maxCost` reads your key's `used_quota_usd` from the usage endpoint after each step and tracks the delta from a pre-run baseline — so it reflects **actual billed spend**, not a pricing-table estimate. If cost can't be measured for a step, the loop stops conservatively rather than risk overspend.
+`maxCost` reads your key's `used_quota_usd` (US dollars) from the usage endpoint after each step and tracks the delta from a pre-run baseline — so it reflects **actual billed spend**, not a pricing-table estimate. If cost can't be measured for a step, the loop stops conservatively rather than risk overspend.
 
 ## Tool approval (human-in-the-loop)
 

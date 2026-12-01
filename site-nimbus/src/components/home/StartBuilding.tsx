@@ -10,7 +10,7 @@ const items = [
   { icon: Code, title: 'API reference', line: 'Chat completions, Messages, streaming and every other endpoint.', href: '/api' },
   { icon: SquareTerminal, title: 'Coding agents', line: 'Connect Claude Code, Cursor, Cline and other coding tools.', href: '/installation/claude-code' },
   { icon: Package, title: 'SDKs', line: 'Point the OpenAI SDK you already use at Apertis.', href: '/installation/scripts' },
-  { icon: CreditCard, title: 'Plans and billing', line: 'Subscription plans with fixed quota, or pay as you go per token.', href: '/billing/subscription-plans' },
+  { icon: CreditCard, title: 'Plans and billing', line: 'Subscription plans with a fixed monthly allowance, or pay as you go per token.', href: '/billing/subscription-plans' },
 ];
 
 export default function StartBuilding() {

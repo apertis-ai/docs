@@ -64,7 +64,7 @@ apertis benchmark gpt-5.4-mini -n 5 --prompt "Summarize the theory of relativity
 apertis benchmark gpt-5.4-mini --json
 ```
 
-Cost is measured from your key's `used_quota_usd` delta over the run — so it reflects real spend rather than a pricing-table estimate. (Best-effort: concurrent use of the same key during a benchmark can inflate it.)
+Cost is measured from your key's `used_quota_usd` (US dollars) delta over the run — so it reflects real spend rather than a pricing-table estimate. (Best-effort: concurrent use of the same key during a benchmark can inflate it.)
 
 ### `apertis config`
 

@@ -4,7 +4,7 @@ title: "Apertis MCP Server"
 
 # Apertis MCP Server
 
-`@apertis/mcp-server` is an [MCP](https://modelcontextprotocol.io) server that lets agents (Claude Code, OpenCode, or any MCP-compatible client) manage your Apertis account and query the API gateway at runtime — list models, check quota, list API keys, ask for task-aware model recommendations, and delegate bulk grunt work to a cheap coworker model.
+`@apertis/mcp-server` is an [MCP](https://modelcontextprotocol.io) server that lets agents (Claude Code, OpenCode, or any MCP-compatible client) manage your Apertis account and query the API gateway at runtime — list models, check credits, list API keys, ask for task-aware model recommendations, and delegate bulk grunt work to a cheap coworker model.
 
 GitHub: [apertis-ai/apertis-mcp](https://github.com/apertis-ai/apertis-mcp) · npm: `@apertis/mcp-server`
 
@@ -65,9 +65,9 @@ Restart your agent and the Apertis tools become available.
 | `list_models` | List available models with optional filtering (free/paid, capability) |
 | `get_model_info` | Get detailed info about a specific model (pricing, context, provider) |
 | `compare_models` | Side-by-side comparison of 2–5 models |
-| `check_quota` | Check account balance, subscription status, remaining quota |
+| `check_quota` | Check account balance, subscription status, remaining credits and allowance |
 | `get_usage_stats` | Usage statistics by model and period (today/week/month) |
-| `list_api_keys` | List API keys with status and quota (masked) |
+| `list_api_keys` | List API keys with status and credit limit (masked) |
 | `suggest_model` | Freeform keyword-based model search over the full catalog |
 | `recommend_model` | Curated Apertis pick for a task type with live pricing |
 | `delegate` | Offload bulk grunt work (file reads, boilerplate, summarization) to a cheap coworker model — keeps your Claude usage limit intact |

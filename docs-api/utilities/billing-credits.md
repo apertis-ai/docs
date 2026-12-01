@@ -6,7 +6,7 @@
 
 ## Check remaining credits
 
-Returns your current billing balance, including PAYG credits (in USD) and subscription cycle quota. Authenticate with any API key — no admin key required.
+Returns your current billing balance, including PAYG credits (in USD) and the subscription cycle allowance. Authenticate with any API key — no admin key required.
 
 :::tip Apertis Exclusive
 Neither OpenAI nor Anthropic offer a programmatic endpoint for checking remaining credits. This is an Apertis-only feature.
@@ -41,7 +41,7 @@ When using a standard API key with no active subscription:
 
 ### Response (PAYG with Unlimited Token)
 
-When the API key has unlimited quota, token-level fields show `"unlimited"` while `account_credits` still reflects the actual account balance:
+When the API key has unlimited credits, token-level fields show `"unlimited"` while `account_credits` still reflects the actual account balance:
 
 ```json
 {
@@ -124,7 +124,7 @@ When the subscription has PAYG overage enabled:
 | `object` | string | Always `"billing_credits"` |
 | `is_subscriber` | boolean | Whether the account has an active subscription |
 | `payg` | object | PAYG credit balance (always present) |
-| `subscription` | object | Subscription quota details (only present when subscribed) |
+| `subscription` | object | Subscription allowance details (only present when subscribed) |
 
 #### `payg` Object — Account Level
 
@@ -137,9 +137,9 @@ When the subscription has PAYG overage enabled:
 | Field | Type | Description |
 |-------|------|-------------|
 | `token_used` | number | Credits consumed by this token in USD |
-| `token_total` | number \| `"unlimited"` | Total credits allocated to this token (remaining + used). `"unlimited"` when token has no quota limit |
-| `token_remaining` | number \| `"unlimited"` | Remaining credits for this token in USD. `"unlimited"` when token has no quota limit |
-| `token_is_unlimited` | boolean | Whether this token has unlimited quota |
+| `token_total` | number \| `"unlimited"` | Total credits allocated to this token (remaining + used). `"unlimited"` when token has no credit limit |
+| `token_remaining` | number \| `"unlimited"` | Remaining credits for this token in USD. `"unlimited"` when token has no credit limit |
+| `token_is_unlimited` | boolean | Whether this token has unlimited credits |
 | `token_monthly_limit_usd` | number | Monthly spending limit for this token in USD (only present if configured) |
 | `token_monthly_used_usd` | number | Spending by this token in current month in USD (only present if limit configured) |
 | `monthly_reset_day` | integer | Day of month when the monthly counter resets (only present if limit configured) |
@@ -150,12 +150,12 @@ When the subscription has PAYG overage enabled:
 |-------|------|-------------|
 | `plan_type` | string | Plan name: `lite`, `pro`, or `max` |
 | `status` | string | Subscription status: `active`, `suspended`, or `cancelled` |
-| `cycle_quota_limit` | integer | Total quota allocation for the current billing cycle |
-| `cycle_quota_used` | integer | Quota consumed in the current cycle |
-| `cycle_quota_remaining` | integer | Remaining quota in the current cycle |
+| `cycle_quota_limit` | integer | Plan allowance for the current billing cycle, in request units (not US dollars) |
+| `cycle_quota_used` | integer | Plan allowance used in the current cycle, in request units |
+| `cycle_quota_remaining` | integer | Plan allowance remaining in the current cycle, in request units |
 | `cycle_start` | string | Current cycle start date (ISO 8601) |
 | `cycle_end` | string | Current cycle end date (ISO 8601) |
-| `payg_fallback_enabled` | boolean | Whether PAYG overage billing is enabled when cycle quota is exhausted |
+| `payg_fallback_enabled` | boolean | Whether PAYG overage billing is enabled when the cycle allowance is exhausted |
 | `payg_spent_usd` | number | PAYG overage spent this cycle in USD (only present when fallback enabled) |
 | `payg_limit_usd` | number | PAYG overage spending limit in USD (only present when fallback enabled and limit set) |
 
@@ -164,7 +164,7 @@ When the subscription has PAYG overage enabled:
 The `payg` section separates **account-level** and **token-level** information:
 
 - **`account_credits`**: The total remaining balance for the user account, shared across all tokens.
-- **`token_*` fields**: Quota specific to the API key used in the request. Each token can have its own quota allocation and limits.
+- **`token_*` fields**: Credits specific to the API key used in the request. Each token can have its own credit allocation and limits.
 
 When a token is set to unlimited (`token_is_unlimited: true`), `token_remaining` and `token_total` return `"unlimited"` since the token itself has no cap — but `account_credits` still shows the real account balance.
 
@@ -190,7 +190,7 @@ else:
 if credits["is_subscriber"]:
     sub = credits["subscription"]
     print(f"Plan: {sub['plan_type']}")
-    print(f"Quota: {sub['cycle_quota_used']}/{sub['cycle_quota_limit']} used")
+    print(f"Allowance: {sub['cycle_quota_used']}/{sub['cycle_quota_limit']} used")
 ```
 
 ### Node.js Example
@@ -213,6 +213,6 @@ if (payg.token_is_unlimited) {
 
 if (credits.is_subscriber) {
   const { plan_type, cycle_quota_used, cycle_quota_limit } = credits.subscription;
-  console.log(`${plan_type}: ${cycle_quota_used}/${cycle_quota_limit} quota used`);
+  console.log(`${plan_type}: ${cycle_quota_used}/${cycle_quota_limit} allowance used`);
 }
 ```

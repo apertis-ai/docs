@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "fa2b753cfe608d1e339249f818b11f96e24a5b3a",
-  "buildId": "fa2b753cfe608d1e339249f818b11f96e24a5b3a.da280683c06f",
+  "sourceSha": "da5e4eeb2ecd83880a5224e0f85c09c8f0a1dcc3",
+  "buildId": "da5e4eeb2ecd83880a5224e0f85c09c8f0a1dcc3.81556fdf1f43",
   "documents": [
     {
       "id": "page:index",
@@ -17,7 +17,7 @@
         "rag": false
       },
       "markdown": null,
-      "contentSha256": "b0f6a2031922ad994d75eac8fe22f1a7d742e7d44834eaa0f535598da4cc533c"
+      "contentSha256": "cf1b6cbfbdd618df33ffa70c19d6eecdd623e174afad74b3b08ff964a1004d64"
     },
     {
       "id": "api:index",
@@ -33,9 +33,9 @@
       },
       "markdown": {
         "path": "/api/index.md",
-        "sha256": "1586296b84387fd25aaa5ab2274a138d6596d3979a77f2eca885719a3745fb32"
+        "sha256": "70f160b727248a997d208ee683a39df43c47570fa9491247ce68134cece9d66b"
       },
-      "contentSha256": "1586296b84387fd25aaa5ab2274a138d6596d3979a77f2eca885719a3745fb32"
+      "contentSha256": "70f160b727248a997d208ee683a39df43c47570fa9491247ce68134cece9d66b"
     },
     {
       "id": "api:audio-video/audio",
@@ -51,9 +51,9 @@
       },
       "markdown": {
         "path": "/api/audio-video/audio.md",
-        "sha256": "670a49b317a74656b3973d30c75f1b96ecdbd413d751f4510bb87f44ba154fc9"
+        "sha256": "b9dab619fc287c9be67846c7466a2343425b86968108a55745d0dfd8126e5e81"
       },
-      "contentSha256": "670a49b317a74656b3973d30c75f1b96ecdbd413d751f4510bb87f44ba154fc9"
+      "contentSha256": "b9dab619fc287c9be67846c7466a2343425b86968108a55745d0dfd8126e5e81"
     },
     {
       "id": "api:audio-video/video",
@@ -141,9 +141,9 @@
       },
       "markdown": {
         "path": "/api/sdks/agent-sdk.md",
-        "sha256": "4b3e2e14b4ed3672daeb1d72bfff5f345b28ba197d23f67d91899d583cfa2f08"
+        "sha256": "4fd99d080ce639c01e971c6dc1f03709c878bbc6ad03f36eefea0cba7e630ed3"
       },
-      "contentSha256": "4b3e2e14b4ed3672daeb1d72bfff5f345b28ba197d23f67d91899d583cfa2f08"
+      "contentSha256": "4fd99d080ce639c01e971c6dc1f03709c878bbc6ad03f36eefea0cba7e630ed3"
     },
     {
       "id": "api:sdks/ai-sdk-provider",
@@ -177,9 +177,9 @@
       },
       "markdown": {
         "path": "/api/sdks/cli.md",
-        "sha256": "e72b0b97ba2e1f43fe2b1dc4449806501858b3dadb5b518520627eeed608ffd3"
+        "sha256": "89b28e879b9415666a9b74401acb5438115d8b173f986a823bc6098a9d2ae39d"
       },
-      "contentSha256": "e72b0b97ba2e1f43fe2b1dc4449806501858b3dadb5b518520627eeed608ffd3"
+      "contentSha256": "89b28e879b9415666a9b74401acb5438115d8b173f986a823bc6098a9d2ae39d"
     },
     {
       "id": "api:sdks/langchain",
@@ -249,9 +249,9 @@
       },
       "markdown": {
         "path": "/api/sdks/mcp-server.md",
-        "sha256": "3700148b20d590144820df1a69bed449d482ee57e0ff3988228802c8591616d4"
+        "sha256": "104fcce029d60a7e33f6fa30a252f01ab616d58fd5c98c52a2fa9bb2fa3c30c3"
       },
-      "contentSha256": "3700148b20d590144820df1a69bed449d482ee57e0ff3988228802c8591616d4"
+      "contentSha256": "104fcce029d60a7e33f6fa30a252f01ab616d58fd5c98c52a2fa9bb2fa3c30c3"
     },
     {
       "id": "api:sdks/python-sdk/index",
@@ -519,9 +519,9 @@
       },
       "markdown": {
         "path": "/api/search/web-search.md",
-        "sha256": "f8d990a57e734d00733a39bba69c3cdcb5de3277329b16cd00dc38a3bca5850b"
+        "sha256": "9f4f120b23db977787bfbf1e6f9d631b7e3dfce55233539500f6e274842dcf9d"
       },
-      "contentSha256": "f8d990a57e734d00733a39bba69c3cdcb5de3277329b16cd00dc38a3bca5850b"
+      "contentSha256": "9f4f120b23db977787bfbf1e6f9d631b7e3dfce55233539500f6e274842dcf9d"
     },
     {
       "id": "api:text-generation/chat-completions",
@@ -591,9 +591,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/prompt-cache.md",
-        "sha256": "06d146f005616997096e8e7a5bc485b42ad8d6dfd305aac3a3b882a4ab57226a"
+        "sha256": "81ace5f9f790a15a8dca11d0643d8158d2cedb7260645bd8c709c546b8e834cb"
       },
-      "contentSha256": "06d146f005616997096e8e7a5bc485b42ad8d6dfd305aac3a3b882a4ab57226a"
+      "contentSha256": "81ace5f9f790a15a8dca11d0643d8158d2cedb7260645bd8c709c546b8e834cb"
     },
     {
       "id": "api:text-generation/responses",
@@ -663,9 +663,9 @@
       },
       "markdown": {
         "path": "/api/utilities/billing-credits.md",
-        "sha256": "36c71868e3e54286f21d0245105bd807139d1807b8588ad4114442c14ff8caf0"
+        "sha256": "846755a45ceeb77876bd79f641d0124300395dc537d2c5c66c288f3657dc251a"
       },
-      "contentSha256": "36c71868e3e54286f21d0245105bd807139d1807b8588ad4114442c14ff8caf0"
+      "contentSha256": "846755a45ceeb77876bd79f641d0124300395dc537d2c5c66c288f3657dc251a"
     },
     {
       "id": "api:utilities/model-performance",
@@ -717,9 +717,9 @@
       },
       "markdown": {
         "path": "/api/utilities/organization-usage-costs.md",
-        "sha256": "e408a8e1f26fb5201aad95c82b7dac21f72ce0757c3e9c05a5648fbe41cb2380"
+        "sha256": "f3840270d57b45fcd104c145420b1941fe0b1ded3328358b68f8ecb86ac56d38"
       },
-      "contentSha256": "e408a8e1f26fb5201aad95c82b7dac21f72ce0757c3e9c05a5648fbe41cb2380"
+      "contentSha256": "f3840270d57b45fcd104c145420b1941fe0b1ded3328358b68f8ecb86ac56d38"
     },
     {
       "id": "api:utilities/fallback-models",
@@ -753,9 +753,9 @@
       },
       "markdown": {
         "path": "/api/utilities/models.md",
-        "sha256": "5b7aab269a9cca9169ec539100f43b70a6305d23f2c1e39f17b99687bbef02b2"
+        "sha256": "4b8bfb7c3214f9fe3966e7231c2e99bb3cf8128e392ace032bc8d605900ccf6f"
       },
-      "contentSha256": "5b7aab269a9cca9169ec539100f43b70a6305d23f2c1e39f17b99687bbef02b2"
+      "contentSha256": "4b8bfb7c3214f9fe3966e7231c2e99bb3cf8128e392ace032bc8d605900ccf6f"
     },
     {
       "id": "api:utilities/recommend",
@@ -861,9 +861,9 @@
       },
       "markdown": {
         "path": "/authentication/api-keys.md",
-        "sha256": "abdcaa5ac89d90cc6d8f625e94555cdefd0d0af13d85f322fb30e738ff49ecd1"
+        "sha256": "1adc6f97aa6198464cb1c8208b28b08a1c805a155c1b1e4146ed002e88cf2f11"
       },
-      "contentSha256": "abdcaa5ac89d90cc6d8f625e94555cdefd0d0af13d85f322fb30e738ff49ecd1"
+      "contentSha256": "1adc6f97aa6198464cb1c8208b28b08a1c805a155c1b1e4146ed002e88cf2f11"
     },
     {
       "id": "default:authentication/organizations",
@@ -897,9 +897,9 @@
       },
       "markdown": {
         "path": "/billing/payg.md",
-        "sha256": "5f827827a6c1dd3972b52374c2222e684c5990f64b7bb8f6100df6fb720a2b84"
+        "sha256": "8845cb8d5773c113e5b6c26ce80dad2a2eb3fbab3f729d9cf07c272307ccd611"
       },
-      "contentSha256": "5f827827a6c1dd3972b52374c2222e684c5990f64b7bb8f6100df6fb720a2b84"
+      "contentSha256": "8845cb8d5773c113e5b6c26ce80dad2a2eb3fbab3f729d9cf07c272307ccd611"
     },
     {
       "id": "default:billing/balance-alerts-and-webhooks",
@@ -915,9 +915,9 @@
       },
       "markdown": {
         "path": "/billing/balance-alerts-and-webhooks.md",
-        "sha256": "9e4206f3f749ea1c47a07ca4e75e3b1a2549f76ee2d5ad3a740755afdfbd218e"
+        "sha256": "f0a8dd69a2fb949dfbdb0170affc4bad618898f674fbd4678ceb9bd7312ddb56"
       },
-      "contentSha256": "9e4206f3f749ea1c47a07ca4e75e3b1a2549f76ee2d5ad3a740755afdfbd218e"
+      "contentSha256": "f0a8dd69a2fb949dfbdb0170affc4bad618898f674fbd4678ceb9bd7312ddb56"
     },
     {
       "id": "default:billing/payment-methods",
@@ -933,16 +933,16 @@
       },
       "markdown": {
         "path": "/billing/payment-methods.md",
-        "sha256": "b1d346feb1247bf562ce01583bb0c2820eb66f3c66d967820a597b6961224ff2"
+        "sha256": "44d60c4dfb35005d652c831395ac3f303050a2548ecfcb797c04b7fa6992a27b"
       },
-      "contentSha256": "b1d346feb1247bf562ce01583bb0c2820eb66f3c66d967820a597b6961224ff2"
+      "contentSha256": "44d60c4dfb35005d652c831395ac3f303050a2548ecfcb797c04b7fa6992a27b"
     },
     {
       "id": "default:billing/quota-management",
       "sourcePath": "docs/billing/quota-management.md",
       "servedPath": "/billing/quota-management/",
       "canonicalUrl": "https://docs.apertis.ai/billing/quota-management",
-      "title": "Quota Management",
+      "title": "Credits and Usage Limits",
       "eligibility": {
         "publish": true,
         "search": true,
@@ -951,9 +951,9 @@
       },
       "markdown": {
         "path": "/billing/quota-management.md",
-        "sha256": "2f5c6803836b158dff90e1ef522f6d119283dff500ed0184dcf86467f065139c"
+        "sha256": "cf91dccb31bf18735acf865decdd63ec31b4ebe28fc995babf193447d13386fb"
       },
-      "contentSha256": "2f5c6803836b158dff90e1ef522f6d119283dff500ed0184dcf86467f065139c"
+      "contentSha256": "cf91dccb31bf18735acf865decdd63ec31b4ebe28fc995babf193447d13386fb"
     },
     {
       "id": "default:billing/rate-limits",
@@ -969,9 +969,9 @@
       },
       "markdown": {
         "path": "/billing/rate-limits.md",
-        "sha256": "9b4bbf444f829eb8a0aa8e0eed54058e14e66f7fb39ca643d3f40a9cd6473452"
+        "sha256": "71d2e2897c8ad0a3a588f276ae34822cef0d2653e4189384387680de6b3284ed"
       },
-      "contentSha256": "9b4bbf444f829eb8a0aa8e0eed54058e14e66f7fb39ca643d3f40a9cd6473452"
+      "contentSha256": "71d2e2897c8ad0a3a588f276ae34822cef0d2653e4189384387680de6b3284ed"
     },
     {
       "id": "default:billing/per-key-limits",
@@ -987,9 +987,9 @@
       },
       "markdown": {
         "path": "/billing/per-key-limits.md",
-        "sha256": "0dc4c3f9f89caded2530952cb044826ee082bdc215b471db5e8c3ea7604dbe9f"
+        "sha256": "10cf0a9f7f4ad8070e2d5abf31ce9d5ee0b315cae33c244a81724979a8193d0f"
       },
-      "contentSha256": "0dc4c3f9f89caded2530952cb044826ee082bdc215b471db5e8c3ea7604dbe9f"
+      "contentSha256": "10cf0a9f7f4ad8070e2d5abf31ce9d5ee0b315cae33c244a81724979a8193d0f"
     },
     {
       "id": "default:billing/subscription-plans",
@@ -1005,9 +1005,9 @@
       },
       "markdown": {
         "path": "/billing/subscription-plans.md",
-        "sha256": "cc2fc8f109c9e805ee7c251b485bf74247c3a70650d7eb9f03c14ef407239955"
+        "sha256": "6568eaace9cce53f9e73251aa1ba8d183de35af72c4200f2096feb45a24a861f"
       },
-      "contentSha256": "cc2fc8f109c9e805ee7c251b485bf74247c3a70650d7eb9f03c14ef407239955"
+      "contentSha256": "6568eaace9cce53f9e73251aa1ba8d183de35af72c4200f2096feb45a24a861f"
     },
     {
       "id": "default:frameworks/django",
@@ -1131,9 +1131,9 @@
       },
       "markdown": {
         "path": "/help/error-codes.md",
-        "sha256": "a70ebdcca09ece0c6351d4778909ff5fb79575eaa3957f12828c14b16a19bbba"
+        "sha256": "46afdcb75a76e0a62b17ae2dfd337f78e703dd49f75446c39c87d8e700f59486"
       },
-      "contentSha256": "a70ebdcca09ece0c6351d4778909ff5fb79575eaa3957f12828c14b16a19bbba"
+      "contentSha256": "46afdcb75a76e0a62b17ae2dfd337f78e703dd49f75446c39c87d8e700f59486"
     },
     {
       "id": "default:help/faq",
@@ -1149,9 +1149,9 @@
       },
       "markdown": {
         "path": "/help/faq.md",
-        "sha256": "8d4aae8342a25cf47bc40f9d56316b401791eb2c78b96f103063ae48f8f49b1e"
+        "sha256": "a3d61e5ec689375149649a9c6db5c73a17a7e8058d869b157826c83a02bcd213"
       },
-      "contentSha256": "8d4aae8342a25cf47bc40f9d56316b401791eb2c78b96f103063ae48f8f49b1e"
+      "contentSha256": "a3d61e5ec689375149649a9c6db5c73a17a7e8058d869b157826c83a02bcd213"
     },
     {
       "id": "default:help/ideas",
@@ -1203,9 +1203,9 @@
       },
       "markdown": {
         "path": "/help/troubleshooting.md",
-        "sha256": "afe39072bb4c847a446204ef8b5a18b13762f6b230ca498c9ac192d2a677d12f"
+        "sha256": "05987c581534e9258c95480ba97117eea86de09555ed3b46e1a0e5be3c67ffb0"
       },
-      "contentSha256": "afe39072bb4c847a446204ef8b5a18b13762f6b230ca498c9ac192d2a677d12f"
+      "contentSha256": "05987c581534e9258c95480ba97117eea86de09555ed3b46e1a0e5be3c67ffb0"
     },
     {
       "id": "default:installation/antigravity",
@@ -1383,9 +1383,9 @@
       },
       "markdown": {
         "path": "/installation/cursor.md",
-        "sha256": "60e9eaea51c98735b1dad075b5d9a232dc0bb99aeac5f40bf163129586986da2"
+        "sha256": "310117f0f4de198f18fa966d67158de57c88baa2b21cb00025f144057629738d"
       },
-      "contentSha256": "60e9eaea51c98735b1dad075b5d9a232dc0bb99aeac5f40bf163129586986da2"
+      "contentSha256": "310117f0f4de198f18fa966d67158de57c88baa2b21cb00025f144057629738d"
     },
     {
       "id": "default:installation/goose",
@@ -1401,9 +1401,9 @@
       },
       "markdown": {
         "path": "/installation/goose.md",
-        "sha256": "96ceca00b0855812f4b2fe612d7da14e85b9dbdde16faf7ee52e1990d5f17eef"
+        "sha256": "41ed9d6c608726af0bd96cacb8c17e3b677cf704b00634b602a9a35bfa6de547"
       },
-      "contentSha256": "96ceca00b0855812f4b2fe612d7da14e85b9dbdde16faf7ee52e1990d5f17eef"
+      "contentSha256": "41ed9d6c608726af0bd96cacb8c17e3b677cf704b00634b602a9a35bfa6de547"
     },
     {
       "id": "default:installation/kilo-cli",
@@ -1545,9 +1545,9 @@
       },
       "markdown": {
         "path": "/intro.md",
-        "sha256": "bdad1b8c0989126ff6777784bf9d6cf2955be9507d9cf229ff4cd18b662d2c45"
+        "sha256": "f318cae443d0681821ddb36824543fded130c6ab7b29c13ae8265a050ca509c1"
       },
-      "contentSha256": "bdad1b8c0989126ff6777784bf9d6cf2955be9507d9cf229ff4cd18b662d2c45"
+      "contentSha256": "f318cae443d0681821ddb36824543fded130c6ab7b29c13ae8265a050ca509c1"
     },
     {
       "id": "default:opensource",
@@ -1599,9 +1599,9 @@
       },
       "markdown": {
         "path": "/security/best-practices.md",
-        "sha256": "5d42037233c92d3ff830dba7f4243ca64417ed6c0cbca9a1626f41f28f766024"
+        "sha256": "e516b961154b15c32f7df7d24c72159b18e3e374a84742243cec00a56ede4267"
       },
-      "contentSha256": "5d42037233c92d3ff830dba7f4243ca64417ed6c0cbca9a1626f41f28f766024"
+      "contentSha256": "e516b961154b15c32f7df7d24c72159b18e3e374a84742243cec00a56ede4267"
     },
     {
       "id": "default:stimachat",

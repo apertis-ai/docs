@@ -222,7 +222,7 @@ Search for the latest research papers or academic information:
 
 - **Search costs**: Absorbed by the platform, no additional charge to users
 - **Model costs**: Only the final response token usage is counted
-- **Query generation**: Internal query generation is not counted against user quota
+- **Query generation**: Internal query generation is not charged to your credits
 
 :::tip Token Usage
 When web search is enabled, the `prompt_tokens` in the response will be higher than a regular request because the search results are injected into the system message. In the example above, the prompt tokens increased from ~13 (without search) to ~1265 (with search results injected).

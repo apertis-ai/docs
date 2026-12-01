@@ -11,7 +11,7 @@ Click on the "Login" button in the top-right corner to register and log in. Curr
 After completing registration, your API Key information will be displayed here. **A default API Key** is provided by default. Click `Copy` to obtain your default API Key, which starts with `sk-*`. **Please keep it secure.**
 If you want to create additional API Keys, you can click `Add API Key`.
 
-You can customize your API Key settings, including **quota allocation**, **model usage restrictions**, **IP access restrictions**, and **expiration date**. This allows you to allocate API Keys to different users with specific quotas and usage permissions.
+You can customize your API Key settings, including **credit limits**, **model usage restrictions**, **IP access restrictions**, and **expiration date**. This allows you to allocate API Keys to different users with specific credit limits and usage permissions.
 
 ### 4. Credits
 

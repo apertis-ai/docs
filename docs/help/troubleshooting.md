@@ -90,7 +90,7 @@ Visit our status page: [status.apertis.ai](https://status.apertis.ai)
 | IP not whitelisted | Add your IP to allowed list |
 | Account suspended | Contact support |
 
-### Quota & Billing Errors
+### Credits & Billing Errors
 
 #### 402 Payment Required
 
@@ -107,11 +107,11 @@ Visit our status page: [status.apertis.ai](https://status.apertis.ai)
 
 **Solutions:**
 
-1. **Check your quota** in the dashboard
+1. **Check your credits** in the dashboard
 2. **Top up your balance** if using PAYG
 3. **Enable PAYG fallback** for subscription users:
    - Dashboard → Billing → Enable PAYG Fallback
-4. **Upgrade your plan** for more quota
+4. **Upgrade your plan** for a larger monthly allowance
 
 #### Subscription Token Not Working
 
@@ -120,12 +120,12 @@ If your subscription token (`sk-sub-xxx`) isn't working:
 1. **Check subscription status:**
    - Active? Suspended? Expired?
 
-2. **Verify quota remaining:**
-   - Subscription quota may be exhausted
+2. **Verify allowance remaining:**
+   - Subscription allowance may be exhausted
    - PAYG fallback may be disabled
 
 3. **Check billing cycle:**
-   - Quota resets at cycle start
+   - Allowance resets at cycle start
    - View cycle dates in dashboard
 
 ### Rate Limiting

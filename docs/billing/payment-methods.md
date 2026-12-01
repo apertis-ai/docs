@@ -278,6 +278,6 @@ Common reasons include insufficient funds, expired card, bank security blocks, o
 ## Related Topics
 
 - [Subscription Plans](./subscription-plans) - Plan options
-- [Quota Management](./quota-management) - Managing usage
+- [Credits and Usage Limits](./quota-management) - Managing usage
 - [PAYG](./payg) - Pay-as-you-go billing
 - [FAQ](../help/faq) - Common questions
