@@ -311,11 +311,23 @@ response = client.chat.completions.create(
 
 ### Refund Policy
 
-- Unused balance is generally non-refundable
+- Unused balance is generally non-refundable, except for card top-ups refunded under the self-serve rules below
 - Contact support for exceptional circumstances
 - Refunds processed to original payment method
+- Everything else stays as the [Refund Policy](https://apertis.ai/refund) says
 
-### Requesting a Refund
+### Self-Serve Refund of Unused Credit
+
+From December 3, 2026, for 7 days (168 hours) after paying for an API credit top-up by card, manual or automatic, you can refund the credit you have not used. Request it yourself from the Billing page of your account. For an organization's balance, a member who can manage the organization's billing can request it.
+
+- The refund is the cash you actually paid for that top-up, less the credit used since, valued at list price (US$1 of credit for US$1), and never more than you paid
+- It goes back to the card that paid
+- Bonus credit and discounts do not increase it, and promotional credit granted with that top-up is removed
+- Turn off automatic top-up before requesting
+- Not covered: top-ups paid before December 3, 2026; bank transfer or any non-card method; a payment under dispute; subscription payments
+- After three such refunds in 30 days, further requests are reviewed instead of refunded at once
+
+### Requesting Any Other Refund
 
 1. Contact support at hi@apertis.ai
 2. Provide account email and reason

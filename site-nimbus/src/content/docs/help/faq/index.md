@@ -121,7 +121,9 @@ No, the subscription allowance resets at each billing cycle and doesn't roll ove
 
 ### Can I get a refund?
 
-Contact support at hi@apertis.ai for refund requests. Refunds are handled case-by-case.
+From December 3, 2026, you can refund the unused credit from a card top-up yourself from the Billing page, within 7 days (168 hours) of paying. Bank transfer and other non-card payments, disputed payments and subscription payments are not covered. See [Refunds](/billing/payg#refunds) and the [Refund Policy](https://apertis.ai/refund).
+
+For other refund requests, contact support at hi@apertis.ai. Refunds are handled case-by-case.
 
 ---
 
