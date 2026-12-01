@@ -13,7 +13,7 @@ You set these in the dashboard when you create or edit a key.
 
 | Limit | What it does | Resets |
 |-------|--------------|--------|
-| **Quota** (or **Unlimited**) | Total amount the key may spend over its lifetime. | Never. Add quota to the key to continue. |
+| **Credit limit** (or **Unlimited**) | Total amount, in US dollars, the key may spend over its lifetime. | Never. Add credits to the key to continue. |
 | **Monthly limit** | Maximum the key may spend in one monthly window. | Every month on your account's monthly reset day, at 00:00 UTC. A reset day past the end of a month uses that month's last day. |
 | **Hourly spend limit** | Maximum the key may spend in any trailing hour, in US dollars. | Continuously: spend older than one hour stops counting. |
 | **Daily spend limit** | Maximum the key may spend in one UTC day, in US dollars. Counts spend since the limit was set. | Every day at 00:00 UTC. |
@@ -26,14 +26,14 @@ You set these in the dashboard when you create or edit a key.
 Your account can also have its own **monthly spending limit**, and an organization workspace can have a **monthly spending cap**. Both are checked at the same point as a key's monthly limit and use the same error code.
 
 :::tip Use a monthly limit for a hard budget
-A key's monthly limit is checked against an up-front estimate of each request's cost before the request is sent, so it is the setting to use when a key must not go past a fixed amount. The lifetime quota refuses a key once it reaches zero.
+A key's monthly limit is checked against an up-front estimate of each request's cost before the request is sent, so it is the setting to use when a key must not go past a fixed amount. The lifetime credit limit refuses a key once it reaches zero.
 :::
 
 ## Budget blocks
 
 | Situation | HTTP status | `error.code` | `error.message` |
 |-----------|-------------|--------------|-----------------|
-| Key's quota is used up | `401` | — | `This API Key's quota has been exhausted` |
+| Key's credits are used up | `401` | — | `This API Key's quota has been exhausted` |
 | Key's remaining quota is below the request's estimated cost, when that cost is reserved up front (see below) | `403` | `pre_consume_token_quota_failed` | `the API key's remaining quota does not cover this request` |
 | Key's monthly limit reached | `403` | `pre_consume_token_quota_failed` | `This API key's monthly limit is reached; it resets at <time>` |
 | Account's monthly spending limit reached | `403` | `pre_consume_token_quota_failed` | `This account's monthly spending limit is reached; it resets at <time>` |
@@ -44,7 +44,7 @@ A key's monthly limit is checked against an up-front estimate of each request's 
 
 `<time>` is an RFC 3339 timestamp in UTC, for example `2026-11-01T00:00:00Z`.
 
-A request's estimated cost is always reserved up front when the key or the account has a monthly limit. Without a monthly limit, an account whose balance is far larger than the estimate skips the reservation, so a key with a small amount of quota left is not refused until its quota reaches zero.
+A request's estimated cost is always reserved up front when the key or the account has a monthly limit. Without a monthly limit, an account whose balance is far larger than the estimate skips the reservation, so a key with a small amount of credit left is not refused until its credits reach zero.
 
 ## Rate limits
 
@@ -122,7 +122,7 @@ except APIStatusError as e:
         retry_after = int(e.response.headers.get("Retry-After", "1"))
         # Rate limit: wait retry_after seconds, then retry.
     elif e.code in ("pre_consume_token_quota_failed", "insufficient_user_quota", "insufficient_org_quota"):
-        # Budget block: do not retry; raise the limit, add quota, or wait for the reset time in the message.
+        # Budget block: do not retry; raise the limit, add credits, or wait for the reset time in the message.
         raise
     else:
         # 401 or 403 access refusal: fix the key or the request.
@@ -132,5 +132,5 @@ except APIStatusError as e:
 ## Related Topics
 
 - [API Keys](../authentication/api-keys) - Create keys and set their limits
-- [Quota Management](./quota-management) - How quota is counted
+- [Credits and Usage Limits](./quota-management) - How credits are counted
 - [Rate Limits](./rate-limits) - Request-rate limits and retry strategy
