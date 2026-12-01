@@ -213,7 +213,7 @@ If you see duplicate charges:
 
 ### Refund Requests
 
-Unused credit from a card top-up can be refunded from the Billing page within 7 days (168 hours) of paying, from December 3, 2026. Bank transfer and other non-card payments are not covered. See [PAYG Refunds](/billing/payg#refunds) and the [Refund Policy](https://apertis.ai/refund).
+Unused credit from a card top-up can be refunded from the Billing page within 7 days (168 hours) of paying, from December 3, 2026. Bank transfer and other non-card payments are not covered. See [PAYG Refunds](/billing/payg) and the [Refund Policy](https://apertis.ai/refund).
 
 For other refund requests:
 

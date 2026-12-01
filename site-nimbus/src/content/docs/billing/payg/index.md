@@ -334,7 +334,7 @@ From December 3, 2026, for 7 days (168 hours) after paying for an API credit top
 - Not covered: top-ups paid before December 3, 2026; bank transfer or any non-card method; a payment under dispute; subscription payments
 - After three such refunds in 30 days, further requests are reviewed instead of refunded at once
 
-### Requesting Any Other Refund
+### Requesting a Refund
 
 1. Contact support at hi@apertis.ai
 2. Provide account email and reason
