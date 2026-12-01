@@ -1,12 +1,12 @@
 {
   "api:index": {
-    "updated": "2026-11-28T08:30:11+08:00",
-    "sourceSha256": "0ade2c59b3d4bd636ccbd594fd62d324585ad4f3babea6811ba847a7ddd23693",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "3baf4cb7b6ec87dd9d89210580952b557625ac0b07578ab857e4e4785e719076",
     "readingMinutes": 3
   },
   "api:audio-video/audio": {
-    "updated": "2026-11-23T17:48:45+08:00",
-    "sourceSha256": "f29c098e2b25b7e69585844db2987dd1e11bf742d016775b5167ca4489f82d89",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "6d06b5becea74a349a7eb8115c8be24b69e544209f2f945ea2bbcaecd8aff630",
     "readingMinutes": 6
   },
   "api:audio-video/video": {
@@ -175,8 +175,8 @@
     "readingMinutes": 1
   },
   "api:utilities/billing-credits": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "a194e9a85752ac5e243777ea066ce96f0c21dc7bab32e6f9886193397ac7bbfc",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "814112c5c781d2d58c4a2b71faeca2462d6eb0bb0d2b6624a5f4126131d0f16d",
     "readingMinutes": 4
   },
   "api:utilities/model-performance": {
@@ -200,8 +200,8 @@
     "readingMinutes": 6
   },
   "api:utilities/models": {
-    "updated": "2026-11-28T08:30:11+08:00",
-    "sourceSha256": "44cd4cf17ed92d330d019f5025f1e20d86fcb4f3de6964aa3f3d4764cb3a54af",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "920e73a759bb51431c5bf248d580bb3792d7e5f81865ecf3c099ca7a97e85b9f",
     "readingMinutes": 3
   },
   "api:utilities/recommend": {
@@ -240,8 +240,8 @@
     "readingMinutes": 6
   },
   "default:billing/payg": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "413210e72b88d8f81c5c1ecce58dc64a6b43811189b2c95ad763ae6787802d3b",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "207127420e6ca668850b9b6073128e208f7223bf228682e6bc89a290f3a255c6",
     "readingMinutes": 6
   },
   "default:billing/balance-alerts-and-webhooks": {
@@ -255,13 +255,13 @@
     "readingMinutes": 6
   },
   "default:billing/quota-management": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "1fc1212b90bc2ded12ecb53f241d5ccd45264adcb1b3800eaa67840de115e3dd",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "1e9c171130dfed334f5bd5a4c4d96c577cd9968924ca8306dc34fca0eb3031c2",
     "readingMinutes": 9
   },
   "default:billing/rate-limits": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "a5524da10e3325daea798867e66d30fa8452338a8402120a6875da85345a38d5",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "4faa6f4f4065fe4bebfa8cbae0b4c68cbabeb35c7412bcd917af3ff9f886d96c",
     "readingMinutes": 5
   },
   "default:billing/per-key-limits": {
@@ -270,8 +270,8 @@
     "readingMinutes": 7
   },
   "default:billing/subscription-plans": {
-    "updated": "2026-07-20T11:55:30+08:00",
-    "sourceSha256": "6efad7c6e0b40c307e39dc86a96e4bee50b14bbb36d526427e7fa5d0ed954d88",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "36b8ce70f3db2c2ebbd17688525b255440c82d3da4050c226dbaa100dc84d09a",
     "readingMinutes": 7
   },
   "default:frameworks/django": {
@@ -305,13 +305,13 @@
     "readingMinutes": 3
   },
   "default:help/error-codes": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "2ade2d70563ab0bb4890eeaaa26f9a17e50f2028a37eb1f063b2dc372b596e97",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "6b1e62734ac672408f8e771a278c775e4691024f7194f92418cebf85696e6d3a",
     "readingMinutes": 4
   },
   "default:help/faq": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "10656bb54d2464336bdfa71e8f772b4ba534b3dc9e980fbd42f47a330e752696",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "6995f9e64fea5a1ae4be8942ae0a1cf2a5a4507dc80706f311794926563c4589",
     "readingMinutes": 7
   },
   "default:help/ideas": {
@@ -325,8 +325,8 @@
     "readingMinutes": 4
   },
   "default:help/troubleshooting": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "b5e43830242c7209acd737032ab56f7a0ceda8b205c7c9c7d66c11baae0459f6",
+    "updated": "2026-12-01T15:52:33+08:00",
+    "sourceSha256": "58e2040d61464fdb6e6661543231cfae9bda6841c369de7dc8eaa2083a0e492d",
     "readingMinutes": 4
   },
   "default:installation/antigravity": {

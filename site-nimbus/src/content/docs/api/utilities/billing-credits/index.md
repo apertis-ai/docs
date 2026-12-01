@@ -131,7 +131,7 @@ When the subscription has PAYG overage enabled:
 | `object` | string | Always `"billing_credits"` |
 | `is_subscriber` | boolean | Whether the account has an active subscription |
 | `payg` | object | PAYG credit balance (always present) |
-| `subscription` | object | Subscription quota details (only present when subscribed) |
+| `subscription` | object | Subscription allowance details (only present when subscribed) |
 
 #### `payg` Object — Account Level
 
@@ -157,12 +157,12 @@ When the subscription has PAYG overage enabled:
 |-------|------|-------------|
 | `plan_type` | string | Plan name: `lite`, `pro`, or `max` |
 | `status` | string | Subscription status: `active`, `suspended`, or `cancelled` |
-| `cycle_quota_limit` | integer | Plan allowance for the current billing cycle, in plan units (not US dollars) |
-| `cycle_quota_used` | integer | Quota consumed in the current cycle |
-| `cycle_quota_remaining` | integer | Remaining quota in the current cycle |
+| `cycle_quota_limit` | integer | Plan allowance for the current billing cycle, in request units (not US dollars) |
+| `cycle_quota_used` | integer | Plan allowance used in the current cycle, in request units |
+| `cycle_quota_remaining` | integer | Plan allowance remaining in the current cycle, in request units |
 | `cycle_start` | string | Current cycle start date (ISO 8601) |
 | `cycle_end` | string | Current cycle end date (ISO 8601) |
-| `payg_fallback_enabled` | boolean | Whether PAYG overage billing is enabled when cycle quota is exhausted |
+| `payg_fallback_enabled` | boolean | Whether PAYG overage billing is enabled when the cycle allowance is exhausted |
 | `payg_spent_usd` | number | PAYG overage spent this cycle in USD (only present when fallback enabled) |
 | `payg_limit_usd` | number | PAYG overage spending limit in USD (only present when fallback enabled and limit set) |
 
@@ -197,7 +197,7 @@ else:
 if credits["is_subscriber"]:
     sub = credits["subscription"]
     print(f"Plan: {sub['plan_type']}")
-    print(f"Quota: {sub['cycle_quota_used']}/{sub['cycle_quota_limit']} used")
+    print(f"Allowance: {sub['cycle_quota_used']}/{sub['cycle_quota_limit']} used")
 ```
 
 ### Node.js Example
@@ -220,6 +220,6 @@ if (payg.token_is_unlimited) {
 
 if (credits.is_subscriber) {
   const { plan_type, cycle_quota_used, cycle_quota_limit } = credits.subscription;
-  console.log(`${plan_type}: ${cycle_quota_used}/${cycle_quota_limit} quota used`);
+  console.log(`${plan_type}: ${cycle_quota_used}/${cycle_quota_limit} allowance used`);
 }
 ```

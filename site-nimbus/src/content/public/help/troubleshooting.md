@@ -120,12 +120,12 @@ If your subscription token (`sk-sub-xxx`) isn't working:
 1. **Check subscription status:**
    - Active? Suspended? Expired?
 
-2. **Verify quota remaining:**
-   - Subscription quota may be exhausted
+2. **Verify allowance remaining:**
+   - Subscription allowance may be exhausted
    - PAYG fallback may be disabled
 
 3. **Check billing cycle:**
-   - Quota resets at cycle start
+   - Allowance resets at cycle start
    - View cycle dates in dashboard
 
 ### Rate Limiting

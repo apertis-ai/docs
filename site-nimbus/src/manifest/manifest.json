@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "09db99edf50dc40c360cfb74fe76bd2d9bbe6965",
-  "buildId": "09db99edf50dc40c360cfb74fe76bd2d9bbe6965.f04a37507922",
+  "sourceSha": "da5e4eeb2ecd83880a5224e0f85c09c8f0a1dcc3",
+  "buildId": "da5e4eeb2ecd83880a5224e0f85c09c8f0a1dcc3.6ad001a919c0",
   "documents": [
     {
       "id": "page:index",
@@ -17,7 +17,7 @@
         "rag": false
       },
       "markdown": null,
-      "contentSha256": "b0f6a2031922ad994d75eac8fe22f1a7d742e7d44834eaa0f535598da4cc533c"
+      "contentSha256": "cf1b6cbfbdd618df33ffa70c19d6eecdd623e174afad74b3b08ff964a1004d64"
     },
     {
       "id": "api:index",
@@ -33,9 +33,9 @@
       },
       "markdown": {
         "path": "/api/index.md",
-        "sha256": "1586296b84387fd25aaa5ab2274a138d6596d3979a77f2eca885719a3745fb32"
+        "sha256": "70f160b727248a997d208ee683a39df43c47570fa9491247ce68134cece9d66b"
       },
-      "contentSha256": "1586296b84387fd25aaa5ab2274a138d6596d3979a77f2eca885719a3745fb32"
+      "contentSha256": "70f160b727248a997d208ee683a39df43c47570fa9491247ce68134cece9d66b"
     },
     {
       "id": "api:audio-video/audio",
@@ -51,9 +51,9 @@
       },
       "markdown": {
         "path": "/api/audio-video/audio.md",
-        "sha256": "670a49b317a74656b3973d30c75f1b96ecdbd413d751f4510bb87f44ba154fc9"
+        "sha256": "b9dab619fc287c9be67846c7466a2343425b86968108a55745d0dfd8126e5e81"
       },
-      "contentSha256": "670a49b317a74656b3973d30c75f1b96ecdbd413d751f4510bb87f44ba154fc9"
+      "contentSha256": "b9dab619fc287c9be67846c7466a2343425b86968108a55745d0dfd8126e5e81"
     },
     {
       "id": "api:audio-video/video",
@@ -663,9 +663,9 @@
       },
       "markdown": {
         "path": "/api/utilities/billing-credits.md",
-        "sha256": "f92e1bfcf2f7bef7a158fb1383fb4427214789e73ddc273f84df7f1a3bcff270"
+        "sha256": "846755a45ceeb77876bd79f641d0124300395dc537d2c5c66c288f3657dc251a"
       },
-      "contentSha256": "f92e1bfcf2f7bef7a158fb1383fb4427214789e73ddc273f84df7f1a3bcff270"
+      "contentSha256": "846755a45ceeb77876bd79f641d0124300395dc537d2c5c66c288f3657dc251a"
     },
     {
       "id": "api:utilities/model-performance",
@@ -753,9 +753,9 @@
       },
       "markdown": {
         "path": "/api/utilities/models.md",
-        "sha256": "5b7aab269a9cca9169ec539100f43b70a6305d23f2c1e39f17b99687bbef02b2"
+        "sha256": "4b8bfb7c3214f9fe3966e7231c2e99bb3cf8128e392ace032bc8d605900ccf6f"
       },
-      "contentSha256": "5b7aab269a9cca9169ec539100f43b70a6305d23f2c1e39f17b99687bbef02b2"
+      "contentSha256": "4b8bfb7c3214f9fe3966e7231c2e99bb3cf8128e392ace032bc8d605900ccf6f"
     },
     {
       "id": "api:utilities/recommend",
@@ -897,9 +897,9 @@
       },
       "markdown": {
         "path": "/billing/payg.md",
-        "sha256": "e1660e91af4b70786e4e97d39af522cab33105cfe60f8af3a82fdad4f032e9f3"
+        "sha256": "8845cb8d5773c113e5b6c26ce80dad2a2eb3fbab3f729d9cf07c272307ccd611"
       },
-      "contentSha256": "e1660e91af4b70786e4e97d39af522cab33105cfe60f8af3a82fdad4f032e9f3"
+      "contentSha256": "8845cb8d5773c113e5b6c26ce80dad2a2eb3fbab3f729d9cf07c272307ccd611"
     },
     {
       "id": "default:billing/balance-alerts-and-webhooks",
@@ -951,9 +951,9 @@
       },
       "markdown": {
         "path": "/billing/quota-management.md",
-        "sha256": "cfa4ef25c3b3c37ea1edce46917ea3a478afe6919eac934b8f6d988a99dd174d"
+        "sha256": "cf91dccb31bf18735acf865decdd63ec31b4ebe28fc995babf193447d13386fb"
       },
-      "contentSha256": "cfa4ef25c3b3c37ea1edce46917ea3a478afe6919eac934b8f6d988a99dd174d"
+      "contentSha256": "cf91dccb31bf18735acf865decdd63ec31b4ebe28fc995babf193447d13386fb"
     },
     {
       "id": "default:billing/rate-limits",
@@ -969,9 +969,9 @@
       },
       "markdown": {
         "path": "/billing/rate-limits.md",
-        "sha256": "e84887e43ee0ddd210d77e4f9a73bfd09442078dfcbba394eb8d7d247e916f0b"
+        "sha256": "71d2e2897c8ad0a3a588f276ae34822cef0d2653e4189384387680de6b3284ed"
       },
-      "contentSha256": "e84887e43ee0ddd210d77e4f9a73bfd09442078dfcbba394eb8d7d247e916f0b"
+      "contentSha256": "71d2e2897c8ad0a3a588f276ae34822cef0d2653e4189384387680de6b3284ed"
     },
     {
       "id": "default:billing/per-key-limits",
@@ -1005,9 +1005,9 @@
       },
       "markdown": {
         "path": "/billing/subscription-plans.md",
-        "sha256": "cc2fc8f109c9e805ee7c251b485bf74247c3a70650d7eb9f03c14ef407239955"
+        "sha256": "6568eaace9cce53f9e73251aa1ba8d183de35af72c4200f2096feb45a24a861f"
       },
-      "contentSha256": "cc2fc8f109c9e805ee7c251b485bf74247c3a70650d7eb9f03c14ef407239955"
+      "contentSha256": "6568eaace9cce53f9e73251aa1ba8d183de35af72c4200f2096feb45a24a861f"
     },
     {
       "id": "default:frameworks/django",
@@ -1131,9 +1131,9 @@
       },
       "markdown": {
         "path": "/help/error-codes.md",
-        "sha256": "66933e48b7e16f841c02e3d752db7649b6466ae29140c25e7d7453b4fecb51f9"
+        "sha256": "46afdcb75a76e0a62b17ae2dfd337f78e703dd49f75446c39c87d8e700f59486"
       },
-      "contentSha256": "66933e48b7e16f841c02e3d752db7649b6466ae29140c25e7d7453b4fecb51f9"
+      "contentSha256": "46afdcb75a76e0a62b17ae2dfd337f78e703dd49f75446c39c87d8e700f59486"
     },
     {
       "id": "default:help/faq",
@@ -1149,9 +1149,9 @@
       },
       "markdown": {
         "path": "/help/faq.md",
-        "sha256": "ab961ddc2be603060bd371efe89de70b9a6f2368574398ea7223a33e7c3d489d"
+        "sha256": "a3d61e5ec689375149649a9c6db5c73a17a7e8058d869b157826c83a02bcd213"
       },
-      "contentSha256": "ab961ddc2be603060bd371efe89de70b9a6f2368574398ea7223a33e7c3d489d"
+      "contentSha256": "a3d61e5ec689375149649a9c6db5c73a17a7e8058d869b157826c83a02bcd213"
     },
     {
       "id": "default:help/ideas",
@@ -1203,9 +1203,9 @@
       },
       "markdown": {
         "path": "/help/troubleshooting.md",
-        "sha256": "71feb2dec699fb4bb8becb46da9377553f23850777427c23695f2c2108509565"
+        "sha256": "05987c581534e9258c95480ba97117eea86de09555ed3b46e1a0e5be3c67ffb0"
       },
-      "contentSha256": "71feb2dec699fb4bb8becb46da9377553f23850777427c23695f2c2108509565"
+      "contentSha256": "05987c581534e9258c95480ba97117eea86de09555ed3b46e1a0e5be3c67ffb0"
     },
     {
       "id": "default:installation/antigravity",

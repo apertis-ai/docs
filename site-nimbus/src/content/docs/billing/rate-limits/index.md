@@ -371,5 +371,5 @@ If you suddenly start getting rate limited:
 ## Related Topics
 
 - [API Keys](/authentication/api-keys) - Manage API keys and access
-- [Subscription Plans](/billing/subscription-plans) - Plan limits and quotas
+- [Subscription Plans](/billing/subscription-plans) - Plan limits and allowances
 - [Error Codes](/help/error-codes) - Understanding error responses

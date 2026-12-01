@@ -24,7 +24,7 @@ Add Funds → Make Requests → Deduct from Balance → Top Up When Low
 |---------|------|--------------|
 | Commitment | None | Monthly/Yearly |
 | Pricing | Standard rates | Discounted rates |
-| Quota Reset | Never (balance-based) | Monthly cycle |
+| Allowance Reset | Never (balance-based) | Monthly cycle |
 | Best For | Variable usage | Predictable usage |
 | Minimum top-up | $15 (card) | Plan price |
 
@@ -80,14 +80,14 @@ Cost = (Input Tokens × Input Rate) + (Output Tokens × Output Rate)
 
 ## PAYG Fallback for Subscriptions
 
-Subscription users can enable PAYG as a fallback when subscription quota is exhausted.
+Subscription users can enable PAYG as a fallback when the subscription allowance is exhausted.
 
 ### How It Works
 
 ```
-Request → Check Subscription Quota
+Request → Check Subscription Allowance
               ↓
-         Quota Available? → Yes → Deduct Model Rate from Quota (per-request)
+         Allowance Available? → Yes → Deduct Model Rate from Allowance (per-request)
               ↓ No
          PAYG Enabled? → Yes → Charge Entire Request per Token (from balance)
               ↓ No
@@ -97,7 +97,7 @@ Request → Check Subscription Quota
 <aside class="admonition admonition-note">
 <p class="admonition-title">Note</p>
 
-When PAYG fallback activates, the **entire request** is billed using PAYG per-token pricing. There is no partial split between subscription quota and PAYG — it's one or the other.
+When PAYG fallback activates, the **entire request** is billed using PAYG per-token pricing. There is no partial split between the subscription allowance and PAYG — it's one or the other.
 
 </aside>
 
@@ -125,10 +125,10 @@ Subscription and PAYG use different billing models:
 
 | Billing Mode | How It Charges |
 |-------------|----------------|
-| **Subscription** | Fixed quota per request (model rate × 1) |
+| **Subscription** | Fixed allowance per request (model rate × 1) |
 | **PAYG** | Per token (input tokens × input rate + output tokens × output rate) |
 
-When your subscription quota runs out and PAYG is enabled, the next request is charged entirely through PAYG per-token pricing. There is no partial split between the two billing modes.
+When your subscription allowance runs out and PAYG is enabled, the next request is charged entirely through PAYG per-token pricing. There is no partial split between the two billing modes.
 
 ## Auto Top-Up
 

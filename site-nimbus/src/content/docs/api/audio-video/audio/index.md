@@ -18,7 +18,7 @@ The Audio API enables speech-to-text transcription, audio translation, text-to-s
 <aside class="admonition admonition-info">
 <p class="admonition-title">PAYG token required</p>
 
-Audio endpoints — and any chat completion request that uses an audio modality — require a **Pay-As-You-Go (PAYG) token**. Subscription tokens (`sk-sub_...`) currently receive HTTP 403 with error code `audio_requires_payg`. Subscription quota support for audio is on the roadmap; until then, generate a PAYG key from the dashboard to use audio features.
+Audio endpoints — and any chat completion request that uses an audio modality — require a **Pay-As-You-Go (PAYG) token**. Subscription tokens (`sk-sub_...`) currently receive HTTP 403 with error code `audio_requires_payg`. Plan allowance support for audio is on the roadmap; until then, generate a PAYG key from the dashboard to use audio features.
 
 </aside>
 

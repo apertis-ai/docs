@@ -116,7 +116,7 @@ Create a new API key or extend the expiration date.
 **Causes:**
 - API key credits exhausted
 - Account balance depleted
-- Subscription quota used up
+- Subscription allowance used up
 
 **Solutions:**
 1. Top up account balance

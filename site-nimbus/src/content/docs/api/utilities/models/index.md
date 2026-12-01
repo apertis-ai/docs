@@ -123,7 +123,7 @@ The values above are illustrative. These fields are additive. The fields shown i
 
 ### Response (Subscription Key)
 
-When using a subscription API key, the response includes additional fields to help you understand quota costs:
+When using a subscription API key, the response includes additional fields to help you understand allowance costs:
 
 ```json
 {
@@ -156,7 +156,7 @@ When using a subscription API key, the response includes additional fields to he
 
 | Field | Description |
 |-------|-------------|
-| `multiplier` | Quota cost multiplier. `0` means the model is free and does not consume quota |
+| `multiplier` | Allowance cost multiplier. `0` means the model is free and does not consume allowance |
 | `tier` | The plan tier where this model originates (`free`, `lite`, `pro`, `max`) |
 | `context_length` | Maximum context window size in tokens (when available) |
 
