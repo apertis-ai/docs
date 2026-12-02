@@ -49,7 +49,7 @@ Apertis provides access to a changing multi-provider catalog that includes:
 ### How do I get an API key?
 
 1. [Create an Apertis account](https://apertis.ai/register) or log in.
-2. Choose a [Coding Plan](https://apertis.ai/subscribe) or add [PAYG balance](https://apertis.ai/setting?tab=credits).
+2. Choose a [Coding Plan](https://apertis.ai/subscribe) or add [PAYG credits](https://apertis.ai/setting?tab=credits).
 3. Open [**Settings → API Keys**](https://apertis.ai/setting?tab=keys).
 4. Click **Create New Key** and securely store the key.
 

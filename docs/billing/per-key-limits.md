@@ -40,11 +40,11 @@ A key's monthly limit is checked against an up-front estimate of each request's 
 | Workspace's monthly spending cap reached | `403` | `pre_consume_token_quota_failed` | `This workspace's monthly spending cap is reached; it resets at <time>` |
 | Account's PAYG credits used up | `403` | `insufficient_user_quota` | `PAYG credits must be positive. Please top up credits and try again.` |
 | Account's PAYG credits do not cover the request's estimated cost | `403` | `insufficient_user_quota` | starts with `user quota is not enough` |
-| Organization's PAYG balance used up | `403` | `insufficient_org_quota` | `Organization PAYG balance must be positive. Please top up the organization balance and try again.` |
+| Organization's PAYG credits used up | `403` | `insufficient_org_quota` | `Organization PAYG credits must be positive. Please add credits to the organization and try again.` |
 
 `<time>` is an RFC 3339 timestamp in UTC, for example `2026-11-01T00:00:00Z`.
 
-A request's estimated cost is always reserved up front when the key or the account has a monthly limit. Without a monthly limit, an account whose balance is far larger than the estimate skips the reservation, so a key with a small amount of credit left is not refused until its credits reach zero.
+A request's estimated cost is always reserved up front when the key or the account has a monthly limit. Without a monthly limit, an account whose credits are far larger than the estimate skips the reservation, so a key with a small amount of credit left is not refused until its credits reach zero.
 
 ## Rate limits
 

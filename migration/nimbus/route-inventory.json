@@ -3568,7 +3568,7 @@
           "location": null
         },
         "canonical": "https://docs.apertis.ai/billing/balance-alerts-and-webhooks",
-        "title": "Balance Alerts and Webhooks | Apertis Documentation",
+        "title": "Low Credits Alerts and Webhooks | Apertis Documentation",
         "headingIds": [
           "set-the-alert-threshold",
           "email-alerts",
