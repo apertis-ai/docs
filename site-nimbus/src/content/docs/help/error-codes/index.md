@@ -115,11 +115,11 @@ Create a new API key or extend the expiration date.
 
 **Causes:**
 - API key credits exhausted
-- Account balance depleted
+- Account credits used up
 - Subscription allowance used up
 
 **Solutions:**
-1. Top up account balance
+1. Add credits to the account
 2. Enable PAYG fallback (for subscriptions)
 3. Upgrade subscription plan
 4. Wait for the allowance reset (subscription)

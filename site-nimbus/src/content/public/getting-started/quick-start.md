@@ -5,17 +5,17 @@ Get up and running with the Apertis API in under 5 minutes. This guide walks you
 ## Prerequisites
 
 - An Apertis account ([Create one](https://apertis.ai/register); no card is required to register)
-- Model access through a [Coding Plan](https://apertis.ai/subscribe) or [PAYG balance](https://apertis.ai/setting?tab=credits)
+- Model access through a [Coding Plan](https://apertis.ai/subscribe) or [PAYG credits](https://apertis.ai/setting?tab=credits)
 - An API key from [Settings → API Keys](https://apertis.ai/setting?tab=keys)
 - Basic knowledge of HTTP requests or a programming language
 
 ## Step 1: Create Your Account and Choose Access
 
 1. [Create an Apertis account](https://apertis.ai/register) or [log in](https://apertis.ai/login).
-2. Choose a [Coding Plan](https://apertis.ai/subscribe) or add [PAYG balance](https://apertis.ai/setting?tab=credits) before your first API request.
+2. Choose a [Coding Plan](https://apertis.ai/subscribe) or add [PAYG credits](https://apertis.ai/setting?tab=credits) before your first API request.
 3. Use the [Models page](https://apertis.ai/models) to confirm which model IDs are available for your key type.
 
-Creating an account does not require a card. A plan or PAYG balance is still required before a paid model request can succeed.
+Creating an account does not require a card. A plan or PAYG credits are still required before a paid model request can succeed.
 
 ## Step 2: Create Your API Key
 

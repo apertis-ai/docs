@@ -60,8 +60,8 @@
     "readingMinutes": 1
   },
   "api:sdks/mcp-server": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "4e53537690783b46a7b67d7ea442c1215a830b8015dfc1b1f69f23bee11b914f",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "f7fb064b56281faf7110a22cc3c0152db49a2c12e8f332f9fd147ebbcbcc50c6",
     "readingMinutes": 5
   },
   "api:sdks/python-sdk/index": {
@@ -175,8 +175,8 @@
     "readingMinutes": 1
   },
   "api:utilities/billing-credits": {
-    "updated": "2026-12-01T15:52:33+08:00",
-    "sourceSha256": "814112c5c781d2d58c4a2b71faeca2462d6eb0bb0d2b6624a5f4126131d0f16d",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "1dcc980453d023bfc084f9f4506cab5de3adc7e0ce957d803fa4df3455d69fc2",
     "readingMinutes": 4
   },
   "api:utilities/model-performance": {
@@ -230,33 +230,33 @@
     "readingMinutes": 1
   },
   "default:authentication/api-keys": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "ff167a26c2503e7b73f702e43c8f1cc1e8a17930c8cdc8de47c0b2c76c279d87",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "66fd37a7378289fea25a2d3212794cea9202ec0971f92455191cc799d88ae19f",
     "readingMinutes": 10
   },
   "default:authentication/organizations": {
-    "updated": "2026-06-11T10:58:49+08:00",
-    "sourceSha256": "dc524a74588698df0754b2f75852e728fc94384e887c50308d4850f9f5605ce7",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "71d17d887a958fa2eb73494c554200ebbe9b74edba8e0d6639065200605579f4",
     "readingMinutes": 6
   },
   "default:billing/payg": {
-    "updated": "2026-12-02T00:56:32+08:00",
-    "sourceSha256": "fc75d1471dc6e2564bab11a835c18a51e89b219ea023ad746ab50f1b231b016d",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "d5b2d4cb1dc71f95a3da79250f825bc16acd5a740cb0935eaeb283d81bd19180",
     "readingMinutes": 7
   },
   "default:billing/balance-alerts-and-webhooks": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "f0a8dd69a2fb949dfbdb0170affc4bad618898f674fbd4678ceb9bd7312ddb56",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "318b00e1e52d58c3fd4837c4e92f94cd3e62c9f28249ac3e181eb97c28f4aca8",
     "readingMinutes": 5
   },
   "default:billing/payment-methods": {
-    "updated": "2026-12-02T00:56:32+08:00",
-    "sourceSha256": "f64f0cab28cdfdf4120750e289a25b2dfa5cbce736be26e3c0d33aea2e0a9e5a",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "41c3ca1d8bfd2119f649bac7834639d5fe1ccb9a205d1224e9d5cbd35b03b893",
     "readingMinutes": 7
   },
   "default:billing/quota-management": {
-    "updated": "2026-12-01T15:52:33+08:00",
-    "sourceSha256": "1e9c171130dfed334f5bd5a4c4d96c577cd9968924ca8306dc34fca0eb3031c2",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "79c23556581443ff6a04ff250f25a14eb48f761e302e6f97cb61a1ab281a5884",
     "readingMinutes": 9
   },
   "default:billing/rate-limits": {
@@ -265,13 +265,13 @@
     "readingMinutes": 5
   },
   "default:billing/per-key-limits": {
-    "updated": "2026-12-01T15:49:49+08:00",
-    "sourceSha256": "82e16116ecb8f11c7c7ae5b73db7cc2ccb7cc137160512be3b22510112da7be8",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "e0bda0a008aad42079f19148f1f86063c5da4d3483f38dcf32adb315b5e7dbcd",
     "readingMinutes": 7
   },
   "default:billing/subscription-plans": {
-    "updated": "2026-12-01T15:52:33+08:00",
-    "sourceSha256": "36b8ce70f3db2c2ebbd17688525b255440c82d3da4050c226dbaa100dc84d09a",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "d960f7845e78e4f969ade2fd6f5f72dd3ad8495487725c754b11d283f3cb52ed",
     "readingMinutes": 7
   },
   "default:frameworks/django": {
@@ -300,18 +300,18 @@
     "readingMinutes": 1
   },
   "default:getting-started/quick-start": {
-    "updated": "2026-10-06T14:59:11+08:00",
-    "sourceSha256": "aee34ebe56c4ef9fa710496aaadbec1bc090959a854a65bd2899eed4e6172bfa",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "5702ca0d19e3a0c7e0b276247db57a7f71f61a4e359797b003dd13d96599b280",
     "readingMinutes": 3
   },
   "default:help/error-codes": {
-    "updated": "2026-12-01T15:52:33+08:00",
-    "sourceSha256": "6b1e62734ac672408f8e771a278c775e4691024f7194f92418cebf85696e6d3a",
-    "readingMinutes": 4
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "b07cc2690932465e5720f046e74d5b06dba092a935a38cf76ab87a6de32d5658",
+    "readingMinutes": 5
   },
   "default:help/faq": {
-    "updated": "2026-12-02T00:59:03+08:00",
-    "sourceSha256": "6f4322266c7163774316e98618a5a876cb6ec3a4d6f2c67ae531ae1edf88ab45",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "5710ac5862d1d56def92885a78a0673de251e52c8e15bf6eff833db5f7b10c9a",
     "readingMinutes": 7
   },
   "default:help/ideas": {
@@ -325,8 +325,8 @@
     "readingMinutes": 4
   },
   "default:help/troubleshooting": {
-    "updated": "2026-12-01T15:52:33+08:00",
-    "sourceSha256": "58e2040d61464fdb6e6661543231cfae9bda6841c369de7dc8eaa2083a0e492d",
+    "updated": "2026-12-02T16:41:02+08:00",
+    "sourceSha256": "e7330c24cb84148d6cf273a7a17dd1fbb8476d1f00fa736da0b3ac7b322ed7a9",
     "readingMinutes": 4
   },
   "default:installation/antigravity": {

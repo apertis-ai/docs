@@ -61,7 +61,7 @@ Restart your agent and the Apertis tools become available.
 | `list_models` | List available models with optional filtering (free/paid, capability) |
 | `get_model_info` | Get detailed info about a specific model (pricing, context, provider) |
 | `compare_models` | Side-by-side comparison of 2–5 models |
-| `check_quota` | Check account balance, subscription status, remaining credits and allowance |
+| `check_quota` | Check account credits, subscription status and allowance |
 | `get_usage_stats` | Usage statistics by model and period (today/week/month) |
 | `list_api_keys` | List API keys with status and credit limit (masked) |
 | `suggest_model` | Freeform keyword-based model search over the full catalog |
@@ -137,7 +137,7 @@ In addition to tools, the server exposes three read-only resources:
 
 | Resource URI | Description |
 |--------------|-------------|
-| `apertis://account` | Current account info, balance, subscription |
+| `apertis://account` | Current account info, credits, subscription |
 | `apertis://models` | Full model catalog (cached 5 min) |
 | `apertis://usage/today` | Today's usage summary |
 

@@ -108,7 +108,7 @@ Visit our status page: [status.apertis.ai](https://status.apertis.ai)
 **Solutions:**
 
 1. **Check your credits** in the dashboard
-2. **Top up your balance** if using PAYG
+2. **Add credits** if using PAYG
 3. **Enable PAYG fallback** for subscription users:
    - Dashboard → Billing → Enable PAYG Fallback
 4. **Upgrade your plan** for a larger monthly allowance

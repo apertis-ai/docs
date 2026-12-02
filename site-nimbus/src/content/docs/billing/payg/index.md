@@ -10,12 +10,12 @@ Pay-As-You-Go allows you to use the Apertis API without a subscription by paying
 
 PAYG is a flexible billing model where you:
 
-1. **Add funds** to your account balance
+1. **Add funds** to your account's credits
 2. **Use the API** as needed
 3. **Pay per usage** based on actual consumption
 
 ```
-Add Funds → Make Requests → Deduct from Balance → Top Up When Low
+Add Funds → Make Requests → Deduct from Credits → Top Up When Low
 ```
 
 ## PAYG vs. Subscription
@@ -89,7 +89,7 @@ Request → Check Subscription Allowance
               ↓
          Allowance Available? → Yes → Deduct Model Rate from Allowance (per-request)
               ↓ No
-         PAYG Enabled? → Yes → Charge Entire Request per Token (from balance)
+         PAYG Enabled? → Yes → Charge Entire Request per Token (from credits)
               ↓ No
          Return 402 Error
 ```
@@ -115,7 +115,7 @@ Set a maximum PAYG spending per billing cycle:
 
 | Setting | Effect |
 |---------|--------|
-| No limit | Use balance until exhausted |
+| No limit | Use credits until exhausted |
 | $50/cycle | Max $50 PAYG per month |
 | $0 | PAYG disabled (same as off) |
 
@@ -132,14 +132,14 @@ When your subscription allowance runs out and PAYG is enabled, the next request 
 
 ## Auto Top-Up
 
-Automatically add funds when balance drops below a threshold.
+Automatically add funds when your credits drop below a threshold.
 
 ### Configuration
 
 | Setting | Description |
 |---------|-------------|
 | **Enable** | Turn on auto top-up |
-| **Threshold** | Balance level to trigger |
+| **Threshold** | Credits level to trigger |
 | **Amount** | Amount to add each time |
 | **Payment Method** | Card to charge |
 
@@ -149,9 +149,9 @@ Automatically add funds when balance drops below a threshold.
 Threshold: $10
 Amount: $50
 
-When balance drops below $10:
+When credits drop below $10:
 → Automatically charge $50 to saved card
-→ New balance: current + $50
+→ New credits: current + $50
 ```
 
 ### Setting Up Auto Top-Up
@@ -175,13 +175,13 @@ When balance drops below $10:
 
 ### Dashboard Views
 
-- **Balance Overview** - Current balance and recent transactions
+- **Credits Overview** - Current credits and recent transactions
 - **Usage Graph** - Daily/weekly/monthly spending trends
 - **Transaction History** - Detailed transaction log
 
 ### API Access
 
-Check balance programmatically:
+Check credits programmatically:
 
 ```python
 import requests
@@ -196,18 +196,18 @@ balance = credits["payg"]["account_credits"]
 print(f"Current balance: ${balance:.2f} USD")
 ```
 
-## Low Balance Handling
+## Low Credits Handling
 
 ### Warning Levels
 
-| Balance | Status | Recommendation |
+| Credits | Status | Recommendation |
 |---------|--------|----------------|
 | > $20 | Normal | Continue usage |
 | $10-20 | Low | Consider top-up |
 | $5-10 | Warning | Top up soon |
 | < $5 | Critical | Top up immediately |
 
-### When Balance Exhausted
+### When Credits Are Exhausted
 
 ```json
 {
@@ -223,15 +223,15 @@ print(f"Current balance: ${balance:.2f} USD")
 
 1. **Immediate**: Add funds via dashboard
 2. **Prevention**: Enable auto top-up
-3. **Monitoring**: Set up low balance alerts
+3. **Monitoring**: Set up low credits alerts
 
 ## PAYG for Teams
 
-### Shared Balance
+### Shared Credits
 
-Team accounts share a common balance:
+Team accounts share common credits:
 
-- All team members use the same balance
+- All team members use the same credits
 - Usage is tracked per API key
 - Billing goes to account owner
 
@@ -308,17 +308,17 @@ response = client.chat.completions.create(
 
 ### Statement Contents
 
-- Beginning balance
+- Beginning credits
 - Top-ups during period
 - Usage breakdown by model
-- Ending balance
+- Ending credits
 - Transaction details
 
 ## Refunds
 
 ### Refund Policy
 
-- Unused balance is generally non-refundable, except for card top-ups refunded under the self-serve rules below
+- Unused credits are generally non-refundable, except for card top-ups refunded under the self-serve rules below
 - Contact support for exceptional circumstances
 - Refunds processed to original payment method
 - Everything else stays as the [Refund Policy](https://apertis.ai/refund) says
@@ -344,19 +344,19 @@ From December 3, 2026, for 7 days (168 hours) after paying for an API credit top
 
 ### Can I switch from PAYG to subscription?
 
-Yes, you can subscribe at any time. Your PAYG balance remains available for fallback usage.
+Yes, you can subscribe at any time. Your PAYG credits remain available for fallback usage.
 
-### What happens to unused PAYG balance?
+### What happens to unused PAYG credits?
 
-Balance never expires and remains available until used.
+Credits never expire and remain available until used.
 
 ### Can I get invoices for PAYG purchases?
 
 Yes, invoices are available in the Billing section for all top-ups.
 
-### Is there a minimum balance required?
+### Is there a minimum amount of credits required?
 
-No minimum balance is required, but we recommend maintaining at least $5 for uninterrupted service.
+No minimum is required, but we recommend maintaining at least $5 for uninterrupted service.
 
 ## Related Topics
 

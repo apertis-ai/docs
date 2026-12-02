@@ -93,7 +93,7 @@ In practice, most users mix models — using cheaper models for simple tasks and
 
 ### What is PAYG Fallback?
 
-When your subscription allowance is exhausted, PAYG fallback allows you to continue using the API by charging to your account balance:
+When your subscription allowance is exhausted, PAYG fallback allows you to continue using the API by charging your account's credits:
 
 ```
 Subscription Allowance Exhausted → PAYG Kicks In → Continue Using API
@@ -202,7 +202,7 @@ After cancellation, your subscription API key will stop working at the end of th
 - **Predictable usage**: You know your monthly needs
 - **Cost savings**: Subscriptions offer better rates than pure PAYG
 - **Budget planning**: Fixed monthly costs
-- **Consistent access**: No need to top up balance
+- **Consistent access**: No need to top up credits
 
 ### When to Use PAYG-Only
 
@@ -213,12 +213,12 @@ After cancellation, your subscription API key will stop working at the end of th
 
 ### Auto Top-up
 
-Enable automatic balance top-up to ensure uninterrupted service:
+Enable automatic credits top-up to ensure uninterrupted service:
 
 | Setting | Description |
 |---------|-------------|
 | **Enable** | Turn on auto top-up |
-| **Threshold** | Balance level that triggers top-up |
+| **Threshold** | Credits level that triggers top-up |
 | **Amount** | Amount to add when triggered |
 | **Payment Method** | Card to charge |
 
@@ -227,7 +227,7 @@ Example:
 Threshold: $10
 Amount: $50
 
-When balance drops below $10 → Automatically charge $50 to your card
+When credits drop below $10 → Automatically charge $50 to your card
 ```
 
 ## Dedicated Subscription Token
@@ -281,7 +281,7 @@ The `/v1/models` endpoint returns only models included in your current plan, alo
 
 ### What happens when my allowance runs out?
 
-- **With PAYG enabled**: API continues working, charged to your balance
+- **With PAYG enabled**: API continues working, charged to your credits
 - **Without PAYG**: API returns `402 Payment Required` error
 
 ### Can I change my billing cycle?

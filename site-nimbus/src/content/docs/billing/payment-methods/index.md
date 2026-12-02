@@ -94,7 +94,7 @@ If your card is declined:
 
 | Reason | Solution |
 |--------|----------|
-| Insufficient funds | Ensure adequate balance |
+| Insufficient funds | Ensure adequate credits |
 | Card expired | Update with new card |
 | Incorrect details | Verify card information |
 | Bank block | Contact your bank to allow the transaction |
@@ -104,7 +104,7 @@ If your card is declined:
 
 ### What is Auto Top-Up?
 
-Automatically add funds when your balance drops below a threshold. Ensures uninterrupted API access.
+Automatically add funds when your credits drop below a threshold. Ensures uninterrupted API access.
 
 ### Setting Up Auto Top-Up
 
@@ -118,11 +118,11 @@ Automatically add funds when your balance drops below a threshold. Ensures unint
 ### How It Works
 
 ```
-Balance drops below $10 (threshold)
+Credits drop below $10 (threshold)
         ↓
 System charges $50 to your saved card or Link
         ↓
-Balance increases by $50
+Credits increase by $50
         ↓
 Continue using API without interruption
 ```
@@ -131,7 +131,7 @@ Continue using API without interruption
 
 | Setting | Description | Recommended |
 |---------|-------------|-------------|
-| Threshold | Balance level to trigger | $10-$50 |
+| Threshold | Credits level to trigger | $10-$50 |
 | Amount | Amount to add each time | $20-$100 |
 | Payment Method | Card or Link to charge | Default payment method |
 

@@ -75,7 +75,7 @@ Project rules:
 - Project-scoped API keys bill to the organization and can be limited to that project.
 - Service accounts belong to a project and are intended for server-side automation.
 - Archiving a project disables API keys scoped to that project.
-- Monthly project caps are an extra spending gate. They do not change which organization balance or payment method is billed.
+- Monthly project caps are an extra spending gate. They do not change which organization's credits or payment method is billed.
 
 Large organization project lists are loaded with server-side pagination and search. Search by project name, slug, public project ID, or region to avoid loading every project into the browser.
 

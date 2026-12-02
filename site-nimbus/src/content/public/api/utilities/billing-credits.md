@@ -6,7 +6,7 @@
 
 ## Check remaining credits
 
-Returns your current billing balance, including PAYG credits (in USD) and the subscription cycle allowance. Authenticate with any API key — no admin key required.
+Returns your current credits, including PAYG credits (in USD) and the subscription cycle allowance. Authenticate with any API key — no admin key required.
 
 > **Tip: Apertis Exclusive**
 >
@@ -41,7 +41,7 @@ When using a standard API key with no active subscription:
 
 ### Response (PAYG with Unlimited Token)
 
-When the API key has unlimited credits, token-level fields show `"unlimited"` while `account_credits` still reflects the actual account balance:
+When the API key has unlimited credits, token-level fields show `"unlimited"` while `account_credits` still reflects the account's actual credits:
 
 ```json
 {
@@ -123,7 +123,7 @@ When the subscription has PAYG overage enabled:
 |-------|------|-------------|
 | `object` | string | Always `"billing_credits"` |
 | `is_subscriber` | boolean | Whether the account has an active subscription |
-| `payg` | object | PAYG credit balance (always present) |
+| `payg` | object | PAYG credits (always present) |
 | `subscription` | object | Subscription allowance details (only present when subscribed) |
 
 #### `payg` Object — Account Level
@@ -163,7 +163,7 @@ When the subscription has PAYG overage enabled:
 
 The `payg` section separates **account-level** and **token-level** information:
 
-- **`account_credits`**: The total remaining balance for the user account, shared across all tokens.
+- **`account_credits`**: The total remaining credits of the user account, shared across all tokens.
 - **`token_*` fields**: Credits specific to the API key used in the request. Each token can have its own credit allocation and limits.
 
 When a token is set to unlimited (`token_is_unlimited: true`), `token_remaining` and `token_total` return `"unlimited"` since the token itself has no cap — but `account_credits` still shows the real account balance.

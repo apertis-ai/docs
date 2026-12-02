@@ -145,7 +145,7 @@ Each API key has its own credit allocation, in US dollars:
 
 | Setting               | Description                     |
 | --------------------- | ------------------------------- |
-| **Remaining credits** | Available balance for API calls |
+| **Remaining credits** | Available credits for API calls |
 | **Used credits**      | Total amount consumed           |
 | **Unlimited**         | Option to set unlimited credits |
 

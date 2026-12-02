@@ -1,20 +1,20 @@
 ---
-title: "Balance Alerts and Webhooks"
+title: "Low Credits Alerts and Webhooks"
 ---
 
-# Balance Alerts and Webhooks
+# Low Credits Alerts and Webhooks
 
-Apertis can tell you when your credit balance runs low, by email and by a signed webhook to your own application or a Slack channel. Both use the same alert threshold. Webhooks can also tell you when a key hits a limit, when a key's spend looks unusual, and when a model is deprecated or its price changes.
+Apertis can tell you when your credits run low, by email and by a signed webhook to your own application or a Slack channel. Both use the same alert threshold. Webhooks can also tell you when a key hits a limit, when a key's spend looks unusual, and when a model is deprecated or its price changes.
 
 ## Set the alert threshold
 
-In the dashboard, open **Settings → Preferences → Low balance alert**. Turn the alert on and choose a threshold in US dollars.
+In the dashboard, open **Settings → Preferences → Low credits alert**. Turn the alert on and choose a threshold in US dollars.
 
-An alert fires once, when a request moves your balance from above the threshold to at or below it. It fires again only after your balance has gone back above the threshold (for example, after you add credits) and then crosses it again.
+An alert fires once, when a request moves your credits from above the threshold to at or below it. It fires again only after your credits have gone back above the threshold (for example, after you add credits) and then crosses it again.
 
 ## Email alerts
 
-When email notifications are on, the alert email shows your current balance and your threshold. Its **Add credits** button opens the credits page in your dashboard.
+When email notifications are on, the alert email shows your current credits and your threshold. Its **Add credits** button opens the credits page in your dashboard.
 
 To stop alert emails, turn off email notifications in **Preferences** or use the unsubscribe link in the email. Webhooks keep working either way.
 
@@ -43,7 +43,7 @@ Treat the Slack URL like a password: anyone who has it can post to your channel.
 
 | Type | Sent when |
 |------|-----------|
-| `balance.low` | Your balance crossed your alert threshold. |
+| `balance.low` | Your credits crossed your alert threshold. |
 | `key.limit_reached` | A key was refused because it has no credits left (at most once per key per UTC day) or reached its hourly spend cap (at most once per key per UTC hour). |
 | `key.spend_spike` | A key's spend looks unusual against its own history (at most once per key per UTC hour). |
 | `model.deprecated` | A listed model got a deprecation date. |
@@ -73,7 +73,7 @@ Every event is a JSON `POST` with this shape:
 | `type` | Event type. |
 | `created` | When the event happened, in Unix seconds. |
 | `data.user_id` | Your Apertis account id. |
-| `data.balance_usd` | Balance right after the request that crossed the threshold. |
+| `data.balance_usd` | Credits right after the request that crossed the threshold. |
 | `data.threshold_usd` | Your alert threshold. |
 | `data.add_credits_url` | Link to the credits page. It can carry tracking parameters. |
 
