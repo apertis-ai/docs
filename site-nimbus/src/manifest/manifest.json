@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "405f13da7745c79a873eb931970d537a2322faec",
-  "buildId": "405f13da7745c79a873eb931970d537a2322faec.81556fdf1f43",
+  "sourceSha": "8be6e4c765d1dc50ecb7984a746a794ea283c6ac",
+  "buildId": "8be6e4c765d1dc50ecb7984a746a794ea283c6ac.d1fc1113aec1",
   "documents": [
     {
       "id": "page:index",
@@ -249,9 +249,9 @@
       },
       "markdown": {
         "path": "/api/sdks/mcp-server.md",
-        "sha256": "104fcce029d60a7e33f6fa30a252f01ab616d58fd5c98c52a2fa9bb2fa3c30c3"
+        "sha256": "30a693c91de67f047aca7939c825186f5c14c83ed971341b092b82fef6798615"
       },
-      "contentSha256": "104fcce029d60a7e33f6fa30a252f01ab616d58fd5c98c52a2fa9bb2fa3c30c3"
+      "contentSha256": "30a693c91de67f047aca7939c825186f5c14c83ed971341b092b82fef6798615"
     },
     {
       "id": "api:sdks/python-sdk/index",
@@ -663,9 +663,9 @@
       },
       "markdown": {
         "path": "/api/utilities/billing-credits.md",
-        "sha256": "846755a45ceeb77876bd79f641d0124300395dc537d2c5c66c288f3657dc251a"
+        "sha256": "e9db95bc4e3a49d2033262204acfe695e1ddf03d60e9e20246ecec1a088c33b0"
       },
-      "contentSha256": "846755a45ceeb77876bd79f641d0124300395dc537d2c5c66c288f3657dc251a"
+      "contentSha256": "e9db95bc4e3a49d2033262204acfe695e1ddf03d60e9e20246ecec1a088c33b0"
     },
     {
       "id": "api:utilities/model-performance",
@@ -861,9 +861,9 @@
       },
       "markdown": {
         "path": "/authentication/api-keys.md",
-        "sha256": "1adc6f97aa6198464cb1c8208b28b08a1c805a155c1b1e4146ed002e88cf2f11"
+        "sha256": "9359fea6d84bbee790e58587939519fd6fead5d34fe7f44e31f3a59cc30c3dbd"
       },
-      "contentSha256": "1adc6f97aa6198464cb1c8208b28b08a1c805a155c1b1e4146ed002e88cf2f11"
+      "contentSha256": "9359fea6d84bbee790e58587939519fd6fead5d34fe7f44e31f3a59cc30c3dbd"
     },
     {
       "id": "default:authentication/organizations",
@@ -879,9 +879,9 @@
       },
       "markdown": {
         "path": "/authentication/organizations.md",
-        "sha256": "dc524a74588698df0754b2f75852e728fc94384e887c50308d4850f9f5605ce7"
+        "sha256": "71d17d887a958fa2eb73494c554200ebbe9b74edba8e0d6639065200605579f4"
       },
-      "contentSha256": "dc524a74588698df0754b2f75852e728fc94384e887c50308d4850f9f5605ce7"
+      "contentSha256": "71d17d887a958fa2eb73494c554200ebbe9b74edba8e0d6639065200605579f4"
     },
     {
       "id": "default:billing/payg",
@@ -897,16 +897,16 @@
       },
       "markdown": {
         "path": "/billing/payg.md",
-        "sha256": "4388123e3285d9276641f193d8be91f9e1c795268811669baaa2cb9ca8cec5e3"
+        "sha256": "b2ec0ee8686c3d3afdd5746d4e6129e85bc7c3760e04b9114d5df257f34cfc44"
       },
-      "contentSha256": "4388123e3285d9276641f193d8be91f9e1c795268811669baaa2cb9ca8cec5e3"
+      "contentSha256": "b2ec0ee8686c3d3afdd5746d4e6129e85bc7c3760e04b9114d5df257f34cfc44"
     },
     {
       "id": "default:billing/balance-alerts-and-webhooks",
       "sourcePath": "docs/billing/balance-alerts-and-webhooks.md",
       "servedPath": "/billing/balance-alerts-and-webhooks/",
       "canonicalUrl": "https://docs.apertis.ai/billing/balance-alerts-and-webhooks",
-      "title": "Balance Alerts and Webhooks",
+      "title": "Low Credits Alerts and Webhooks",
       "eligibility": {
         "publish": true,
         "search": true,
@@ -915,9 +915,9 @@
       },
       "markdown": {
         "path": "/billing/balance-alerts-and-webhooks.md",
-        "sha256": "f0a8dd69a2fb949dfbdb0170affc4bad618898f674fbd4678ceb9bd7312ddb56"
+        "sha256": "318b00e1e52d58c3fd4837c4e92f94cd3e62c9f28249ac3e181eb97c28f4aca8"
       },
-      "contentSha256": "f0a8dd69a2fb949dfbdb0170affc4bad618898f674fbd4678ceb9bd7312ddb56"
+      "contentSha256": "318b00e1e52d58c3fd4837c4e92f94cd3e62c9f28249ac3e181eb97c28f4aca8"
     },
     {
       "id": "default:billing/payment-methods",
@@ -933,9 +933,9 @@
       },
       "markdown": {
         "path": "/billing/payment-methods.md",
-        "sha256": "cc730f7dd086ec0d62e573b7351c2edc7fede893fb0f1e0b09bbabe8dc977d2f"
+        "sha256": "b18400eb90970fc57fa0e18b1c77955437e308e5800717fb2799c37bfa405111"
       },
-      "contentSha256": "cc730f7dd086ec0d62e573b7351c2edc7fede893fb0f1e0b09bbabe8dc977d2f"
+      "contentSha256": "b18400eb90970fc57fa0e18b1c77955437e308e5800717fb2799c37bfa405111"
     },
     {
       "id": "default:billing/quota-management",
@@ -951,9 +951,9 @@
       },
       "markdown": {
         "path": "/billing/quota-management.md",
-        "sha256": "cf91dccb31bf18735acf865decdd63ec31b4ebe28fc995babf193447d13386fb"
+        "sha256": "f3192a5686686c713084143da5ed5eaa0669ed8fa30f0ef2e80a1d7ce1e3f84c"
       },
-      "contentSha256": "cf91dccb31bf18735acf865decdd63ec31b4ebe28fc995babf193447d13386fb"
+      "contentSha256": "f3192a5686686c713084143da5ed5eaa0669ed8fa30f0ef2e80a1d7ce1e3f84c"
     },
     {
       "id": "default:billing/rate-limits",
@@ -987,9 +987,9 @@
       },
       "markdown": {
         "path": "/billing/per-key-limits.md",
-        "sha256": "10cf0a9f7f4ad8070e2d5abf31ce9d5ee0b315cae33c244a81724979a8193d0f"
+        "sha256": "1cd084c9a95cc29720c4e5c4326f223e01ff267f395a3acf43ec53739feae87b"
       },
-      "contentSha256": "10cf0a9f7f4ad8070e2d5abf31ce9d5ee0b315cae33c244a81724979a8193d0f"
+      "contentSha256": "1cd084c9a95cc29720c4e5c4326f223e01ff267f395a3acf43ec53739feae87b"
     },
     {
       "id": "default:billing/subscription-plans",
@@ -1005,9 +1005,9 @@
       },
       "markdown": {
         "path": "/billing/subscription-plans.md",
-        "sha256": "6568eaace9cce53f9e73251aa1ba8d183de35af72c4200f2096feb45a24a861f"
+        "sha256": "ecc2d1a946bf46d43e0de20b8ef4b7f3716ebccde5a849e96f13df1b6b64115c"
       },
-      "contentSha256": "6568eaace9cce53f9e73251aa1ba8d183de35af72c4200f2096feb45a24a861f"
+      "contentSha256": "ecc2d1a946bf46d43e0de20b8ef4b7f3716ebccde5a849e96f13df1b6b64115c"
     },
     {
       "id": "default:frameworks/django",
@@ -1113,9 +1113,9 @@
       },
       "markdown": {
         "path": "/getting-started/quick-start.md",
-        "sha256": "dd33ff47f37461ff22179e23536d9f7058ed4f250dc3aa56b3eccc3d8062cd34"
+        "sha256": "9cc7514f7fdd8ff0e2acb1c9b23f322378e505ce801f595f986755faa532319f"
       },
-      "contentSha256": "dd33ff47f37461ff22179e23536d9f7058ed4f250dc3aa56b3eccc3d8062cd34"
+      "contentSha256": "9cc7514f7fdd8ff0e2acb1c9b23f322378e505ce801f595f986755faa532319f"
     },
     {
       "id": "default:help/error-codes",
@@ -1131,9 +1131,9 @@
       },
       "markdown": {
         "path": "/help/error-codes.md",
-        "sha256": "46afdcb75a76e0a62b17ae2dfd337f78e703dd49f75446c39c87d8e700f59486"
+        "sha256": "35c9818fa75221fa54178f2f139c5b3bf19959c163e07e304332aec6a2c861ac"
       },
-      "contentSha256": "46afdcb75a76e0a62b17ae2dfd337f78e703dd49f75446c39c87d8e700f59486"
+      "contentSha256": "35c9818fa75221fa54178f2f139c5b3bf19959c163e07e304332aec6a2c861ac"
     },
     {
       "id": "default:help/faq",
@@ -1149,9 +1149,9 @@
       },
       "markdown": {
         "path": "/help/faq.md",
-        "sha256": "5751d2cd560dd8ee94a2287466bbfda26a3d98ddc7c0ca5bddf6e4935a1fa799"
+        "sha256": "f835e812b2dee4020446cf4390e5677e85263a125406a04274cc6fb190d5dd28"
       },
-      "contentSha256": "5751d2cd560dd8ee94a2287466bbfda26a3d98ddc7c0ca5bddf6e4935a1fa799"
+      "contentSha256": "f835e812b2dee4020446cf4390e5677e85263a125406a04274cc6fb190d5dd28"
     },
     {
       "id": "default:help/ideas",
@@ -1203,9 +1203,9 @@
       },
       "markdown": {
         "path": "/help/troubleshooting.md",
-        "sha256": "05987c581534e9258c95480ba97117eea86de09555ed3b46e1a0e5be3c67ffb0"
+        "sha256": "656ba45b463e07581e708d92f6f69870030011ed9a4399b54b29a51e3ceb28ff"
       },
-      "contentSha256": "05987c581534e9258c95480ba97117eea86de09555ed3b46e1a0e5be3c67ffb0"
+      "contentSha256": "656ba45b463e07581e708d92f6f69870030011ed9a4399b54b29a51e3ceb28ff"
     },
     {
       "id": "default:installation/antigravity",

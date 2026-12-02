@@ -8,7 +8,7 @@ Understanding how credits work is essential for managing your API usage and cost
 
 ## Credits Overview
 
-Credits are your available API usage balance, shown in US dollars. Every API request uses credits based on token usage and model pricing. Some API fields and CSV columns carry the same amount in internal units called `quota`, where 1,000,000 = US$1.
+Credits are the money you have available for API usage, shown in US dollars. Every API request uses credits based on token usage and model pricing. Some API fields and CSV columns carry the same amount in internal units called `quota`, where 1,000,000 = US$1.
 
 ```
 Request → Token Count → Model Multiplier → Credits Used
@@ -24,7 +24,7 @@ Each API key has its own credit allocation, in US dollars:
 |---------|-------------|
 | **Remaining credits** | Available credits for this key |
 | **Used credits** | Total consumed by this key |
-| **Unlimited** | No credit limit on the key (uses account balance) |
+| **Unlimited** | No credit limit on the key (uses account credits) |
 
 ### 2. Subscription Allowance
 
@@ -36,13 +36,13 @@ Subscription plans include a monthly allowance, counted in request units (not US
 | **Cycle Used** | Allowance used this cycle |
 | **Reset Date** | When the allowance resets to full |
 
-### 3. Account Balance
+### 3. Account Credits
 
-Your account balance for Pay-As-You-Go (PAYG) usage:
+Your account's credits for Pay-As-You-Go (PAYG) usage:
 
 | Component | Description |
 |-----------|-------------|
-| **Balance** | Current available funds |
+| **Credits** | Current available funds |
 | **Used** | Total spent on PAYG |
 
 ## Usage Calculation
@@ -75,7 +75,7 @@ For current model rates and pricing, visit the [Subscribe page](https://apertis.
 
 View your credit status in the dashboard:
 
-1. **Account Overview** - Total balance and usage
+1. **Account Overview** - Total credits and usage
 2. **API Keys** - Per-key credit status
 3. **Subscription** - Cycle allowance remaining
 4. **Usage History** - Detailed consumption logs
@@ -225,7 +225,7 @@ When credits or the subscription allowance are used up:
 
 1. **API Key Credits**: Requests return `402 Payment Required`
 2. **Subscription Allowance**: Falls back to PAYG per-token billing (if enabled), otherwise returns `402`
-3. **Account Balance**: All requests fail with `402`
+3. **Account Credits**: All requests fail with `402`
 
 ### Error Response
 
@@ -245,7 +245,7 @@ When credits or the subscription allowance are used up:
 |-----------|----------|
 | API key exhausted | Increase the key's credit limit or create a new key |
 | Subscription exhausted | Enable PAYG fallback |
-| Balance exhausted | Add funds to account |
+| Credits exhausted | Add funds to account |
 
 ## Resets
 
