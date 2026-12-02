@@ -98,9 +98,9 @@
     },
     "default:billing/quota-management": {
       "commit": "5da0c17",
-      "decision": "https://github.com/theQuert/stima-api/issues/11203 (credits and plan-allowance wording; headings that said quota were renamed)",
+      "decision": "https://github.com/theQuert/stima-api/issues/11203 (credits and plan-allowance wording; headings that said quota were renamed) ; also https://github.com/theQuert/stima-api/issues/11417 (user-facing balance is called credits; headings that said balance were renamed)",
       "links": {},
-      "headings": { "removed": ["quota-overview", "types-of-quota", "1-api-key-quota", "2-subscription-quota", "quota-calculation", "subscription-quota--per-request-billing", "monitoring-quota-usage", "managing-quota-effectively", "5-set-quota-limits", "quota-alerts", "quota-exhaustion", "quota-reset", "subscription-quota-reset", "manual-quota-reset-admin"] }
+      "headings": { "removed": ["quota-overview", "types-of-quota", "1-api-key-quota", "2-subscription-quota", "quota-calculation", "subscription-quota--per-request-billing", "monitoring-quota-usage", "managing-quota-effectively", "5-set-quota-limits", "quota-alerts", "quota-exhaustion", "quota-reset", "subscription-quota-reset", "manual-quota-reset-admin", "3-account-balance"] }
     },
     "default:billing/subscription-plans": {
       "commit": "5da0c17",
@@ -113,6 +113,12 @@
       "decision": "https://github.com/theQuert/stima-api/issues/11203 (credits and plan-allowance wording; headings that said quota were renamed)",
       "links": {},
       "headings": { "removed": ["quota--billing-errors"] }
+    },
+    "default:billing/payg": {
+      "commit": "3e3e4da",
+      "decision": "https://github.com/theQuert/stima-api/issues/11417 (user-facing balance is called credits; headings that said balance were renamed)",
+      "links": {},
+      "headings": { "removed": ["low-balance-handling", "when-balance-exhausted", "shared-balance", "what-happens-to-unused-payg-balance", "is-there-a-minimum-balance-required"] }
     }
   }
 }
