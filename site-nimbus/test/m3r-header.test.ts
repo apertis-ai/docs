@@ -45,7 +45,9 @@ test('front-matter description wins and leaves the body alone; no prose means no
   assert.throws(() => pageHeaderParts('<p>no title</p><h1>Late</h1>'), /must start with its <h1>/);
 });
 
-test('dates show the author calendar day, whatever the build machine timezone', () => {
-  assert.equal(displayDate('2025-03-01T23:30:00-08:00'), 'Mar 1, 2025');
-  assert.equal(displayDate('2026-12-31T00:10:00+14:00'), 'Dec 31, 2026');
+test('dates show the UTC calendar day, whatever the build machine timezone or the stored offset', () => {
+  assert.equal(displayDate('2025-03-01T23:30:00-08:00'), 'Mar 2, 2025');
+  assert.equal(displayDate('2026-12-31T00:10:00+14:00'), 'Dec 30, 2026');
+  assert.equal(displayDate('2026-11-27T01:00:00+08:00'), 'Nov 26, 2026');
+  assert.equal(displayDate('2026-03-01'), 'Mar 1, 2026');
 });

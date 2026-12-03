@@ -25,7 +25,7 @@ export const GENERATED_DOCS = 'src/content/docs';
 export const GENERATED_PUBLIC = 'src/content/public';
 const MANIFEST_FILE = 'src/manifest/manifest.json';
 /**
- * Page header meta (#8 reading layout), keyed by document id: `updated` is the author date (`%aI`) of
+ * Page header meta (#8 reading layout), keyed by document id: `updated` is the author date (`%aI`, normalised to UTC `Z`) of
  * the last legacy commit touching the source file (`git log -1 %aI HEAD`), carried forward unchanged
  * while the file's bytes (`sourceSha256`) are unchanged, so a squash merge does not move it;
  * `readingMinutes` comes from readingMinutes(). Written here so the build never calls git. It lives in src/content/docs (covered
@@ -320,7 +320,15 @@ export function readingMinutes(clean: string): number {
 export function lastUpdatedOf(repoRoot: string, sourcePath: string): string {
   const date = git(repoRoot, ['log', '-1', '--format=%aI', 'HEAD', '--', sourcePath]);
   if (!/^\d{4}-\d{2}-\d{2}T/.test(date)) throw new ConversionError(`${sourcePath}: no commit up to HEAD touches it`);
-  return date;
+  return toUtcIso(date);
+}
+
+/** Same instant in UTC (`...Z`); public times never carry a local offset. */
+export function toUtcIso(iso: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(iso)) return iso;
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) throw new ConversionError(`bad timestamp ${iso}`);
+  return new Date(t).toISOString().replace(/\.\d{3}Z$/, 'Z');
 }
 
 function escapeHtml(s: string) {
@@ -480,7 +488,7 @@ export function convert({ outRoot = SITE_ROOT, repoRoot = REPO_ROOT, inventory =
     writeFile(outRoot, `${GENERATED_DOCS}${base.servedPath}index.md`, out.render);
     const srcSha = sha256(fs.readFileSync(path.join(repoRoot, row.sourcePath!)));
     const before = committedMeta[base.id];
-    const updated = before?.sourceSha256 === srcSha && before.updated ? before.updated : lastUpdatedOf(repoRoot, row.sourcePath!);
+    const updated = before?.sourceSha256 === srcSha && before.updated ? toUtcIso(before.updated) : lastUpdatedOf(repoRoot, row.sourcePath!);
     pageMeta[base.id] = { updated, sourceSha256: srcSha, readingMinutes: readingMinutes(out.clean) };
     for (const a of out.assets) {
       const dest = path.join(outRoot, GENERATED_PUBLIC, a.publicPath);

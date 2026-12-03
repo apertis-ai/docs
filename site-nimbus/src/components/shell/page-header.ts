@@ -96,9 +96,17 @@ export function pageHeaderParts(html: string, frontDescription?: string): PageHe
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-/** `2025-03-01T10:00:00+08:00` -> `Mar 1, 2025`: the author's own calendar date, independent of the build machine. */
-export function displayDate(iso: string): string {
+/** An ISO timestamp carrying an offset becomes the same instant in UTC (`...Z`); date-only values pass through. Public times are never shown in a local zone. */
+export function toUtcIso(iso: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(iso)) return iso;
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) throw new Error(`page header: bad date ${iso}`);
+  return new Date(t).toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+/** an offset timestamp -> its UTC calendar date, e.g. `Mar 1, 2025` (the UTC calendar date, independent of the build machine). */
+export function displayDate(isoIn: string): string {
+  const iso = toUtcIso(isoIn);
   const [, y, mo, d] = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso) ?? [];
-  if (!y) throw new Error(`page header: bad date ${iso}`);
+  if (!y) throw new Error(`page header: bad date ${isoIn}`);
   return `${MONTHS[Number(mo) - 1]} ${Number(d)}, ${y}`;
 }

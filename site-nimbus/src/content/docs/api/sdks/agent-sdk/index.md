@@ -41,7 +41,7 @@ const getWeather = tool({
 
 const result = callModel({
   model: "claude-sonnet-4-6",
-  input: "What's the weather in Taipei? Then say done.",
+  input: "What's the weather in San Francisco? Then say done.",
   tools: [getWeather],
   stopWhen: [stepCountIs(10), maxCost(0.5), hasToolCall("done")], // OR — any one stops the loop
 });
