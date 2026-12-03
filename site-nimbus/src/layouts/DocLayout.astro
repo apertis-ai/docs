@@ -20,7 +20,7 @@ import TryIt from '../components/try-it/TryIt.astro';
 import { markTryIt } from '../components/try-it/curl.ts';
 import { editUrl } from '../components/shell/edit-link.ts';
 import { buildNavigation, pageNavigation } from '../components/shell/navigation.ts';
-import { displayDate, pageHeaderParts } from '../components/shell/page-header.ts';
+import { displayDate, pageHeaderParts, toUtcIso } from '../components/shell/page-header.ts';
 import { getCollection, getEntry } from 'astro:content';
 import { bylineParts, isNativeArticle, categoryPath, parseRelated, tagPath } from '../contracts/articles.ts';
 import pageMetaFile from '../content/docs/page-meta.json' with { type: 'json' };
@@ -49,7 +49,8 @@ const nav = pageNavigation(buildNavigation((inventoryFile as RouteInventory).rou
 const hasToc = headings.some((h) => h.depth === 2 || h.depth === 3);
 // Converter output (never git at build time): last legacy commit author date and reading time.
 // The live article template (src/pages/blog, `template`) has no source: placeholders the edge replaces.
-const meta = article?.template ? { updated: '2000-01-01', readingMinutes: 1 } : (pageMetaFile as Record<string, { updated: string; readingMinutes: number }>)[doc.id];
+const rawMeta = article?.template ? { updated: '2000-01-01', readingMinutes: 1 } : (pageMetaFile as Record<string, { updated: string; readingMinutes: number }>)[doc.id];
+const meta = rawMeta && { ...rawMeta, updated: toUtcIso(rawMeta.updated) };
 if (!meta) throw new Error(`${doc.id}: no page meta in src/content/docs/page-meta.json; run node converter/convert.ts`);
 const entry = article ? null : await getEntry('docs', doc.servedPath.slice(1, -1));
 if (!article && !entry) throw new Error(`${doc.id}: no content entry for ${doc.servedPath}; the front-matter description would be lost`);
