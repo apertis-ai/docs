@@ -168,6 +168,8 @@ Set an expiration date for temporary or project-specific keys:
 - **Never Expire**: Key remains valid indefinitely
 - **Custom Date**: Key expires on a specific date
 
+After a key expires, requests made with it are refused. About 24 hours before a key with a custom date expires, we email you a reminder with the key's name, its masked value (`sk-...` and the last four characters) and the expiry time in UTC, so you can create a new key or extend the date. The reminder follows your email notification setting in account settings.
+
 ## Types of API Keys
 
 ### Standard API Keys (`sk-apx_`)
