@@ -230,8 +230,8 @@
     "readingMinutes": 1
   },
   "default:authentication/api-keys": {
-    "updated": "2026-12-02T18:30:23+08:00",
-    "sourceSha256": "66fd37a7378289fea25a2d3212794cea9202ec0971f92455191cc799d88ae19f",
+    "updated": "2026-12-03T18:35:31+08:00",
+    "sourceSha256": "7898db0587b7380bfb1071d89a737682624b237f5e4e62b9db34475a1446b58e",
     "readingMinutes": 10
   },
   "default:authentication/organizations": {
