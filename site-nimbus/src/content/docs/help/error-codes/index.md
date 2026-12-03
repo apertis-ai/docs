@@ -124,9 +124,9 @@ Create a new API key or extend the expiration date.
 3. Upgrade subscription plan
 4. Wait for the allowance reset (subscription)
 
-### `insufficient_user_quota`
+### `insufficient_balance`
 
-Returned with HTTP 403 when the account has no pay-as-you-go credits left.
+Returned with HTTP 403 when the account has no pay-as-you-go credits left. The response carries the code `insufficient_user_quota`.
 
 ```json
 {
