@@ -37,7 +37,7 @@ You can have up to 5 endpoints. An endpoint created before event selection exist
 1. In Slack, create an [incoming webhook](https://api.slack.com/messaging/webhooks) for the channel. Its URL starts with `https://hooks.slack.com/services/`.
 2. In **Add endpoint**, select **Slack**, paste that URL and choose the events.
 
-Treat the Slack URL like a password: anyone who has it can post to your channel. Apertis stores it encrypted and afterwards shows only `https://hooks.slack.com/services/********`. Each event is posted as a one-line message, such as `Apertis balance.low: balance is US$4.82, below the US$5.00 threshold`. Slack endpoints have no signing secret; retries, deliveries and resends work as for webhooks.
+Treat the Slack URL like a password: anyone who has it can post to your channel. Apertis stores it encrypted and afterwards shows only `https://hooks.slack.com/services/********`. Each event is posted as a one-line message, such as `Apertis balance.low: credits are US$4.82, below the US$5.00 threshold`. Slack endpoints have no signing secret; retries, deliveries and resends work as for webhooks.
 
 ### Events
 

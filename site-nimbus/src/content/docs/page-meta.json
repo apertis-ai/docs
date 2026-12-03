@@ -175,8 +175,8 @@
     "readingMinutes": 1
   },
   "api:utilities/billing-credits": {
-    "updated": "2026-12-02T16:41:02+08:00",
-    "sourceSha256": "1dcc980453d023bfc084f9f4506cab5de3adc7e0ce957d803fa4df3455d69fc2",
+    "updated": "2026-12-03T09:20:37+08:00",
+    "sourceSha256": "baf56636d4f10466ac6cae42db9c78b483a8c7d2d68433e417090aea46390570",
     "readingMinutes": 4
   },
   "api:utilities/model-performance": {
@@ -240,13 +240,13 @@
     "readingMinutes": 6
   },
   "default:billing/payg": {
-    "updated": "2026-12-02T16:41:02+08:00",
-    "sourceSha256": "d5b2d4cb1dc71f95a3da79250f825bc16acd5a740cb0935eaeb283d81bd19180",
+    "updated": "2026-12-03T09:20:37+08:00",
+    "sourceSha256": "b02da1e96691f60ec3418f5e486095b2141d52d6e18462dd8c85c065fd1c3dbf",
     "readingMinutes": 7
   },
   "default:billing/balance-alerts-and-webhooks": {
-    "updated": "2026-12-02T16:41:02+08:00",
-    "sourceSha256": "318b00e1e52d58c3fd4837c4e92f94cd3e62c9f28249ac3e181eb97c28f4aca8",
+    "updated": "2026-12-03T09:20:37+08:00",
+    "sourceSha256": "0e9101abbaa3bf396264112921cdec4b5e20dbd73ecbeb9fccc08230ebc777dd",
     "readingMinutes": 5
   },
   "default:billing/payment-methods": {
@@ -305,8 +305,8 @@
     "readingMinutes": 3
   },
   "default:help/error-codes": {
-    "updated": "2026-12-02T16:41:02+08:00",
-    "sourceSha256": "b07cc2690932465e5720f046e74d5b06dba092a935a38cf76ab87a6de32d5658",
+    "updated": "2026-12-03T09:20:37+08:00",
+    "sourceSha256": "3db41d8b2b61e542eb8365366235ea42564cbf22034bce8803bb89231c3f78b5",
     "readingMinutes": 5
   },
   "default:help/faq": {
