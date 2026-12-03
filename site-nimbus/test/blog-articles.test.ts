@@ -495,3 +495,16 @@ test('the /blog/ index\'s Blog JSON-LD and its Markdown twin gain the live artic
   const none = await run({ path: '/blog/index.md', statics: { ...STATICS, '/blog/index.md': twin }, upstream: liveUp([]) });
   assert.equal(none.body, twin);
 });
+
+test('/sitemap.xml gains every live article the build does not list, once each; any upstream failure serves it as built', async () => {
+  const built = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://docs.apertis.ai/blog/ci-moved-three-times/</loc></url>\n</urlset>\n';
+  const statics = { ...STATICS, '/sitemap.xml': built };
+  const res = await run({ path: '/sitemap.xml', statics, upstream: liveUp([row(), row({ slug: 'ci-moved-three-times' })]) });
+  assert.equal(res.status, 200);
+  assert.equal(res.body, built.replace('</urlset>', '  <url><loc>https://docs.apertis.ai/blog/edge-notes/</loc><lastmod>2026-11-14</lastmod></url>\n</urlset>'));
+  assert.equal(res.headers.etag, undefined);
+  assert.equal((await run({ path: '/sitemap.xml', statics, upstream: liveUp([]) })).body, built);
+  const down = await run({ path: '/sitemap.xml', statics, upstream: {} });
+  assert.equal(down.body, built);
+  assert.ok(down.logs.some((l) => l.startsWith('blog-articles:')));
+});
