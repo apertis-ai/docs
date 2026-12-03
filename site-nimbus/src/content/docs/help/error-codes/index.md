@@ -126,18 +126,21 @@ Create a new API key or extend the expiration date.
 
 ### `insufficient_balance`
 
+Returned with HTTP 403 when the account has no pay-as-you-go credits left. The response carries the code `insufficient_user_quota`.
+
 ```json
 {
   "error": {
-    "message": "Insufficient account balance",
-    "type": "billing_error",
-    "code": "insufficient_balance"
+    "message": "PAYG credits must be positive. Please top up credits and try again. (request id: 2026120309185834499756371677947)",
+    "type": "api_error",
+    "param": "",
+    "code": "insufficient_user_quota"
   }
 }
 ```
 
 **Solution:**
-Add funds to your account via the dashboard.
+Add credits to your account via the dashboard.
 
 ### `subscription_expired`
 

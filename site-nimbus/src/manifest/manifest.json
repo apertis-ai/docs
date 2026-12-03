@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "8be6e4c765d1dc50ecb7984a746a794ea283c6ac",
-  "buildId": "8be6e4c765d1dc50ecb7984a746a794ea283c6ac.d1fc1113aec1",
+  "sourceSha": "598e1c62e7df6daf09b9f26c877eb540ea154857",
+  "buildId": "598e1c62e7df6daf09b9f26c877eb540ea154857.d1fc1113aec1",
   "documents": [
     {
       "id": "page:index",
@@ -663,9 +663,9 @@
       },
       "markdown": {
         "path": "/api/utilities/billing-credits.md",
-        "sha256": "e9db95bc4e3a49d2033262204acfe695e1ddf03d60e9e20246ecec1a088c33b0"
+        "sha256": "e2b3f86721ea420b5f0b242b40c274add43776871e4bf14cb3cbca89ec75fd63"
       },
-      "contentSha256": "e9db95bc4e3a49d2033262204acfe695e1ddf03d60e9e20246ecec1a088c33b0"
+      "contentSha256": "e2b3f86721ea420b5f0b242b40c274add43776871e4bf14cb3cbca89ec75fd63"
     },
     {
       "id": "api:utilities/model-performance",
@@ -897,9 +897,9 @@
       },
       "markdown": {
         "path": "/billing/payg.md",
-        "sha256": "b2ec0ee8686c3d3afdd5746d4e6129e85bc7c3760e04b9114d5df257f34cfc44"
+        "sha256": "f33097640224a0212eda5c91e185ef8871290599685df534a0d97f060eb13a4a"
       },
-      "contentSha256": "b2ec0ee8686c3d3afdd5746d4e6129e85bc7c3760e04b9114d5df257f34cfc44"
+      "contentSha256": "f33097640224a0212eda5c91e185ef8871290599685df534a0d97f060eb13a4a"
     },
     {
       "id": "default:billing/balance-alerts-and-webhooks",
@@ -915,9 +915,9 @@
       },
       "markdown": {
         "path": "/billing/balance-alerts-and-webhooks.md",
-        "sha256": "318b00e1e52d58c3fd4837c4e92f94cd3e62c9f28249ac3e181eb97c28f4aca8"
+        "sha256": "0e9101abbaa3bf396264112921cdec4b5e20dbd73ecbeb9fccc08230ebc777dd"
       },
-      "contentSha256": "318b00e1e52d58c3fd4837c4e92f94cd3e62c9f28249ac3e181eb97c28f4aca8"
+      "contentSha256": "0e9101abbaa3bf396264112921cdec4b5e20dbd73ecbeb9fccc08230ebc777dd"
     },
     {
       "id": "default:billing/payment-methods",
@@ -1131,9 +1131,9 @@
       },
       "markdown": {
         "path": "/help/error-codes.md",
-        "sha256": "35c9818fa75221fa54178f2f139c5b3bf19959c163e07e304332aec6a2c861ac"
+        "sha256": "cfbc8419b1fc492a10fce04bf703b51cd114500942697dffabd0fcc9885715f7"
       },
-      "contentSha256": "35c9818fa75221fa54178f2f139c5b3bf19959c163e07e304332aec6a2c861ac"
+      "contentSha256": "cfbc8419b1fc492a10fce04bf703b51cd114500942697dffabd0fcc9885715f7"
     },
     {
       "id": "default:help/faq",

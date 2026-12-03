@@ -1,11 +1,11 @@
 {
   "api:index": {
-    "updated": "2026-12-01T15:52:33+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "3baf4cb7b6ec87dd9d89210580952b557625ac0b07578ab857e4e4785e719076",
     "readingMinutes": 3
   },
   "api:audio-video/audio": {
-    "updated": "2026-12-01T15:52:33+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "6d06b5becea74a349a7eb8115c8be24b69e544209f2f945ea2bbcaecd8aff630",
     "readingMinutes": 6
   },
@@ -30,7 +30,7 @@
     "readingMinutes": 1
   },
   "api:sdks/agent-sdk": {
-    "updated": "2026-12-01T15:49:49+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "4fd99d080ce639c01e971c6dc1f03709c878bbc6ad03f36eefea0cba7e630ed3",
     "readingMinutes": 2
   },
@@ -40,7 +40,7 @@
     "readingMinutes": 1
   },
   "api:sdks/cli": {
-    "updated": "2026-12-01T15:49:49+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "9352c229ccf32490dff5faa45f510feb5a1726a36c26a3180853e2bc004e05f9",
     "readingMinutes": 2
   },
@@ -60,7 +60,7 @@
     "readingMinutes": 1
   },
   "api:sdks/mcp-server": {
-    "updated": "2026-12-02T16:41:02+08:00",
+    "updated": "2026-12-02T18:30:23+08:00",
     "sourceSha256": "f7fb064b56281faf7110a22cc3c0152db49a2c12e8f332f9fd147ebbcbcc50c6",
     "readingMinutes": 5
   },
@@ -135,7 +135,7 @@
     "readingMinutes": 2
   },
   "api:search/web-search": {
-    "updated": "2026-12-01T15:49:49+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "131420b54a3a67c9fccb1c81f4d5f29e28ae9f02de286257c0cb9b0029e1aeaa",
     "readingMinutes": 3
   },
@@ -155,7 +155,7 @@
     "readingMinutes": 5
   },
   "api:text-generation/prompt-cache": {
-    "updated": "2026-12-01T15:49:49+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "98e214281763e103071b5994ea0c6e2a67ef9ff037363cda2c55283ccd69135b",
     "readingMinutes": 2
   },
@@ -175,8 +175,8 @@
     "readingMinutes": 1
   },
   "api:utilities/billing-credits": {
-    "updated": "2026-12-02T16:41:02+08:00",
-    "sourceSha256": "1dcc980453d023bfc084f9f4506cab5de3adc7e0ce957d803fa4df3455d69fc2",
+    "updated": "2026-12-03T09:20:37+08:00",
+    "sourceSha256": "baf56636d4f10466ac6cae42db9c78b483a8c7d2d68433e417090aea46390570",
     "readingMinutes": 4
   },
   "api:utilities/model-performance": {
@@ -190,7 +190,7 @@
     "readingMinutes": 3
   },
   "api:utilities/organization-usage-costs": {
-    "updated": "2026-12-01T15:49:49+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "f3840270d57b45fcd104c145420b1941fe0b1ded3328358b68f8ecb86ac56d38",
     "readingMinutes": 7
   },
@@ -200,7 +200,7 @@
     "readingMinutes": 6
   },
   "api:utilities/models": {
-    "updated": "2026-12-01T15:52:33+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "920e73a759bb51431c5bf248d580bb3792d7e5f81865ecf3c099ca7a97e85b9f",
     "readingMinutes": 3
   },
@@ -230,47 +230,47 @@
     "readingMinutes": 1
   },
   "default:authentication/api-keys": {
-    "updated": "2026-12-02T16:41:02+08:00",
+    "updated": "2026-12-02T18:30:23+08:00",
     "sourceSha256": "66fd37a7378289fea25a2d3212794cea9202ec0971f92455191cc799d88ae19f",
     "readingMinutes": 10
   },
   "default:authentication/organizations": {
-    "updated": "2026-12-02T16:41:02+08:00",
+    "updated": "2026-12-02T18:30:23+08:00",
     "sourceSha256": "71d17d887a958fa2eb73494c554200ebbe9b74edba8e0d6639065200605579f4",
     "readingMinutes": 6
   },
   "default:billing/payg": {
-    "updated": "2026-12-02T16:41:02+08:00",
-    "sourceSha256": "d5b2d4cb1dc71f95a3da79250f825bc16acd5a740cb0935eaeb283d81bd19180",
+    "updated": "2026-12-03T09:20:37+08:00",
+    "sourceSha256": "b02da1e96691f60ec3418f5e486095b2141d52d6e18462dd8c85c065fd1c3dbf",
     "readingMinutes": 7
   },
   "default:billing/balance-alerts-and-webhooks": {
-    "updated": "2026-12-02T16:41:02+08:00",
-    "sourceSha256": "318b00e1e52d58c3fd4837c4e92f94cd3e62c9f28249ac3e181eb97c28f4aca8",
+    "updated": "2026-12-03T09:20:37+08:00",
+    "sourceSha256": "0e9101abbaa3bf396264112921cdec4b5e20dbd73ecbeb9fccc08230ebc777dd",
     "readingMinutes": 5
   },
   "default:billing/payment-methods": {
-    "updated": "2026-12-02T16:41:02+08:00",
+    "updated": "2026-12-02T18:30:23+08:00",
     "sourceSha256": "41c3ca1d8bfd2119f649bac7834639d5fe1ccb9a205d1224e9d5cbd35b03b893",
     "readingMinutes": 7
   },
   "default:billing/quota-management": {
-    "updated": "2026-12-02T16:41:02+08:00",
+    "updated": "2026-12-02T18:30:23+08:00",
     "sourceSha256": "79c23556581443ff6a04ff250f25a14eb48f761e302e6f97cb61a1ab281a5884",
     "readingMinutes": 9
   },
   "default:billing/rate-limits": {
-    "updated": "2026-12-01T15:52:33+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "4faa6f4f4065fe4bebfa8cbae0b4c68cbabeb35c7412bcd917af3ff9f886d96c",
     "readingMinutes": 5
   },
   "default:billing/per-key-limits": {
-    "updated": "2026-12-02T16:41:02+08:00",
+    "updated": "2026-12-02T18:30:23+08:00",
     "sourceSha256": "e0bda0a008aad42079f19148f1f86063c5da4d3483f38dcf32adb315b5e7dbcd",
     "readingMinutes": 7
   },
   "default:billing/subscription-plans": {
-    "updated": "2026-12-02T16:41:02+08:00",
+    "updated": "2026-12-02T18:30:23+08:00",
     "sourceSha256": "d960f7845e78e4f969ade2fd6f5f72dd3ad8495487725c754b11d283f3cb52ed",
     "readingMinutes": 7
   },
@@ -300,17 +300,17 @@
     "readingMinutes": 1
   },
   "default:getting-started/quick-start": {
-    "updated": "2026-12-02T16:41:02+08:00",
+    "updated": "2026-12-02T18:30:23+08:00",
     "sourceSha256": "5702ca0d19e3a0c7e0b276247db57a7f71f61a4e359797b003dd13d96599b280",
     "readingMinutes": 3
   },
   "default:help/error-codes": {
-    "updated": "2026-12-02T16:41:02+08:00",
-    "sourceSha256": "b07cc2690932465e5720f046e74d5b06dba092a935a38cf76ab87a6de32d5658",
+    "updated": "2026-12-03T09:24:35+08:00",
+    "sourceSha256": "ef67dc58a37d1b998fa0cd7aefdd922cc1ce54c4c301b113e1df3294f87cd054",
     "readingMinutes": 5
   },
   "default:help/faq": {
-    "updated": "2026-12-02T16:41:02+08:00",
+    "updated": "2026-12-02T18:30:23+08:00",
     "sourceSha256": "5710ac5862d1d56def92885a78a0673de251e52c8e15bf6eff833db5f7b10c9a",
     "readingMinutes": 7
   },
@@ -325,7 +325,7 @@
     "readingMinutes": 4
   },
   "default:help/troubleshooting": {
-    "updated": "2026-12-02T16:41:02+08:00",
+    "updated": "2026-12-02T18:30:23+08:00",
     "sourceSha256": "e7330c24cb84148d6cf273a7a17dd1fbb8476d1f00fa736da0b3ac7b322ed7a9",
     "readingMinutes": 4
   },
@@ -375,12 +375,12 @@
     "readingMinutes": 2
   },
   "default:installation/cursor": {
-    "updated": "2026-12-01T15:49:49+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "43cca6d396b44d614bd1d4ad037da555f7d0b6416fd99b9af4e3ecd0dc0419a2",
     "readingMinutes": 3
   },
   "default:installation/goose": {
-    "updated": "2026-12-01T15:49:49+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "bbdb17d02092888af06c45bdc791ee9f2051436f87d675b4120482cec64afb86",
     "readingMinutes": 3
   },
@@ -420,7 +420,7 @@
     "readingMinutes": 3
   },
   "default:intro": {
-    "updated": "2026-12-01T15:49:49+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "982d45b7a01e30d7055382c5fc829e2cde7cd1fae37d28a5d8aa4ccf85b10688",
     "readingMinutes": 2
   },
@@ -435,7 +435,7 @@
     "readingMinutes": 1
   },
   "default:security/best-practices": {
-    "updated": "2026-12-01T15:49:49+08:00",
+    "updated": "2026-12-01T19:24:46+08:00",
     "sourceSha256": "2c6f40dadce80ba5d3974e2a7950308c2d923511c7c840237d93aef7ef8872cf",
     "readingMinutes": 5
   },

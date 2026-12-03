@@ -24,7 +24,7 @@ Add Funds → Make Requests → Deduct from Credits → Top Up When Low
 |---------|------|--------------|
 | Commitment | None | Monthly/Yearly |
 | Pricing | Standard rates | Discounted rates |
-| Allowance Reset | Never (balance-based) | Monthly cycle |
+| Allowance Reset | Never (credits-based) | Monthly cycle |
 | Best For | Variable usage | Predictable usage |
 | Minimum top-up | $15 (card) | Plan price |
 
@@ -192,8 +192,8 @@ response = requests.get(
 )
 
 credits = response.json()
-balance = credits["payg"]["account_credits"]
-print(f"Current balance: ${balance:.2f} USD")
+account_credits = credits["payg"]["account_credits"]
+print(f"Current credits: ${account_credits:.2f} USD")
 ```
 
 ## Low Credits Handling
@@ -212,9 +212,10 @@ print(f"Current balance: ${balance:.2f} USD")
 ```json
 {
   "error": {
-    "message": "Insufficient account balance",
-    "type": "billing_error",
-    "code": "insufficient_balance"
+    "message": "PAYG credits must be positive. Please top up credits and try again. (request id: 2026120309185834499756371677947)",
+    "type": "api_error",
+    "param": "",
+    "code": "insufficient_user_quota"
   }
 }
 ```
@@ -325,7 +326,7 @@ response = client.chat.completions.create(
 
 ### Self-Serve Refund of Unused Credit
 
-From December 3, 2026, for 7 days (168 hours) after paying for an API credit top-up by card, manual or automatic, you can refund the credit you have not used. Request it yourself from the Billing page of your account. For an organization's balance, a member who can manage the organization's billing can request it.
+From December 3, 2026, for 7 days (168 hours) after paying for an API credit top-up by card, manual or automatic, you can refund the credit you have not used. Request it yourself from the Billing page of your account. For an organization's credits, a member who can manage the organization's billing can request it.
 
 - The refund is the cash you actually paid for that top-up, less the credit used since, valued at list price (US$1 of credit for US$1), and never more than you paid
 - It goes back to the card that paid

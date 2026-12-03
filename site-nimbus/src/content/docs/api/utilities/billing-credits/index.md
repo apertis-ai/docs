@@ -173,7 +173,7 @@ The `payg` section separates **account-level** and **token-level** information:
 - **`account_credits`**: The total remaining credits of the user account, shared across all tokens.
 - **`token_*` fields**: Credits specific to the API key used in the request. Each token can have its own credit allocation and limits.
 
-When a token is set to unlimited (`token_is_unlimited: true`), `token_remaining` and `token_total` return `"unlimited"` since the token itself has no cap — but `account_credits` still shows the real account balance.
+When a token is set to unlimited (`token_is_unlimited: true`), `token_remaining` and `token_total` return `"unlimited"` since the token itself has no cap — but `account_credits` still shows the account's real credits.
 
 ### Python Example
 
@@ -187,7 +187,7 @@ response = requests.get(
 credits = response.json()
 
 payg = credits["payg"]
-print(f"Account Balance: ${payg['account_credits']:.2f} USD")
+print(f"Account credits: ${payg['account_credits']:.2f} USD")
 
 if payg["token_is_unlimited"]:
     print("Token: unlimited")
