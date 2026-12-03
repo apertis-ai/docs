@@ -13,6 +13,8 @@
 //     build already publishes skipped. A tag or category page only live articles have is rendered into the listing
 //     template (/blog/_listing/).
 //   - The two templates themselves answer 404.
+//   - /sitemap.xml (served through functions/sitemap.xml.ts): the built sitemap plus a <url> for every live article it
+//     does not list, so a published article is in the sitemap without a rebuild.
 // A live article whose page, tag page or author page would be a retired legacy blog path is shown nowhere, as the
 // converter refuses such a committed article.
 // The API's origin is a constant; a request contributes only a path that passed the slug pattern, and the edge cache
@@ -42,7 +44,7 @@ const RESERVED = new Set(['tags', 'categories', 'authors']);
 type Route =
   | { kind: 'article'; slug: string; slash: boolean }
   | { kind: 'markdown'; slug: string }
-  | { kind: 'index' | 'indexmd' | 'tags' | 'categories' }
+  | { kind: 'index' | 'indexmd' | 'tags' | 'categories' | 'sitemap' }
   | { kind: 'tag' | 'category' | 'author'; slug: string }
   | { kind: 'template' }
   | { kind: 'other' };
@@ -51,6 +53,7 @@ type Route =
 export function route(pathname: string): Route {
   if (pathname === ARTICLE_TEMPLATE_PATH || pathname === LISTING_TEMPLATE_PATH) return { kind: 'template' };
   if (pathname === '/blog/') return { kind: 'index' };
+  if (pathname === '/sitemap.xml') return { kind: 'sitemap' };
   if (pathname === '/blog/index.md') return { kind: 'indexmd' };
   if (pathname === TAGS_PATH) return { kind: 'tags' };
   if (pathname === CATEGORIES_PATH) return { kind: 'categories' };
@@ -101,6 +104,7 @@ export function handler(deps: Deps) {
       if (r.kind === 'article') return await live.article(r.slug, r.slash, res);
       if (r.kind === 'markdown') return await live.markdown(r.slug, res);
       if (r.kind === 'indexmd') return await live.indexMarkdown(res);
+      if (r.kind === 'sitemap') return await live.sitemap(res);
       return await live.listing(r, res);
     } catch (e) {
       deps.log('blog-articles:', e instanceof Error ? e.message : e);
@@ -270,7 +274,19 @@ class Live {
     return new Response(`${text.trimEnd()}\n${fresh.map((x) => blogLine({ title: x.title, url: `${MANIFEST_SITE}/blog/${x.slug}/`, description: x.description })).join('\n')}\n`, { status: 200, headers });
   }
 
-  async listing(r: Exclude<Route, { kind: 'article' | 'markdown' | 'indexmd' | 'template' | 'other' }>, res: Response): Promise<Response> {
+  async sitemap(res: Response): Promise<Response> {
+    const xml = await res.text();
+    this.fallback = new Response(xml, res);
+    const fresh = (await this.rows()).filter((x) => !xml.includes(`<loc>${MANIFEST_SITE}/blog/${x.slug}/</loc>`));
+    if (!fresh.length || !xml.includes('</urlset>')) return this.fallback;
+    const headers = new Headers(res.headers);
+    headers.delete('etag');
+    headers.delete('content-length');
+    const urls = fresh.map((x) => `  <url><loc>${MANIFEST_SITE}/blog/${x.slug}/</loc><lastmod>${escapeHtml(publishedDay(x))}</lastmod></url>\n`).join('');
+    return new Response(xml.replace('</urlset>', `${urls}</urlset>`), { status: 200, headers });
+  }
+
+  async listing(r: Exclude<Route, { kind: 'article' | 'markdown' | 'indexmd' | 'sitemap' | 'template' | 'other' }>, res: Response): Promise<Response> {
     const all = await this.rows();
     if (res.status === 404) {
       // A tag or category page only live articles have.
