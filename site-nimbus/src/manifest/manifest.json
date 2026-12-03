@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "598e1c62e7df6daf09b9f26c877eb540ea154857",
-  "buildId": "598e1c62e7df6daf09b9f26c877eb540ea154857.deaf7a19c80d",
+  "sourceSha": "05d2daf2ee2978493468c4212af007de36f338cf",
+  "buildId": "05d2daf2ee2978493468c4212af007de36f338cf.80d5b6c42f5d",
   "documents": [
     {
       "id": "page:index",
@@ -141,9 +141,9 @@
       },
       "markdown": {
         "path": "/api/sdks/agent-sdk.md",
-        "sha256": "4fd99d080ce639c01e971c6dc1f03709c878bbc6ad03f36eefea0cba7e630ed3"
+        "sha256": "1f5bfe712189b83c8b34fff46dfb5a72d079d60b6addf00c2b1c4ee96b332b8a"
       },
-      "contentSha256": "4fd99d080ce639c01e971c6dc1f03709c878bbc6ad03f36eefea0cba7e630ed3"
+      "contentSha256": "1f5bfe712189b83c8b34fff46dfb5a72d079d60b6addf00c2b1c4ee96b332b8a"
     },
     {
       "id": "api:sdks/ai-sdk-provider",
