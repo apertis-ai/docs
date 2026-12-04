@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "05d2daf2ee2978493468c4212af007de36f338cf",
-  "buildId": "05d2daf2ee2978493468c4212af007de36f338cf.80d5b6c42f5d",
+  "sourceSha": "bddf17722b571e052c2092b29726d1e208a8e8d4",
+  "buildId": "bddf17722b571e052c2092b29726d1e208a8e8d4.80d5b6c42f5d",
   "documents": [
     {
       "id": "page:index",
@@ -897,9 +897,9 @@
       },
       "markdown": {
         "path": "/billing/payg.md",
-        "sha256": "f33097640224a0212eda5c91e185ef8871290599685df534a0d97f060eb13a4a"
+        "sha256": "5ed303e09e0d34ba6ffb0f196b21dfada03f4be241c380ab8535deea2174ee24"
       },
-      "contentSha256": "f33097640224a0212eda5c91e185ef8871290599685df534a0d97f060eb13a4a"
+      "contentSha256": "5ed303e09e0d34ba6ffb0f196b21dfada03f4be241c380ab8535deea2174ee24"
     },
     {
       "id": "default:billing/balance-alerts-and-webhooks",
@@ -1131,9 +1131,9 @@
       },
       "markdown": {
         "path": "/help/error-codes.md",
-        "sha256": "cfbc8419b1fc492a10fce04bf703b51cd114500942697dffabd0fcc9885715f7"
+        "sha256": "5779ebac4305e99c94a7f64603a9e9c13e6fb8281612922018671707e1826ac8"
       },
-      "contentSha256": "cfbc8419b1fc492a10fce04bf703b51cd114500942697dffabd0fcc9885715f7"
+      "contentSha256": "5779ebac4305e99c94a7f64603a9e9c13e6fb8281612922018671707e1826ac8"
     },
     {
       "id": "default:help/faq",
