@@ -447,6 +447,24 @@ Retry-After: 45
 
 See [Per-Key Limits and Budget Blocks](/billing/per-key-limits) for every limit a key can carry.
 
+### `topup_rate_limited`
+
+```json
+{
+  "error": {
+    "message": "Too many top-up attempts. Please try again later.",
+    "type": "rate_limit_error",
+    "code": "topup_rate_limited"
+  }
+}
+```
+
+Returned with HTTP 429 when an account makes too many top-up attempts in a short period. This protects accounts from card fraud and does not affect normal use.
+
+**Solutions:**
+1. Wait for `Retry-After` seconds (also returned as `retry_after_seconds`) and try again
+2. Contact support if the pause continues
+
 ---
 
 ## Server Errors (5xx)

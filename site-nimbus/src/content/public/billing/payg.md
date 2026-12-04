@@ -58,6 +58,8 @@ All payments are securely processed through **Stripe**.
 4. Choose payment method
 5. Complete payment
 
+To protect accounts from card fraud, repeated top-up attempts in a short period may be paused. If that happens, the dashboard tells you when you can try again. If the pause continues or you think it is a mistake, contact support.
+
 ### Minimum Top-Up
 
 | Method | Minimum |
