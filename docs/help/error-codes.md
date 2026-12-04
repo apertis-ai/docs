@@ -451,11 +451,11 @@ See [Per-Key Limits and Budget Blocks](../billing/per-key-limits) for every limi
 
 ```json
 {
-  "error": {
-    "message": "Too many top-up attempts. Please try again later.",
-    "type": "rate_limit_error",
-    "code": "topup_rate_limited"
-  }
+  "success": false,
+  "code": "topup_rate_limited",
+  "reason": "burst",
+  "retry_after_seconds": 1800,
+  "message": "Too many top-up attempts. Please wait before trying again, or contact support."
 }
 ```
 
