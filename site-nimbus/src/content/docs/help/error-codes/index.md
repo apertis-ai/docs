@@ -459,7 +459,7 @@ See [Per-Key Limits and Budget Blocks](/billing/per-key-limits) for every limit 
   "code": "topup_rate_limited",
   "reason": "burst",
   "retry_after_seconds": 1800,
-  "message": "Too many top-up attempts. Please wait before trying again, or contact support."
+  "message": "Top-ups are paused for this account after several attempts in a short time. Try again after the time shown, or contact support."
 }
 ```
 
