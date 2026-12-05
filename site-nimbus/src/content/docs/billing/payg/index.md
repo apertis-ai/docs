@@ -142,6 +142,7 @@ Automatically add funds when your credits drop below a threshold.
 | **Threshold** | Credits level to trigger |
 | **Amount** | Amount to add each time |
 | **Payment Method** | Card to charge |
+| **Monthly limit** | Maximum auto top-up may charge in one calendar month. When you turn auto top-up on for the first time, it starts at 10 times the reload amount. You can raise it, or enter 0 for no limit. Auto top-ups set up before this change keep their setting. At 80% of the monthly limit (counting completed charges only), you get one email that month. |
 
 ### Example Setup
 

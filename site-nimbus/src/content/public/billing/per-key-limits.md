@@ -23,6 +23,12 @@ You set these in the dashboard when you create or edit a key.
 | **Allowed models** | The only models the key may call. Empty means all models available to you. | — |
 | **IP allowlist** (subnet) | The only client addresses the key may be used from. | — |
 
+A key created from now on starts with a daily spend limit of US$100. You can raise it, lower it or clear it (no limit) when you create the key, or later in the key's settings. Keys that existed before this change keep their current setting.
+
+When you create a key through the API, sending `spend_limit_quota_per_day: 0` means no limit. Leaving the field out applies the US$100 default.
+
+When a key reaches 80% of its daily limit, the account owner gets one email for that key that UTC day, unless email notifications are turned off. Organization keys get no email.
+
 Your account can also have its own **monthly spending limit**, and an organization workspace can have a **monthly spending cap**. Both are checked at the same point as a key's monthly limit and use the same error code.
 
 > **Tip: Use a monthly limit for a hard budget**
