@@ -448,17 +448,8 @@ test('every document page opens with the header block: tag, title, description, 
     assert.ok((await text('article .doc-header__desc')).length > 10, p);
     assert.ok(await page.isVisible('article .doc-meta'), p);
   }
-  // No qualifying description (no front-matter description, and later paragraphs are never borrowed): no
-  // element and no gap, the meta row follows the title at its usual distance. Chat Completions gained a
-  // front-matter description in docs-reader-features (llms.txt), so the example is now Responses.
-  await page.goto(base + '/api/text-generation/responses/', { waitUntil: 'load' });
-  assert.equal(await page.$('article .doc-header__desc') === null, true);
-  const gap = await page.evaluate(() => {
-    const h1 = document.querySelector('article .doc-header h1')!.getBoundingClientRect();
-    const meta = document.querySelector<HTMLElement>('article .doc-header__meta')!;
-    return { gap: Math.round(meta.getBoundingClientRect().top - h1.bottom), margin: parseFloat(getComputedStyle(meta).marginTop) };
-  });
-  assert.equal(gap.gap, Math.round(gap.margin), JSON.stringify(gap));
+  // The no-description case left the corpus when Responses, the last document page without one, gained a
+  // front-matter description (apertis-ai/docs#111, stima-api#12167); there is no page left to drive it.
   await context.close();
 });
 
