@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 import { buildHashOf, convertDocument, decodeEntities, readInventory } from '../converter/convert.ts';
-import { RETIRED_TARGET, publicationFiles, shikiClassErrors, sortShikiCss } from '../converter/integration.ts';
+import { LEGACY_REDIRECTS, RETIRED_TARGET, publicationFiles, shikiClassErrors, sortShikiCss } from '../converter/integration.ts';
 import { buildNavigation, pageNavigation } from '../src/components/shell/navigation.ts';
 import type { ManifestV1 } from '../src/contracts/manifest.ts';
 import type { InventoryRoute, RouteInventory } from '../src/contracts/navigation.ts';
@@ -92,9 +92,18 @@ test('publication files: sitemap from published HTML routes; _redirects only for
   ] as unknown as InventoryRoute[];
   const files = publicationFiles(m, rows, out);
   assert.deepEqual([...files['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]),
-    ['https://docs.apertis.ai/a/?x=1&amp;y=2', 'https://docs.apertis.ai/b/', 'https://docs.apertis.ai/search/']);
-  assert.deepEqual(files._redirects.split('\n').filter((l) => l && !l.startsWith('#')),
+    ['https://docs.apertis.ai/a/?x=1&amp;y=2', 'https://docs.apertis.ai/b/']); // /search/ is published but noindex: not listed
+  assert.deepEqual(files._redirects.split('\n').filter((l) => l && !l.startsWith('#') && l.endsWith(' 200')),
     [`/404 ${RETIRED_TARGET} 200`, `/404/ ${RETIRED_TARGET} 200`, `/404.html ${RETIRED_TARGET} 200`]);
+  // The legacy paths: a 301 each, bare and with the slash, ahead of the retired rewrites.
+  const moved = files._redirects.split('\n').filter((l) => l && !l.startsWith('#') && l.endsWith(' 301'));
+  assert.deepEqual(moved, LEGACY_REDIRECTS.flatMap(([from, to]) => [`${from} ${to} 301`, `${from}/ ${to} 301`]));
+  assert.ok(moved.includes('/api/audio/speech /api/audio-video/audio/ 301') && moved.includes('/installation/ /installation/claude-code/ 301'));
+  // A redirect never shadows a page dist serves.
+  fs.mkdirSync(path.join(out, 'api/video'), { recursive: true });
+  fs.writeFileSync(path.join(out, 'api/video/index.html'), 'x');
+  assert.throws(() => publicationFiles(m, rows, out), /redirect source \/api\/video is served by dist/);
+  fs.rmSync(path.join(out, 'api'), { recursive: true });
   fs.mkdirSync(path.join(out, RETIRED_TARGET.slice(1)));
   fs.writeFileSync(path.join(out, RETIRED_TARGET.slice(1), 'index.html'), 'x');
   assert.throws(() => publicationFiles(m, rows, out), /must not exist/);

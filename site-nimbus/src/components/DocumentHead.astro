@@ -2,11 +2,13 @@
 // Document identity for one manifest entry: <title>, canonical, search/social metadata and the
 // apertis-docs:* metas. Charset/viewport belong to the page or layout head. Do not combine with Nimbus's
 // NimbusHead, which emits its own canonical (from Astro.url.pathname) and a sitemap-index link.
-// The description comes from the page's front matter only (never generated); without one the description,
-// og:description and twitter:description tags are omitted.
+// The description is the page's front matter, else (DocLayout) the header's lead sentence when it is a sentence of
+// 50-160 characters (metaDescription); without either, the description, og:description and twitter:description tags
+// are omitted. A page without a social card of its own gets the site's default card.
 import type { ManifestDocument } from '../contracts/manifest.ts';
 import { MANIFEST_SITE } from '../contracts/manifest.ts';
 import { bylineParts } from '../contracts/articles.ts';
+import defaultCard from '../assets/brand/docs-card.png';
 import { PAGE_META, blogLd, bylineAuthor, safeJsonLd, servedUrl, titleSuffix, type SeoProps } from '../contracts/page.ts';
 
 interface Props extends SeoProps {
@@ -20,7 +22,8 @@ const fullTitle = doc.title + suffix;
 const desc = description?.replace(/\s+/g, ' ').trim() || null;
 // A native article is shared as a post: its own title without the site suffix, a large card, a byline.
 const socialTitle = post ? doc.title : fullTitle;
-const card = post?.image ?? blog?.image;
+// Every page has a social card: its own (an article's, the blog index's), else the site's default 1200x630.
+const card = post?.image ?? blog?.image ?? defaultCard;
 const image = card ? new URL(card.src, MANIFEST_SITE).toString() : null;
 const author = post ? bylineAuthor(post.author) : null;
 const jsonLd = url && article ? [
@@ -34,7 +37,7 @@ const jsonLd = url && article ? [
     ...(post ? { datePublished: post.published, author: 'jobTitle' in author! ? { ...author, url: new URL(bylineParts(post.author).path, MANIFEST_SITE).toString() } : author } : {}),
     ...(post?.tags?.length ? { keywords: post.tags.join(', ') } : {}),
     ...(updated ? { dateModified: updated } : {}),
-    ...(image ? { image } : {}),
+    ...(image && (post?.image || blog?.image) ? { image } : {}),
     publisher: { '@type': 'Organization', name: 'Apertis', url: 'https://apertis.ai' },
   },
   ...(trail.length ? [{

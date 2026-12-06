@@ -16,7 +16,7 @@ const doc: ManifestDocument = {
   eligibility: row.eligibility, markdown: null, contentSha256: '',
 };
 ---
-<BaseLayout doc={doc} buildId={manifest.buildId}>
+<BaseLayout doc={doc} buildId={manifest.buildId} noindex>
   <main id="main">
     <h1>{row.live.title}</h1>
     <p><button type="button" data-open-surface="search">Open search</button></p>

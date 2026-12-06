@@ -28,6 +28,8 @@ import { cn } from '@/lib/utils';
 import { documentAt, manifest } from '../manifest/manifest.ts';
 
 const doc = documentAt('/');
+// The home page has no front matter (it is page:index): its search snippet is written here (growth meta-rewrites 2026-12-06).
+const HOME_DESCRIPTION = 'Apertis docs: guides, API reference and integration setup for calling leading AI models through one OpenAI-compatible API key.';
 const hasArticles = manifest.documents.some(isNativeArticle);
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 // Monochrome provider marks (currentColor), their <title> dropped: the name beside each mark labels it.
@@ -39,7 +41,7 @@ const providers = [
 ].map(([name, svg]) => ({ name, svg: mark(svg) }));
 const more = (count: number) => `and ${count - providers.length} more`;
 ---
-<BaseLayout doc={doc} buildId={manifest.buildId}>
+<BaseLayout doc={doc} buildId={manifest.buildId} seo={{ description: HOME_DESCRIPTION }}>
   <main class="landing" id="main">
     <section class="shell-container hero" aria-labelledby="hero-title">
       <h1 class="hero__title" id="hero-title">Build with Apertis</h1>

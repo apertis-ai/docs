@@ -389,6 +389,8 @@ export function renderArticle(template: Response, a: LiveArticle, label: string,
     .on('meta[name="twitter:title"]', { element(e) { e.setAttribute('content', a.title); if (card) e.after(`<meta name="twitter:image" content="${src}">`, html); } })
     .on('meta[name="twitter:card"]', { element(e) { if (card) { e.setAttribute('content', 'summary_large_image'); e.before(ogImage, html); } } })
     .on('script[data-live-cards]', remove)
+    // The template carries the site's default card (DocumentHead); an article with its own card replaces it, so the page never names two.
+    .on('meta[property^="og:image"], meta[name="twitter:image"]', { element(e) { if (card) e.remove(); } })
     .on('meta[name="description"]', { element: description })
     .on('meta[property="og:description"]', { element: description })
     .on('meta[name="twitter:description"]', { element: description })
