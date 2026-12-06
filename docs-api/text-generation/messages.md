@@ -1,3 +1,7 @@
+---
+description: "Call the native Anthropic Messages API through Apertis: endpoint, authentication, parameters, thinking, streaming and Anthropic SDK examples."
+---
+
 # Messages API (Native Anthropic)
 
 ```

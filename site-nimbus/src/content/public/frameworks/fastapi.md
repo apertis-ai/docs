@@ -1,5 +1,7 @@
 # FastAPI
 
+Call the Apertis API from a FastAPI route with the OpenAI Python SDK.
+
 Add a `/chat` route to a FastAPI app that returns a chat completion from Apertis, using the OpenAI Python SDK.
 
 ## Install

@@ -1,5 +1,7 @@
 # Video API
 
+Video generation endpoints are not currently available on the Apertis API.
+
 > **Caution: Not currently available**
 >
 > Video generation is not available on `api.apertis.ai`. Requests to `/v1/video/create`, `/v1/video/query`, `/v1/videos` (including its `/{id}`, `/{id}/content` and `/{id}/remix` routes) and `/sora/v1/characters` return HTTP 404 `Invalid URL` (checked 2026-10-06).

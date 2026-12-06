@@ -1,5 +1,6 @@
 ---
 title: "Structured Output"
+description: "Use structured output on Apertis to get API responses in a specific JSON format for applications that need fixed data structures."
 ---
 
 # Structured Output

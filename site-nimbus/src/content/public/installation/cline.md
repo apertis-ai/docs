@@ -1,5 +1,7 @@
 # Cline (prev. Claude Dev)
 
+Configure the Cline VS Code extension to use Apertis models through its OpenAI Compatible API provider.
+
 ### Installing Cline
 
 - Install the `Cline` extension from the VSCode marketplace: [**Cline (prev. Claude Dev)**](https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev)

@@ -1,3 +1,7 @@
+---
+description: "Look up a past request by its request ID: response fields, timing and errors, and why unknown or other keys' IDs all return 404."
+---
+
 # Request Lookup
 
 ```json

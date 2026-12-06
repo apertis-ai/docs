@@ -1,6 +1,6 @@
 # Kilo Code
 
-Kilo Code is a VS Code extension enhanced by MCP (Model Context Protocol) support, enabling direct code generation, debugging, and project management within the editor.
+Connect Kilo Code, the VS Code extension with MCP support, to Apertis for code generation, debugging and project work in the editor.
 
 ## Features
 

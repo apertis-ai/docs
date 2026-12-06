@@ -1,5 +1,6 @@
 ---
 title: "Per-Key Limits and Budget Blocks"
+description: "Every limit you can set on an Apertis API key: budget blocks, rate limits and access refusals. Refused requests are not forwarded or charged."
 ---
 
 # Per-Key Limits and Budget Blocks

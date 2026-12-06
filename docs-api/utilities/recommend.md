@@ -1,3 +1,7 @@
+---
+description: "GET /v1/recommend returns a task-aware model recommendation with live pricing and availability, ready to use in your next API call."
+---
+
 # Recommend
 
 ```json

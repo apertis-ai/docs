@@ -1,5 +1,6 @@
 ---
 title: "Immersive Translation"
+description: "Set up Apertis as the service provider in the Immersive Translation extension for bilingual webpage, subtitle and PDF translation."
 ---
 
 # Immersive Translation

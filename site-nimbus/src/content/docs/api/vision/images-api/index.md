@@ -1,5 +1,6 @@
 ---
 title: "Images API"
+description: "Generate images with POST /v1/images/generations on Apertis: parameters, prompt length limits, sizes, transparent backgrounds and response formats."
 ---
 
 # Images API

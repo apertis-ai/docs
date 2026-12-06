@@ -1,4 +1,6 @@
 # Models
+
+List and retrieve models with GET /v1/models: catalogue fields, plan model access for subscription keys, and Python and Node.js examples.
 ```json
 /v1/models
 ```

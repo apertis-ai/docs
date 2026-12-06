@@ -77,6 +77,17 @@ export function leadSentence(inner: string): string | null {
   return words.length < 4 || text(sentence).endsWith(':') ? null : sentence;
 }
 
+/** Search snippets cut at about 160 characters and a fragment under 50 says nothing: only a lead of this length becomes a meta description. */
+export const META_DESCRIPTION_MIN = 50;
+export const META_DESCRIPTION_MAX = 160;
+
+/** The `<meta name="description">` a page falls back to: its header description as plain text, when it is 50 to 160 characters; else null. */
+export function metaDescription(headerHtml: string | null): string | null {
+  if (!headerHtml) return null;
+  const plain = headerHtml.replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  return plain.length >= META_DESCRIPTION_MIN && plain.length <= META_DESCRIPTION_MAX ? plain : null;
+}
+
 export function pageHeaderParts(html: string, frontDescription?: string): PageHeaderParts {
   const m = /^\s*(<h1\b[\s\S]*?<\/h1>)/.exec(html);
   if (!m) throw new Error('page header: the rendered body must start with its <h1> (converter/convert.ts guarantees one)');

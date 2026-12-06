@@ -1,5 +1,7 @@
 # Claude Code
 
+Connect Claude Code to Apertis: install it, set the configuration variables, pick coding model IDs and verify the connection.
+
 Claude Code is an agentic terminal tool that understands codebases and accelerates development by automating routine tasks, analyzing complex code, and managing git workflows through natural language commands.
 
 ## Prerequisites

@@ -1,5 +1,7 @@
 # LangChain
 
+Use Apertis models in LangChain through the langchain-openai ChatOpenAI client and the Apertis base URL.
+
 ### Installing LangChain
 ```bash
 pip install langchain

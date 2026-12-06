@@ -1,5 +1,7 @@
 # Model Performance
 
+Read live model performance from the Apertis API: window, metrics, data state, errors and caching, with curl and Python examples.
+
 ```json
 GET /api/v2/model-performance
 ```

@@ -1,10 +1,9 @@
 ---
 title: "Fallback Models"
+description: "Apertis fallback models switch to backup models automatically when the primary model request fails, for high availability."
 ---
 
 # Fallback Models
-
-Apertis provides a powerful fallback model mechanism that automatically switches to backup models when the primary model request fails, ensuring high availability and service stability.
 
 ## Overview
 

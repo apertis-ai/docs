@@ -1,5 +1,7 @@
 # Read Image with LLM
 
+Send an image URL in a chat completion request so a vision-capable model can describe or analyze it.
+
 ## Python Example
 
 ```python

@@ -1,5 +1,6 @@
 ---
 title: "Open-Source Models"
+description: "Open-source model families on Apertis, including Llama, Gemma, Qwen and Mistral, with the model list, through one OpenAI-compatible API."
 ---
 
 # Open-Source Models

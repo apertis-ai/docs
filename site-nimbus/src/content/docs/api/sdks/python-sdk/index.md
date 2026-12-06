@@ -1,10 +1,9 @@
 ---
 title: "Apertis Python SDK"
+description: "Official Python SDK for the Apertis AI API: a unified, type-safe library for the models available to your Apertis API key."
 ---
 
 # Apertis Python SDK
-
-Official Python SDK for the Apertis AI API, providing a comprehensive interface to the models available to your Apertis API key through a unified, type-safe library.
 
 ## Features
 

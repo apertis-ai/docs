@@ -1,5 +1,7 @@
 # Next.js
 
+Call the Apertis API from a Next.js App Router route handler with the OpenAI SDK.
+
 Add an App Router Route Handler that returns a chat completion from Apertis, using the OpenAI Node SDK.
 
 ## Install

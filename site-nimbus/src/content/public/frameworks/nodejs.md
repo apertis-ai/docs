@@ -1,5 +1,7 @@
 # Node.js and TypeScript
 
+Call the Apertis API from Node.js or TypeScript with the OpenAI SDK.
+
 Send a chat completion to Apertis from a Node.js script, using the OpenAI Node SDK.
 
 ## Install

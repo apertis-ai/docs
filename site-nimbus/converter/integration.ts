@@ -105,13 +105,34 @@ export function sortShikiCss(outDir: string): void {
   fs.writeFileSync(file, `${rules.sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0)).map((m) => m[0]).join('')}\n`);
 }
 
+/**
+ * Paths that other sites and old links still use but that never existed here (apertis.ai model pages and
+ * /subscribe linked to them, seo-geo audit 2026-12-06, apertis-ai/stima-api#12167): each answers 301 to the
+ * published page that covers it. `publicationFiles` writes both the bare and the trailing-slash form into `_redirects`,
+ * and refuses a source that dist serves (a redirect must never shadow a page).
+ */
+export const LEGACY_REDIRECTS: readonly (readonly [from: string, to: string])[] = [
+  ['/api/audio/transcriptions', '/api/audio-video/audio/'],
+  ['/api/audio/speech', '/api/audio-video/audio/'],
+  ['/api/embeddings', '/api/embeddings/embeddings-api/'],
+  ['/api/images/generations', '/api/vision/images-api/'],
+  ['/api/rerank', '/api/embeddings/rerank/'],
+  ['/api/video', '/api/audio-video/video/'],
+  ['/installation', '/installation/connection/'],
+  ['/docs/billing/balance-alerts-and-webhooks', '/billing/balance-alerts-and-webhooks/'],
+];
+
+/** Published pages that carry `<meta name="robots" content="noindex">` (src/pages/search.astro): kept out of the sitemap. */
+export const NOINDEX_PATHS: readonly string[] = ['/search'];
+
 /** Rewrite target for retired routes: a path nothing in dist serves, so Pages answers its 404. */
 export const RETIRED_TARGET = '/__retired';
 
 /**
  * Root files derived from the manifest and the inventory (#13):
  * - `sitemap.xml` (inventory `generated:/sitemap.xml`): the canonical URL of every published HTML
- *   route, i.e. publish-eligible manifest entries plus published `generated` rows (`/search`).
+ *   route, i.e. publish-eligible manifest entries plus published `generated` rows, except the noindex ones
+ *   (`/search`, NOINDEX_PATHS).
  * - `_redirects`: retired rows (decision on #4) must answer 404. A retired path that a dist file
  *   would still serve (only `/404`, by `404.html`) is rewritten to RETIRED_TARGET, which answers the
  *   normal 404 page with status 404. Cloudflare Pages `_redirects` has no 404/410 status of its own.
@@ -130,7 +151,7 @@ export function publicationFiles(manifest: ManifestV1, inventory: InventoryRoute
   const updated: Record<string, { updated?: string }> = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : {};
   const urls: [string, string | undefined][] = [
     ...manifest.documents.filter((d) => d.eligibility.publish).map((d): [string, string | undefined] => [servedUrl(d.canonicalUrl), updated[d.id]?.updated ? toUtcIso(updated[d.id].updated!) : undefined]),
-    ...inventory.filter((r) => r.kind === 'generated' && r.eligibility.publish && r.live?.canonical).map((r): [string, string | undefined] => [servedUrl(r.live!.canonical!), undefined]),
+    ...inventory.filter((r) => r.kind === 'generated' && r.eligibility.publish && r.live?.canonical && !NOINDEX_PATHS.includes(r.path)).map((r): [string, string | undefined] => [servedUrl(r.live!.canonical!), undefined]),
   ].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
   // The /blog/ index is not a manifest document, so it is added here once an article is published; its lastmod is the newest article's.
   const posts = manifest.documents.filter(isNativeArticle);
@@ -146,7 +167,17 @@ export function publicationFiles(manifest: ManifestV1, inventory: InventoryRoute
   const rules = inventory.filter((r) => r.disposition === 'retired' && served(r.path) && r.path !== '/blog' && r.path !== '/blog/tags')
     .flatMap((r) => [r.path, `${r.path}/`, `${r.path}.html`].map((from) => `${from} ${RETIRED_TARGET} 200`));
   if (served(RETIRED_TARGET)) throw new Error(`m2: ${RETIRED_TARGET} must not exist in dist`);
-  if (rules.length) files._redirects = `# Retired routes (decision on #4) answer 404: rewritten to a path nothing serves.\n${rules.join('\n')}\n`;
+  // The legacy paths: a permanent redirect to the page that covers each (test/legacy-redirects.test.ts checks the
+  // targets are published pages); the source must not be a file dist serves.
+  const moved = LEGACY_REDIRECTS.flatMap(([from, to]) => {
+    if (served(from)) throw new Error(`m2: redirect source ${from} is served by dist`);
+    return [`${from} ${to} 301`, `${from}/ ${to} 301`];
+  });
+  files._redirects = `${[
+    '# Legacy paths: permanent redirect to the page that covers them (apertis-ai/stima-api#12167).',
+    ...moved,
+    ...(rules.length ? ['# Retired routes (decision on #4) answer 404: rewritten to a path nothing serves.', ...rules] : []),
+  ].join('\n')}\n`;
   return files;
 }
 

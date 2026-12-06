@@ -1,5 +1,7 @@
 # Django
 
+Call the Apertis API from a Django view with the OpenAI Python SDK.
+
 Add a `/chat/` view to a Django project that returns a chat completion from Apertis, using the OpenAI Python SDK.
 
 ## Install

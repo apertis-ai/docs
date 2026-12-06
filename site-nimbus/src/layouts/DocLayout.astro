@@ -20,7 +20,7 @@ import TryIt from '../components/try-it/TryIt.astro';
 import { markTryIt } from '../components/try-it/curl.ts';
 import { editUrl } from '../components/shell/edit-link.ts';
 import { buildNavigation, pageNavigation } from '../components/shell/navigation.ts';
-import { displayDate, pageHeaderParts, toUtcIso } from '../components/shell/page-header.ts';
+import { displayDate, metaDescription, pageHeaderParts, toUtcIso } from '../components/shell/page-header.ts';
 import { getCollection, getEntry } from 'astro:content';
 import { bylineParts, isNativeArticle, categoryPath, parseRelated, tagPath } from '../contracts/articles.ts';
 import pageMetaFile from '../content/docs/page-meta.json' with { type: 'json' };
@@ -54,15 +54,16 @@ const meta = rawMeta && { ...rawMeta, updated: toUtcIso(rawMeta.updated) };
 if (!meta) throw new Error(`${doc.id}: no page meta in src/content/docs/page-meta.json; run node converter/convert.ts`);
 const entry = article ? null : await getEntry('docs', doc.servedPath.slice(1, -1));
 if (!article && !entry) throw new Error(`${doc.id}: no content entry for ${doc.servedPath}; the front-matter description would be lost`);
-// Search/social metadata: the front-matter description only (never generated), the converter's real last-modified date.
+const header = pageHeaderParts(await Astro.slots.render('default'), article ? article.description : entry!.data.description);
+// Search/social metadata: the front-matter description, else the header's lead sentence when it is 50 to 160 characters
+// (the page header's rule picks it; nothing is generated), and the converter's real last-modified date.
 const seo = {
-  description: article ? article.description : entry!.data.description,
+  description: (article ? article.description : entry!.data.description) || metaDescription(header.description),
   updated: meta.updated,
   article: true,
   trail: nav ? [...nav.trail, nav.entry.label] : [],
   post: article ? { author: article.author, published: meta.updated, image: article.image, tags: article.tags } : undefined,
 };
-const header = pageHeaderParts(await Astro.slots.render('default'), article ? article.description : entry!.data.description);
 // Try it marks its cURL samples here, at build time; pages without one render no TryIt (and load none of it).
 const body = markTryIt(header.body);
 const category = article ? article.category : nav?.trail[0];

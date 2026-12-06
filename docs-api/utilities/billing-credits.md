@@ -1,3 +1,7 @@
+---
+description: "Check remaining credits with /v1/dashboard/billing/credits: responses for PAYG, subscription and PAYG fallback, with Python and Node.js examples."
+---
+
 # Billing Credits
 
 ```json

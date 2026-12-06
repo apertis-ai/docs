@@ -1,5 +1,7 @@
 # Organization Usage and Costs
 
+Read organization usage and costs with an admin key: cost per project, tokens per model and key, pagination, CSV and how amounts are calculated.
+
 ```json
 GET /v1/organization/usage/completions
 GET /v1/organization/costs

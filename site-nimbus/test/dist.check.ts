@@ -15,7 +15,8 @@ import { validateManifest } from '../src/contracts/validate-manifest.ts';
 import type { InventoryRoute } from '../src/contracts/navigation.ts';
 import { mainTextSha256 } from '../converter/convert.ts';
 import { servedUrl } from '../src/contracts/page.ts';
-import { RETIRED_TARGET, llmsFiles, publicationFiles } from '../converter/integration.ts';
+import { analyticsScript } from '../src/lib/analytics.ts';
+import { LEGACY_REDIRECTS, NOINDEX_PATHS, RETIRED_TARGET, llmsFiles, publicationFiles } from '../converter/integration.ts';
 import { readArticles } from '../converter/articles.ts';
 import { ARTICLE_TEMPLATE_PATH, bylineParts, categoryPath, CATEGORIES_PATH, isNativeArticle, LISTING_TEMPLATE_PATH, tagPath, TAGS_PATH } from '../src/contracts/articles.ts';
 import { MANIFEST_SITE } from '../src/contracts/manifest.ts';
@@ -156,7 +157,8 @@ test('no simulated or canned Ask Docs answer path ships (baseline defect 6)', ()
   ];
   assert.ok(scripts.some((s) => s.includes('apertis-docs:open')), 'the assistant client is not in the output');
   const canned = /Local preview response|isLocalPreview|location\.hostname|["'](localhost|127\.0\.0\.1|::1)["']/;
-  assert.deepEqual(scripts.filter((s) => canned.test(s)).map((s) => s.match(canned)![0]), []);
+  // The GA4 bootstrap (src/lib/analytics.ts) reads the host to skip localhost and preview hosts; it is not an Ask Docs path.
+  assert.deepEqual(scripts.filter((s) => s !== analyticsScript() && canned.test(s)).map((s) => s.match(canned)![0]), []);
   // The shipped client carries the real Turnstile sitekey, never Cloudflare's test keys (a preview build's choice).
   assert.ok(scripts.some((s) => s.includes('0x4AAAAAACS2SzpYBFytHb_E')), 'the real Turnstile sitekey is not in the output');
   assert.deepEqual(scripts.filter((s) => /[`"'][123]x0{20}AA[`"']/.test(s)).length, 0, 'a Turnstile test sitekey ships');
@@ -327,12 +329,14 @@ test('m8: sitemap.xml lists exactly the canonical URLs of the published HTML rou
   // Served (trailing-slash) form: the URL that answers 200, and the one each page's <link rel=canonical> carries.
   const expected = [
     ...manifest.documents.filter((d) => d.eligibility.publish).map((d) => servedUrl(d.canonicalUrl)),
-    ...routes.filter((r) => r.kind === 'generated' && r.eligibility.publish && r.live?.canonical).map((r) => servedUrl(r.live!.canonical!)),
+    // /search/ is published but noindex (NOINDEX_PATHS), so it is not listed.
+    ...routes.filter((r) => r.kind === 'generated' && r.eligibility.publish && r.live?.canonical && !NOINDEX_PATHS.includes(r.path)).map((r) => servedUrl(r.live!.canonical!)),
     // The /blog/ index is not a manifest document: it is listed once an article is published.
     ...(native.length ? ['https://docs.apertis.ai/blog/'] : []),
   ].sort();
   assert.deepEqual(locs, expected);
-  assert.equal(locs.length, 93 + native.length);
+  assert.equal(locs.length, 92 + native.length);
+  assert.ok(!locs.includes('https://docs.apertis.ai/search/'), '/search/ is noindex and not in the sitemap');
   assert.equal(read('sitemap.xml'), publicationFiles(manifest, routes, dist)['sitemap.xml']);
 });
 
@@ -345,7 +349,7 @@ test('m8: retired routes are in no publication channel and every path they had a
   }
   const rel = (p: string) => p.slice(1);
   // Nothing in dist serves a retired path, except what _redirects rewrites to RETIRED_TARGET (the 404 page).
-  const rules = read('_redirects').split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split(' '));
+  const rules = read('_redirects').split('\n').filter((l) => l && !l.startsWith('#') && l.endsWith(' 200')).map((l) => l.split(' '));
   const rewritten = new Set(rules.map(([from]) => from));
   for (const [, to, status] of rules) assert.deepEqual([to, status], [RETIRED_TARGET, '200']);
   assert.equal(files.some((f) => f === rel(RETIRED_TARGET) || f.startsWith(`${rel(RETIRED_TARGET)}/`)), false);
@@ -510,18 +514,18 @@ test('try it: only pages with a marked sample load its script or styles, and non
   assert.ok(pages >= 15, `${pages} pages with Try it`);
 });
 
-test('feedback: the published paths read from the built sitemap are the publish-eligible manifest entries plus /search/', () => {
+test('feedback: the published paths read from the built sitemap are the publish-eligible manifest entries plus /blog/', () => {
   // functions/_nimbus/feedback.ts validates `path` against this set at runtime. The sitemap also lists the
-  // /search/ page, which is published but not a manifest document (it has no feedback widget).
+  // /blog/ index, which is published but not a manifest document. /search/ is noindex and not listed.
   const docs = publishedPaths(manifest.documents);
   const sitemap = publishedFromSitemap(read('sitemap.xml'));
   assert.deepEqual([...docs].filter((p) => !sitemap.has(p)), []);
-  assert.deepEqual([...sitemap].filter((p) => !docs.has(p)), ['/blog/', '/search/']);
+  assert.deepEqual([...sitemap].filter((p) => !docs.has(p)), ['/blog/']);
 });
 
 test('seo: every sitemap <loc> is the page it names (200, same canonical, og:url), with metadata and parseable JSON-LD', () => {
   const entries = [...read('sitemap.xml').matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)];
-  assert.equal(entries.length, 93 + native.length);
+  assert.equal(entries.length, 92 + native.length);
   let described = 0;
   let posts = 0;
   let articles = 0;
@@ -535,7 +539,16 @@ test('seo: every sitemap <loc> is the page it names (200, same canonical, og:url
     // A converted page's date is its last commit (date and time); an article's is its front matter date.
     if (lastmod) assert.match(lastmod, /^\d{4}-\d{2}-\d{2}(T|$)/, loc);
     const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
-    if (desc) { described++; assert.ok(html.includes('property="og:description"'), loc); } else assert.ok(!html.includes('og:description'), loc);
+    // Every listed page says what it is (front matter, else the header's 50-160 character lead) and has a social card
+    // (its own, else the default 1200x630): apertis-ai/stima-api#12167.
+    assert.ok(desc && desc.length >= 50, `${loc} has no meta description`);
+    described++;
+    assert.ok(html.includes('property="og:description"'), loc);
+    const ogImage = html.match(/<meta property="og:image" content="(https:\/\/docs\.apertis\.ai\/[^"]+)"/)?.[1];
+    assert.ok(ogImage && files.includes(new URL(ogImage).pathname.slice(1)), `${loc} og:image is not a file in dist`);
+    assert.ok(html.includes('<meta property="og:image:width" content="1200">') && html.includes('<meta property="og:image:height" content="630">'), `${loc} og:image size`);
+    assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'), `${loc} twitter:card`);
+    assert.equal(html.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1], ogImage, `${loc} twitter:image`);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     for (const b of blocks) assert.equal(b['@context'], 'https://schema.org');
     const tech = blocks.find((b) => b['@type'] === 'TechArticle');
@@ -587,7 +600,9 @@ test('the live article templates: noindex, in no sitemap, search index or llms f
     for (const tag of ['<title>', '<link rel="canonical"', '<meta name="description"', '<meta property="og:url"', '<meta property="og:title"', '<meta property="og:description"', '<meta name="twitter:title"', '<meta name="twitter:description"', '<meta name="apertis-docs:id"']) {
       assert.equal(html.split(tag).length - 1, 1, `${p}: ${tag}`);
     }
-    assert.ok(!html.includes('og:image') && !html.includes('page-feedback'), p);
+    // The site's default card, once: the edge drops it when an article has a card of its own (functions/blog/[[path]].ts).
+    assert.equal(html.split('<meta property="og:image" ').length - 1, 1, `${p}: og:image`);
+    assert.ok(!html.includes('page-feedback'), p);
   }
   const article = read(`${ARTICLE_TEMPLATE_PATH.slice(1)}index.html`);
   for (const re of [/<meta name="author" content="Author">/, /<meta property="article:published_time"/, /<meta property="article:tag" content="tag">/,
@@ -632,4 +647,42 @@ test('the /blog/ index: a 140 to 160 character description, Blog JSON-LD of ever
   const md = read('blog/index.md');
   assert.ok(md.startsWith('# Apertis blog\n'));
   for (const d of native) assert.ok(md.includes(`](${servedUrl(d.canonicalUrl)}): `), d.id);
+});
+
+test('legacy paths: each answers 301 to a published page, with and without the trailing slash (apertis-ai/stima-api#12167)', () => {
+  const rules = read('_redirects').split('\n').filter((l) => l && !l.startsWith('#') && l.endsWith(' 301')).map((l) => l.split(' '));
+  assert.equal(rules.length, LEGACY_REDIRECTS.length * 2);
+  const published = new Set(manifest.documents.filter((d) => d.eligibility.publish).map((d) => servedUrl(d.canonicalUrl).replace('https://docs.apertis.ai', '')));
+  for (const [from, to] of LEGACY_REDIRECTS) {
+    for (const f of [from, `${from}/`]) assert.deepEqual(rules.find(([x]) => x === f)?.slice(1), [to, '301'], `${f}`);
+    assert.ok(published.has(to), `${from} -> ${to} is not a published page`);
+    assert.ok(files.includes(`${to.slice(1)}index.html`), `${to} is not in dist`);
+    for (const f of [`${from.slice(1)}.html`, `${from.slice(1)}/index.html`, from.slice(1)]) assert.ok(!files.includes(f), `${f} is served and would shadow its redirect`);
+  }
+  for (const [from] of [['/api/audio/transcriptions'], ['/api/audio/speech'], ['/api/embeddings'], ['/api/images/generations'], ['/installation'], ['/api/rerank'], ['/api/video'], ['/docs/billing/balance-alerts-and-webhooks']]) {
+    assert.ok(LEGACY_REDIRECTS.some(([f]) => f === from), `${from} is redirected`);
+  }
+});
+
+test('analytics: every page asks /_nimbus/region before it loads anything, then GA4 async for both apertis.ai IDs with the cross-domain linker', () => {
+  const pages = fs.readdirSync(dist, { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
+  assert.ok(pages.length > 90);
+  for (const f of pages) {
+    const html = read(f);
+    for (const id of ['G-MSN3C1QEC5', 'G-NCSCEBNZMP']) assert.ok(html.includes(id), `${f} lacks ${id}`);
+    const gate = html.indexOf("fetch('/_nimbus/region'");
+    const config = html.indexOf("gtag('config'");
+    const load = html.indexOf("s.src='https://www.googletagmanager.com/gtag/js?id=G-MSN3C1QEC5'");
+    assert.ok(gate > 0 && gate < config && config < load, `${f} loads GA before the region check`);
+    assert.ok(html.includes("d.analytics!==true)return;"), `${f} region gate`);
+    assert.ok(html.includes("ad_personalization:'denied'") && html.includes('allow_google_signals:false') && html.includes('allow_ad_personalization_signals:false'), f);
+    assert.ok(html.includes('linker:{domains:["apertis.ai","docs.apertis.ai"]}'), `${f} linker`);
+  }
+});
+
+test('/search/ is noindex and not in the sitemap; the home page and a doc page carry a description and the default card', () => {
+  assert.match(read('search/index.html'), /<meta name="robots" content="noindex">/);
+  assert.ok(!read('sitemap.xml').includes('<loc>https://docs.apertis.ai/search/</loc>'));
+  assert.ok(!/<meta name="robots"/.test(read('getting-started/quick-start/index.html')));
+  assert.match(read('index.html'), /<meta name="description" content="Apertis docs: guides, API reference and integration setup for calling leading AI models through one OpenAI-compatible API key\.">/);
 });

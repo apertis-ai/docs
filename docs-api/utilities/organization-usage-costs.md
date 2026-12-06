@@ -1,3 +1,7 @@
+---
+description: "Read organization usage and costs with an admin key: cost per project, tokens per model and key, pagination, CSV and how amounts are calculated."
+---
+
 # Organization Usage and Costs
 
 ```json

@@ -1,5 +1,6 @@
 ---
 title: "Security Best Practices"
+description: "Protect Apertis API keys: environment variables, secrets management, least privilege, model restrictions, IP allowlists and key rotation."
 ---
 
 # Security Best Practices

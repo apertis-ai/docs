@@ -1,5 +1,7 @@
 # Using GPT Image Models
 
+Generate images with GPT image models through the OpenAI-compatible /v1/images/generations endpoint.
+
 ## Python Example
 
 ```python
