@@ -302,9 +302,11 @@ export function convertDocument(source: string, row: InventoryRoute, ctx: Conver
   // A document without a body H1 gets its title as the one H1 (avoids a duplicate H1 otherwise).
   const h1 = h1Text === null ? `# ${title}\n\n` : '';
   const fm = [`title: ${JSON.stringify(title)}`, ...(front.description ? [`description: ${JSON.stringify(front.description)}`] : [])];
+  // The HTML page shows the description as its lead under the H1; the clean twin carries it in the same place.
+  const withLead = (md: string) => front.description ? md.replace(/^# [^\n]*\n/m, (h) => `${h}\n${front.description}\n`) : md;
   return {
     render: `---\n${fm.join('\n')}\n---\n\n${h1}${trim(render)}`,
-    clean: `${h1}${trim(clean)}`,
+    clean: withLead(`${h1}${trim(clean)}`),
     title,
     assets,
   };
