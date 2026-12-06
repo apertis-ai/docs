@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "f66ee5b422d4577cb87c939355c0cd873c969d61",
-  "buildId": "f66ee5b422d4577cb87c939355c0cd873c969d61.9cf3c8e4525e",
+  "sourceSha": "80b827b4d1172f53247016d3f6e0dd38d21d08fa",
+  "buildId": "80b827b4d1172f53247016d3f6e0dd38d21d08fa.9cf3c8e4525e",
   "documents": [
     {
       "id": "page:index",
@@ -933,9 +933,9 @@
       },
       "markdown": {
         "path": "/billing/payment-methods.md",
-        "sha256": "b18400eb90970fc57fa0e18b1c77955437e308e5800717fb2799c37bfa405111"
+        "sha256": "0dacce4aa3c77de4ddef0d5e642cb173b9d4bf303edcad14a4294293e82e7fac"
       },
-      "contentSha256": "b18400eb90970fc57fa0e18b1c77955437e308e5800717fb2799c37bfa405111"
+      "contentSha256": "0dacce4aa3c77de4ddef0d5e642cb173b9d4bf303edcad14a4294293e82e7fac"
     },
     {
       "id": "default:billing/quota-management",

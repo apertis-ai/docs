@@ -250,8 +250,8 @@
     "readingMinutes": 5
   },
   "default:billing/payment-methods": {
-    "updated": "2026-12-02T10:30:23Z",
-    "sourceSha256": "41c3ca1d8bfd2119f649bac7834639d5fe1ccb9a205d1224e9d5cbd35b03b893",
+    "updated": "2026-12-06T17:10:04Z",
+    "sourceSha256": "eb0c483b4ea96971162b9c3f8fb582ffbc802717413807d1e4bc6150dd16e18f",
     "readingMinutes": 7
   },
   "default:billing/quota-management": {
