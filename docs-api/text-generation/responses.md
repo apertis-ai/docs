@@ -1,3 +1,7 @@
+---
+description: "Use the OpenAI Responses API on Apertis: parameters, input formats, reasoning, web search, streaming, stateful conversations and function calls."
+---
+
 # Responses API
 
 ```

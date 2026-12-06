@@ -1,3 +1,7 @@
+---
+description: "Generate images with the Apertis Image Generation API through chat completions, with Python and bash examples and parameter descriptions."
+---
+
 # Using Image Generation API
 
 Apertis provides Image Generation API for developers to generate images, primarily focusing on `GPT-4o Image Generation`, `Gemini 2.0 Flash Expanded Image Generation` and `Grok 3 Image Generation`.

@@ -1,3 +1,7 @@
+---
+description: "Use structured output on Apertis to get API responses in a specific JSON format for applications that need fixed data structures."
+---
+
 # Structured Output
 
 Through Apertis's structured output feature, developers can convert API responses into specific JSON formats, which is particularly useful for application scenarios requiring specific data structures.

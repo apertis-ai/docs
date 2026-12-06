@@ -1,3 +1,7 @@
+---
+description: "Every limit you can set on an Apertis API key: budget blocks, rate limits and access refusals. Refused requests are not forwarded or charged."
+---
+
 # Per-Key Limits and Budget Blocks
 
 Each API key can carry its own limits. This page lists every limit you can set on a key, when Apertis checks it, and the exact response your client gets when a request is refused. It also separates the two kinds of refusal:

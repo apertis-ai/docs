@@ -1,3 +1,7 @@
+---
+description: "Turn on context compression in Apertis: how it works, three ways to enable it, strategies, response headers and when compression is applied."
+---
+
 # Context Compression
 
 ```

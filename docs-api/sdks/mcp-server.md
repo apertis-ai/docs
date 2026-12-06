@@ -1,3 +1,7 @@
+---
+description: "@apertis/mcp-server lets Claude Code, OpenCode or any MCP client list models, check credits and query the Apertis API gateway at runtime."
+---
+
 # Apertis MCP Server
 
 `@apertis/mcp-server` is an [MCP](https://modelcontextprotocol.io) server that lets agents (Claude Code, OpenCode, or any MCP-compatible client) manage your Apertis account and query the API gateway at runtime — list models, check credits, list API keys, ask for task-aware model recommendations, and delegate bulk grunt work to a cheap coworker model.
