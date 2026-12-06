@@ -1,5 +1,6 @@
 ---
 title: "Embedding API"
+description: "Guide to the Apertis Embedding API: convert text into vectors and find similar text with vector search."
 ---
 
 # Embedding API

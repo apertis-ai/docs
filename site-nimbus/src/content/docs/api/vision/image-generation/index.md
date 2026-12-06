@@ -1,5 +1,6 @@
 ---
 title: "Using Image Generation API"
+description: "Generate images with the Apertis Image Generation API through chat completions, with Python and bash examples and parameter descriptions."
 ---
 
 # Using Image Generation API

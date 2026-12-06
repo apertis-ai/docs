@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "05d2daf2ee2978493468c4212af007de36f338cf",
-  "buildId": "05d2daf2ee2978493468c4212af007de36f338cf.80d5b6c42f5d",
+  "sourceSha": "f814370449f4d1d61b3768a9efea3fdad5746139",
+  "buildId": "f814370449f4d1d61b3768a9efea3fdad5746139.017fe766be66",
   "documents": [
     {
       "id": "page:index",

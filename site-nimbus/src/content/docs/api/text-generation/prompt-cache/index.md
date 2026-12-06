@@ -1,5 +1,6 @@
 ---
 title: "Prompt Cache"
+description: "How Apertis Prompt Cache works: cache keys, hit conditions and invalidation. Cache hits do not consume credits."
 ---
 
 # Prompt Cache

@@ -1,5 +1,6 @@
 ---
 title: "Kilo CLI"
+description: "Kilo CLI is Kilo Code's terminal coding agent. Connect it to Apertis for multi-model support, MCP integration and custom agent workflows."
 ---
 
 # <img src="/img/kilo-code.svg" width="36" alt="" style="display:inline-block;vertical-align:middle;margin-right:8px" /> Kilo CLI

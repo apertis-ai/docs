@@ -1,5 +1,6 @@
 ---
 title: "Cursor IDE"
+description: "Use Apertis models in Cursor IDE: set your API key, enable models, resolve model ID conflicts and use open models."
 ---
 
 # <img src="/img/cursor.svg" width="36" alt="" style="display:inline-block;vertical-align:middle;margin-right:8px" /> Cursor IDE

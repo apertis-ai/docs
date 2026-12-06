@@ -1,5 +1,6 @@
 ---
 title: "Web Chat Service"
+description: "Chat by Apertis AI: multi-turn conversations with 100+ large language models in one interface."
 ---
 
 # Web Chat Service 

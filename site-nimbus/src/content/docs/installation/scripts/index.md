@@ -1,5 +1,6 @@
 ---
 title: "Call Apertis via OpenAI SDK"
+description: "Call Apertis with the OpenAI SDK in Python, JavaScript, TypeScript or cURL: set base_url to https://api.apertis.ai/v1 and choose a model ID."
 ---
 
 # Call Apertis via OpenAI SDK

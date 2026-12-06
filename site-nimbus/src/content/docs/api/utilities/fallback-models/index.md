@@ -1,5 +1,6 @@
 ---
 title: "Fallback Models"
+description: "Apertis fallback models switch to backup models automatically when the primary model request fails, for high availability."
 ---
 
 # Fallback Models

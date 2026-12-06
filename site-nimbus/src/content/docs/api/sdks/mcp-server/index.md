@@ -1,5 +1,6 @@
 ---
 title: "Apertis MCP Server"
+description: "@apertis/mcp-server lets Claude Code, OpenCode or any MCP client list models, check credits and query the Apertis API gateway at runtime."
 ---
 
 # Apertis MCP Server

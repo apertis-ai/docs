@@ -1,5 +1,6 @@
 ---
 title: "Claude Code"
+description: "Connect Claude Code to Apertis: install it, set the configuration variables, pick coding model IDs and verify the connection."
 ---
 
 # <img src="/img/claude-code.svg" width="36" alt="" style="display:inline-block;vertical-align:middle;margin-right:8px" /> Claude Code
