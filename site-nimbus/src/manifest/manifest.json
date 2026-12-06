@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "c84ab92004b3eb5774b84d2fcf304af5b1ee2066",
-  "buildId": "c84ab92004b3eb5774b84d2fcf304af5b1ee2066.9cf3c8e4525e",
+  "sourceSha": "126ad29fdc0814fd1661b021bc87b4dfd6d751a4",
+  "buildId": "126ad29fdc0814fd1661b021bc87b4dfd6d751a4.9cf3c8e4525e",
   "documents": [
     {
       "id": "page:index",
@@ -951,9 +951,9 @@
       },
       "markdown": {
         "path": "/billing/quota-management.md",
-        "sha256": "f3192a5686686c713084143da5ed5eaa0669ed8fa30f0ef2e80a1d7ce1e3f84c"
+        "sha256": "23202bdd45664318447cee2ece0f27afb158b6221e94776f1ebd7892de0d3078"
       },
-      "contentSha256": "f3192a5686686c713084143da5ed5eaa0669ed8fa30f0ef2e80a1d7ce1e3f84c"
+      "contentSha256": "23202bdd45664318447cee2ece0f27afb158b6221e94776f1ebd7892de0d3078"
     },
     {
       "id": "default:billing/rate-limits",
