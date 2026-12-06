@@ -435,9 +435,9 @@
     "readingMinutes": 1
   },
   "default:security/best-practices": {
-    "updated": "2026-12-01T11:24:46Z",
-    "sourceSha256": "2c6f40dadce80ba5d3974e2a7950308c2d923511c7c840237d93aef7ef8872cf",
-    "readingMinutes": 5
+    "updated": "2026-12-06T00:34:57Z",
+    "sourceSha256": "5675b38e53ef54737ae2dcfc19c4eaea298b39a89099058318c9ffde4f3e38bd",
+    "readingMinutes": 6
   },
   "default:stimachat": {
     "updated": "2026-01-26T03:26:13Z",
