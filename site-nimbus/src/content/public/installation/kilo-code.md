@@ -1,7 +1,5 @@
 # Kilo Code
 
-Kilo Code is a VS Code extension enhanced by MCP (Model Context Protocol) support, enabling direct code generation, debugging, and project management within the editor.
-
 ## Features
 
 - **Code Generation**: Generate code from natural language descriptions

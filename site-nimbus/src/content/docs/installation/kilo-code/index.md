@@ -5,8 +5,6 @@ description: "Connect Kilo Code, the VS Code extension with MCP support, to Aper
 
 # <img src="/img/kilo-code.svg" width="36" alt="" style="display:inline-block;vertical-align:middle;margin-right:8px" /> Kilo Code
 
-Kilo Code is a VS Code extension enhanced by MCP (Model Context Protocol) support, enabling direct code generation, debugging, and project management within the editor.
-
 ## Features
 
 - **Code Generation**: Generate code from natural language descriptions

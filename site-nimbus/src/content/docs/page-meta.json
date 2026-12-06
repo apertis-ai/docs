@@ -20,8 +20,8 @@
     "readingMinutes": 1
   },
   "api:embeddings/guide": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "a6941707ba5dfc587f050530c72f5878ac9ccecb5e89c75f3d92d6424d49df2c",
+    "updated": "2026-12-06T07:49:59Z",
+    "sourceSha256": "b925c7e9b0f09790814783c91510cdc71f08bcc8d19b9b843cead5f2a29e8d3a",
     "readingMinutes": 1
   },
   "api:embeddings/rerank": {
@@ -60,13 +60,13 @@
     "readingMinutes": 1
   },
   "api:sdks/mcp-server": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "b6533fb9c5f1771f5ed19785da2fda11774c657dab874e906f7229abc6a18612",
-    "readingMinutes": 5
+    "updated": "2026-12-06T07:49:59Z",
+    "sourceSha256": "41736a51dee76c78f3b5e9934d36c08782dccd6adf0488305446562fa78b686c",
+    "readingMinutes": 4
   },
   "api:sdks/python-sdk/index": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "dc47b9320c128185a779adb280c85eedc1abf32f7b5d844feb0dc272ae03cb7f",
+    "updated": "2026-12-06T07:49:59Z",
+    "sourceSha256": "35c5f15f88b1596511a2d509677f9af2eb5bccd4e017bb84329572857bce304f",
     "readingMinutes": 2
   },
   "api:sdks/python-sdk/async": {
@@ -195,9 +195,9 @@
     "readingMinutes": 7
   },
   "api:utilities/fallback-models": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "d2504fa99037071b539728963427e55565e0edb2c81831d1f9267dd97ec315d4",
-    "readingMinutes": 6
+    "updated": "2026-12-06T07:49:59Z",
+    "sourceSha256": "8adb1981a463e38d9685bc7d1d174311f7ffeeb883a01fb74d79f921761b309e",
+    "readingMinutes": 5
   },
   "api:utilities/models": {
     "updated": "2026-12-06T06:56:32Z",
@@ -385,18 +385,18 @@
     "readingMinutes": 3
   },
   "default:installation/kilo-cli": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "62da5368d72c117b1d3896682f5dcd4689e6c7bae88d8b211c543aa2e4a2f240",
+    "updated": "2026-12-06T07:49:59Z",
+    "sourceSha256": "a357453287c432b6a048e29fd395a1a77c088ebfb37cc62d80a28e2b543ad9ed",
     "readingMinutes": 3
   },
   "default:installation/kilo-code": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "5a0f2736a414d35cfef7d2ed05a1303c2c05afa637c278455999664db667c47c",
+    "updated": "2026-12-06T07:49:59Z",
+    "sourceSha256": "b9109b5349d3a97fe220ec876470e4b251b0efdcb090b5f1fb7fe9c554914e52",
     "readingMinutes": 3
   },
   "default:installation/models": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "56e27e9d65cd58bfb3956f5a96274c533a10707c46b2b425043734d5bb8711bc",
+    "updated": "2026-12-06T07:49:59Z",
+    "sourceSha256": "9803c874520ea07bbc00f1f33efb0e27b267ce8d6430565aa2a2c273bf3bb39a",
     "readingMinutes": 1
   },
   "default:installation/opencode": {
@@ -440,8 +440,8 @@
     "readingMinutes": 5
   },
   "default:stimachat": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "d5e97a42b29b65d95a8bca04b6314f293c1fd950b93bd6a10e3c92bd44adb7d8",
+    "updated": "2026-12-06T07:49:59Z",
+    "sourceSha256": "70e39c1752123fb1b77d25b2c98536980c4a0878ab78f2a508003260800e43d0",
     "readingMinutes": 1
   },
   "default:usage": {

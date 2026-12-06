@@ -5,8 +5,6 @@ description: "Guide to the Apertis Embedding API: convert text into vectors and 
 
 # Embedding API
 
-Apertis provides the Embedding API for developers to convert text into vectors and find similar text through vector search.
-
 ## Usage (Example in Python)
 
 ```python

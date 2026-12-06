@@ -5,8 +5,6 @@ description: "Kilo CLI is Kilo Code's terminal coding agent. Connect it to Apert
 
 # <img src="/img/kilo-code.svg" width="36" alt="" style="display:inline-block;vertical-align:middle;margin-right:8px" /> Kilo CLI
 
-Kilo CLI is the terminal-based AI coding agent from Kilo Code, providing agentic coding capabilities directly in your terminal with multi-model support, MCP integration, and customizable agent workflows.
-
 ## Prerequisites
 
 - An Apertis API Key (obtain from [Apertis Dashboard](https://apertis.ai/setting?tab=keys))

@@ -1,6 +1,6 @@
 # Web Chat Service 
 
-**[Chat](https://chat.apertis.ai)** is an advanced conversation system developed by Apertis AI, featuring a **bidirectional multi-turn dialogue** mode and supporting interactions with **100+ large language models**.
+Start a conversation at **[chat.apertis.ai](https://chat.apertis.ai)**.
 
 ## Features
 

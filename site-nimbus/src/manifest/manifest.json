@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "f814370449f4d1d61b3768a9efea3fdad5746139",
-  "buildId": "f814370449f4d1d61b3768a9efea3fdad5746139.017fe766be66",
+  "sourceSha": "c84ab92004b3eb5774b84d2fcf304af5b1ee2066",
+  "buildId": "c84ab92004b3eb5774b84d2fcf304af5b1ee2066.6322683dcbe5",
   "documents": [
     {
       "id": "page:index",
@@ -105,9 +105,9 @@
       },
       "markdown": {
         "path": "/api/embeddings/guide.md",
-        "sha256": "8fcb458dee22444c7580a77b236d3d38a6be62328b50e3c25e7072271e42d6e1"
+        "sha256": "348ad90f57081f613eb15246dc9bdbc08a3c0d9df2c9afa9fad1400e85519b82"
       },
-      "contentSha256": "8fcb458dee22444c7580a77b236d3d38a6be62328b50e3c25e7072271e42d6e1"
+      "contentSha256": "348ad90f57081f613eb15246dc9bdbc08a3c0d9df2c9afa9fad1400e85519b82"
     },
     {
       "id": "api:embeddings/rerank",
@@ -249,9 +249,9 @@
       },
       "markdown": {
         "path": "/api/sdks/mcp-server.md",
-        "sha256": "30a693c91de67f047aca7939c825186f5c14c83ed971341b092b82fef6798615"
+        "sha256": "5010e827a41f774e4c24941131943373f3a11c580575176c2f08092db4014c3e"
       },
-      "contentSha256": "30a693c91de67f047aca7939c825186f5c14c83ed971341b092b82fef6798615"
+      "contentSha256": "5010e827a41f774e4c24941131943373f3a11c580575176c2f08092db4014c3e"
     },
     {
       "id": "api:sdks/python-sdk/index",
@@ -267,9 +267,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/index.md",
-        "sha256": "dda7268b7fadca7f6e71e77904c2c60d1411aa16c1b63c38479d0696072b1382"
+        "sha256": "24775510dcd09425f1d5bfbb04adb511882534de525bf95b6bb807f42c153912"
       },
-      "contentSha256": "dda7268b7fadca7f6e71e77904c2c60d1411aa16c1b63c38479d0696072b1382"
+      "contentSha256": "24775510dcd09425f1d5bfbb04adb511882534de525bf95b6bb807f42c153912"
     },
     {
       "id": "api:sdks/python-sdk/async",
@@ -735,9 +735,9 @@
       },
       "markdown": {
         "path": "/api/utilities/fallback-models.md",
-        "sha256": "aededb63c03e87749f1fb734b57cf19da32efce1bdc02a328960ec26cbfa3da1"
+        "sha256": "91c56e25f65060909d8d654026f3f184bc3ae687a11432a0d6270bf5f413b300"
       },
-      "contentSha256": "aededb63c03e87749f1fb734b57cf19da32efce1bdc02a328960ec26cbfa3da1"
+      "contentSha256": "91c56e25f65060909d8d654026f3f184bc3ae687a11432a0d6270bf5f413b300"
     },
     {
       "id": "api:utilities/models",
@@ -1419,9 +1419,9 @@
       },
       "markdown": {
         "path": "/installation/kilo-cli.md",
-        "sha256": "a115e4a78abba4cf1da0bdb9ff94e0ada56248465823c5276c6c089848499a02"
+        "sha256": "15b2b90ed99bde2ec896850db6e5cd18b78d37937769dc8ec7a3b773fc13e36d"
       },
-      "contentSha256": "a115e4a78abba4cf1da0bdb9ff94e0ada56248465823c5276c6c089848499a02"
+      "contentSha256": "15b2b90ed99bde2ec896850db6e5cd18b78d37937769dc8ec7a3b773fc13e36d"
     },
     {
       "id": "default:installation/kilo-code",
@@ -1437,9 +1437,9 @@
       },
       "markdown": {
         "path": "/installation/kilo-code.md",
-        "sha256": "dc5bf641f819f31d2618cd2f46671b125cf58032746af3966e1ef374388b90d8"
+        "sha256": "685c3499d5980b00e6fa7ef48824912906016b6263abfd943feb0793de0f654c"
       },
-      "contentSha256": "dc5bf641f819f31d2618cd2f46671b125cf58032746af3966e1ef374388b90d8"
+      "contentSha256": "685c3499d5980b00e6fa7ef48824912906016b6263abfd943feb0793de0f654c"
     },
     {
       "id": "default:installation/models",
@@ -1455,9 +1455,9 @@
       },
       "markdown": {
         "path": "/installation/models.md",
-        "sha256": "d56d3117ed25f0087ec6d2a7159729302d519561f4c209934fa184ee91ac925b"
+        "sha256": "eff0522ad56b6a39f75e63ce20d4f2b675895995fb28b0a81044c40d536ed061"
       },
-      "contentSha256": "d56d3117ed25f0087ec6d2a7159729302d519561f4c209934fa184ee91ac925b"
+      "contentSha256": "eff0522ad56b6a39f75e63ce20d4f2b675895995fb28b0a81044c40d536ed061"
     },
     {
       "id": "default:installation/opencode",
@@ -1617,9 +1617,9 @@
       },
       "markdown": {
         "path": "/stimachat.md",
-        "sha256": "a08f4a6e288e4d9be45dda7be83f5d027c8e6ebecaf463cff48cd43fd7cf9b9d"
+        "sha256": "70c68ab42db0313348ce0f196a2d5a8ab8f49f5b6d317544ad9237f5417214e1"
       },
-      "contentSha256": "a08f4a6e288e4d9be45dda7be83f5d027c8e6ebecaf463cff48cd43fd7cf9b9d"
+      "contentSha256": "70c68ab42db0313348ce0f196a2d5a8ab8f49f5b6d317544ad9237f5417214e1"
     },
     {
       "id": "default:usage",
