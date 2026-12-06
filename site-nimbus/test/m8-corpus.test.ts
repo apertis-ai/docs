@@ -98,7 +98,7 @@ test('publication files: sitemap from published HTML routes; _redirects only for
   // The legacy paths: a 301 each, bare and with the slash, ahead of the retired rewrites.
   const moved = files._redirects.split('\n').filter((l) => l && !l.startsWith('#') && l.endsWith(' 301'));
   assert.deepEqual(moved, LEGACY_REDIRECTS.flatMap(([from, to]) => [`${from} ${to} 301`, `${from}/ ${to} 301`]));
-  assert.ok(moved.includes('/api/audio/speech /api/audio-video/audio/ 301') && moved.includes('/installation/ /installation/claude-code/ 301'));
+  assert.ok(moved.includes('/api/audio/speech /api/audio-video/audio/ 301') && moved.includes('/installation/ /installation/connection/ 301'));
   // A redirect never shadows a page dist serves.
   fs.mkdirSync(path.join(out, 'api/video'), { recursive: true });
   fs.writeFileSync(path.join(out, 'api/video/index.html'), 'x');

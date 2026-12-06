@@ -664,13 +664,17 @@ test('legacy paths: each answers 301 to a published page, with and without the t
   }
 });
 
-test('analytics: every page loads GA4 async for both apertis.ai measurement IDs, with region-scoped Consent Mode v2 defaults and the cross-domain linker', () => {
+test('analytics: every page asks /_nimbus/region before it loads anything, then GA4 async for both apertis.ai IDs with the cross-domain linker', () => {
   const pages = fs.readdirSync(dist, { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
   assert.ok(pages.length > 90);
   for (const f of pages) {
     const html = read(f);
     for (const id of ['G-MSN3C1QEC5', 'G-NCSCEBNZMP']) assert.ok(html.includes(id), `${f} lacks ${id}`);
-    assert.ok(html.includes("createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-MSN3C1QEC5'"), `${f} gtag.js is not loaded async`);
+    const gate = html.indexOf("fetch('/_nimbus/region'");
+    const config = html.indexOf("gtag('config'");
+    const load = html.indexOf("s.src='https://www.googletagmanager.com/gtag/js?id=G-MSN3C1QEC5'");
+    assert.ok(gate > 0 && gate < config && config < load, `${f} loads GA before the region check`);
+    assert.ok(html.includes("d.analytics!==true)return;"), `${f} region gate`);
     assert.ok(html.includes("ad_personalization:'denied'") && html.includes('allow_google_signals:false') && html.includes('allow_ad_personalization_signals:false'), f);
     assert.ok(html.includes('linker:{domains:["apertis.ai","docs.apertis.ai"]}'), `${f} linker`);
   }

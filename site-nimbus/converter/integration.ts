@@ -118,7 +118,7 @@ export const LEGACY_REDIRECTS: readonly (readonly [from: string, to: string])[] 
   ['/api/images/generations', '/api/vision/images-api/'],
   ['/api/rerank', '/api/embeddings/rerank/'],
   ['/api/video', '/api/audio-video/video/'],
-  ['/installation', '/installation/claude-code/'],
+  ['/installation', '/installation/connection/'],
   ['/docs/billing/balance-alerts-and-webhooks', '/billing/balance-alerts-and-webhooks/'],
 ];
 
