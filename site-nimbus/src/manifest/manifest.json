@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "f66ee5b422d4577cb87c939355c0cd873c969d61",
-  "buildId": "f66ee5b422d4577cb87c939355c0cd873c969d61.9cf3c8e4525e",
+  "sourceSha": "b536178c9f3566835cb6c6580f0f9eb44d9645ac",
+  "buildId": "b536178c9f3566835cb6c6580f0f9eb44d9645ac.6431aa2248e0",
   "documents": [
     {
       "id": "page:index",
@@ -177,9 +177,9 @@
       },
       "markdown": {
         "path": "/api/sdks/cli.md",
-        "sha256": "89b28e879b9415666a9b74401acb5438115d8b173f986a823bc6098a9d2ae39d"
+        "sha256": "760290818a12fb6d83917e88e4150b6dc88c2fd593f904423a9dd89fd8c639d7"
       },
-      "contentSha256": "89b28e879b9415666a9b74401acb5438115d8b173f986a823bc6098a9d2ae39d"
+      "contentSha256": "760290818a12fb6d83917e88e4150b6dc88c2fd593f904423a9dd89fd8c639d7"
     },
     {
       "id": "api:sdks/langchain",
@@ -1224,6 +1224,24 @@
         "sha256": "eb9922841a12a02343535c6ad707cf8aaaad17405659c52ec9357bb2dc547c22"
       },
       "contentSha256": "eb9922841a12a02343535c6ad707cf8aaaad17405659c52ec9357bb2dc547c22"
+    },
+    {
+      "id": "default:installation/one-line",
+      "sourcePath": "docs/installation/one-line.mdx",
+      "servedPath": "/installation/one-line/",
+      "canonicalUrl": "https://docs.apertis.ai/installation/one-line",
+      "title": "One-line setup",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "markdown": {
+        "path": "/installation/one-line.md",
+        "sha256": "8bc393b9fe55100e91321e207f83f159d828c39520b9ee2d7680b53691c0e232"
+      },
+      "contentSha256": "8bc393b9fe55100e91321e207f83f159d828c39520b9ee2d7680b53691c0e232"
     },
     {
       "id": "default:installation/codex",

@@ -40,8 +40,8 @@
     "readingMinutes": 1
   },
   "api:sdks/cli": {
-    "updated": "2026-12-01T11:24:46Z",
-    "sourceSha256": "9352c229ccf32490dff5faa45f510feb5a1726a36c26a3180853e2bc004e05f9",
+    "updated": "2026-12-06T12:44:16Z",
+    "sourceSha256": "85c98951bc2f09e6cde57bba1853d818e5992a75f7275004d3638f0e4783a170",
     "readingMinutes": 2
   },
   "api:sdks/langchain": {
@@ -333,6 +333,11 @@
     "updated": "2026-11-25T15:49:58Z",
     "sourceSha256": "7bc11369a029254de1802b224bf07ff19000bf898537b3b891ed384fd6a4738c",
     "readingMinutes": 3
+  },
+  "default:installation/one-line": {
+    "updated": "2026-12-06T12:44:16Z",
+    "sourceSha256": "8b2ef837e292d52c089aab727a762f393496611c40f6a0a86feb00a1ce13be51",
+    "readingMinutes": 4
   },
   "default:installation/codex": {
     "updated": "2026-11-10T08:38:22Z",

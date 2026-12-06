@@ -22,6 +22,8 @@ npx @apertis/cli usage
 
 Requires Node.js 18+.
 
+To save your key, export it to new terminals and install the Apertis skills for Claude Code, Codex and Cursor in one step, run `npx -y @apertis/cli@latest init`. See [One-line setup](/installation/one-line).
+
 ## Authentication
 
 Get an API key from the [Apertis Dashboard](https://apertis.ai/setting?tab=keys), then provide it any of these ways (highest precedence first):
