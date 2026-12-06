@@ -1,5 +1,7 @@
 # Why Choose Apertis?
 
+Why teams choose Apertis: price and performance routing, an OpenAI-compatible API, unified billing and automatic failover across providers.
+
 ## 🚀 Perfect Balance of Performance and Cost
 - **Smart Price Optimization**: Find the most competitive prices across multiple providers
 - **Ultimate Performance**: Ensure minimal latency and maximum throughput

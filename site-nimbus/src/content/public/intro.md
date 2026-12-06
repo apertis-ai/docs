@@ -1,5 +1,7 @@
 # Quick Overview
 
+A tour of the Apertis console: sign in, create an API key, add credits and review your request logs.
+
 ### 1. Homepage - **[Apertis](https://apertis.ai/)**
 Click **[Apertis](https://apertis.ai/)** to visit the official website, where you can find the currently supported **applications**, the **[model support list](https://apertis.ai/models)**, and **more information**.
 

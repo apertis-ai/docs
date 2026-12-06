@@ -1,5 +1,7 @@
 # Apertis MCP Server
 
+@apertis/mcp-server lets Claude Code, OpenCode or any MCP client list models, check credits and query the Apertis API gateway at runtime.
+
 It also lists API keys, asks for task-aware model recommendations, and delegates bulk grunt work to a cheap coworker model. It speaks [MCP](https://modelcontextprotocol.io), so any MCP-compatible client can use it.
 
 GitHub: [apertis-ai/apertis-mcp](https://github.com/apertis-ai/apertis-mcp) · npm: `@apertis/mcp-server`

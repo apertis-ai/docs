@@ -1,5 +1,7 @@
 # Web Chat Service 
 
+Chat by Apertis AI: multi-turn conversations with 100+ large language models in one interface.
+
 Start a conversation at **[chat.apertis.ai](https://chat.apertis.ai)**.
 
 ## Features

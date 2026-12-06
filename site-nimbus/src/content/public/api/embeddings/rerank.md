@@ -1,5 +1,7 @@
 # Rerank API
 
+The /v1/rerank endpoint is not currently available on the Apertis API.
+
 > **Caution: Not currently available**
 >
 > `POST /v1/rerank` is not available on `api.apertis.ai`; requests return HTTP 404 `Invalid URL` (checked 2026-10-06).

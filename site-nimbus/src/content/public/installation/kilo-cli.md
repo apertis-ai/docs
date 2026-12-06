@@ -1,5 +1,7 @@
 # Kilo CLI
 
+Kilo CLI is Kilo Code's terminal coding agent. Connect it to Apertis for multi-model support, MCP integration and custom agent workflows.
+
 ## Prerequisites
 
 - An Apertis API Key (obtain from [Apertis Dashboard](https://apertis.ai/setting?tab=keys))

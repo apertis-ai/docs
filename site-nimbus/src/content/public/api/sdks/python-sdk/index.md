@@ -1,5 +1,7 @@
 # Apertis Python SDK
 
+Official Python SDK for the Apertis AI API: a unified, type-safe library for the models available to your Apertis API key.
+
 ## Features
 
 - **Sync and Async Support** - Both synchronous and asynchronous clients for flexible integration

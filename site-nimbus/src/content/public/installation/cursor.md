@@ -1,5 +1,7 @@
 # Cursor IDE
 
+Use Apertis models in Cursor IDE: set your API key, enable models, resolve model ID conflicts and use open models.
+
 ## Using Apertis Models
 
 ### Setting Up API Key

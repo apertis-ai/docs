@@ -1,5 +1,7 @@
 # Security Best Practices
 
+Protect Apertis API keys: environment variables, secrets management, least privilege, model restrictions, IP allowlists and key rotation.
+
 Protecting your API keys and data is critical. This guide covers security best practices for using the Apertis API safely.
 
 ## API Key Security

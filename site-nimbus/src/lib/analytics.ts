@@ -3,8 +3,8 @@
 // This site has no consent banner, so nothing loads and nothing is sent until GET /_nimbus/region
 // (functions/_nimbus/region.ts) says the visitor's country is known and outside the consent-required list:
 // the EEA, its GDPR territories, the United Kingdom and Switzerland. An unknown country loads nothing, as on
-// apertis.ai. A visitor who declined analytics on apertis.ai carries the shared `.apertis.ai` cookie
-// CONSENT_COOKIE=denied, and then nothing is fetched or loaded either. When it loads: ad personalisation denied, no Google signals, and the linker joins apertis.ai and
+// apertis.ai, whose consent banner is shown only to those same visitors (EEA/UK/CH or unknown region), so no
+// one who could decline there is ever counted here. When it loads: ad personalisation denied, no Google signals, and the linker joins apertis.ai and
 // docs.apertis.ai. Pure and build-time only: BaseLayout writes `analyticsScript()` into one inline <script>.
 
 export const GA_MEASUREMENT_IDS = ['G-MSN3C1QEC5', 'G-NCSCEBNZMP'] as const;
@@ -20,9 +20,6 @@ export const GA_LINKER_DOMAINS = ['apertis.ai', 'docs.apertis.ai'] as const;
 
 export const REGION_PATH = '/_nimbus/region';
 
-/** Written by apertis.ai on the parent domain when the visitor answers its consent banner. */
-export const CONSENT_COOKIE = 'apertis_analytics_consent';
-
 /** True only for a two-letter country Cloudflare resolved (not XX, unknown, or T1, Tor) outside GA_DENIED_REGIONS. */
 export function analyticsAllowed(country: unknown): boolean {
   if (typeof country !== 'string' || !/^[A-Z]{2}$/.test(country)) return false;
@@ -36,7 +33,7 @@ const NOT_PRODUCTION = String.raw`h==='localhost'||h==='127.0.0.1'||h==='[::1]'|
 export function analyticsScript(): string {
   const configs = GA_MEASUREMENT_IDS.map((id) => `gtag('config','${id}',{allow_google_signals:false,allow_ad_personalization_signals:false,linker:{domains:${JSON.stringify(GA_LINKER_DOMAINS)}}});`).join('');
   return [
-    `(function(){var h=String(location.hostname||'').toLowerCase();if(${NOT_PRODUCTION})return;if(/(?:^|; )${CONSENT_COOKIE}=denied(?:;|$)/.test(document.cookie))return;`,
+    `(function(){var h=String(location.hostname||'').toLowerCase();if(${NOT_PRODUCTION})return;`,
     `fetch('${REGION_PATH}',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||d.analytics!==true)return;`,
     `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;`,
     `gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});`,

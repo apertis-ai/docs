@@ -1,5 +1,7 @@
 # API Reference
 
+Complete API reference documentation for Apertis AI
+
 Welcome to the Apertis API Reference. This documentation covers all available API endpoints, SDKs, and integration guides.
 
 ## Choosing an API format

@@ -1,5 +1,7 @@
 # Google Antigravity
 
+Use Apertis models inside the Google Antigravity IDE through the Cline or Kilo Code extension, or a terminal coding agent.
+
 Google Antigravity is an agentic IDE built on VS Code. Its extensions come from the Open VSX registry, and it has an integrated terminal. You can use Apertis models inside Antigravity in two ways. You can install an extension that accepts an OpenAI-compatible endpoint, or you can run a terminal coding agent.
 
 > **Info: Antigravity's built-in agent**

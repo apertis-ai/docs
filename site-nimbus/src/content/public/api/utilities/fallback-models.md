@@ -1,5 +1,7 @@
 # Fallback Models
 
+Apertis fallback models switch to backup models automatically when the primary model request fails, for high availability.
+
 ## Overview
 
 The fallback model mechanism automatically handles the following scenarios:

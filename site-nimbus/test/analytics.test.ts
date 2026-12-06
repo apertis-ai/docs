@@ -1,8 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import vm from 'node:vm';
 
-import { CONSENT_COOKIE, GA_DENIED_REGIONS, REGION_PATH, analyticsAllowed, analyticsScript } from '../src/lib/analytics.ts';
+import { GA_DENIED_REGIONS, REGION_PATH, analyticsAllowed, analyticsScript } from '../src/lib/analytics.ts';
 
 test('analyticsAllowed: only a resolved country outside the consent-required list', () => {
   for (const c of ['US', 'JP', 'TW', 'SG', 'BR']) assert.equal(analyticsAllowed(c), true, c);
@@ -22,18 +21,4 @@ test('the inline script skips local and preview hosts, then sends and loads noth
   assert.ok(gate > 0);
   for (const later of ['window.dataLayer', "gtag('js'", "gtag('config'", 'googletagmanager.com']) assert.ok(s.indexOf(later) > gate, later);
   assert.ok(!s.includes("analytics_storage:'denied'"), 'no cookieless consent-mode pings');
-});
-
-test('a visitor who declined on apertis.ai is never asked about and never loaded', () => {
-  const asked = (cookie: string) => {
-    let calls = 0;
-    const fetch = () => { calls++; return { then: () => ({ then: () => ({ catch: () => {} }) }) }; };
-    vm.runInNewContext(analyticsScript(), { location: { hostname: 'docs.apertis.ai' }, document: { cookie }, fetch, window: {} });
-    return calls;
-  };
-  assert.equal(asked(''), 1);
-  assert.equal(asked(`${CONSENT_COOKIE}=granted`), 1);
-  assert.equal(asked(`x${CONSENT_COOKIE}=denied`), 1);
-  assert.equal(asked(`${CONSENT_COOKIE}=denied`), 0);
-  assert.equal(asked(`_ga=1; ${CONSENT_COOKIE}=denied; x=1`), 0);
 });

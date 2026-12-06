@@ -62,7 +62,7 @@
   "api:sdks/mcp-server": {
     "updated": "2026-12-06T07:49:59Z",
     "sourceSha256": "41736a51dee76c78f3b5e9934d36c08782dccd6adf0488305446562fa78b686c",
-    "readingMinutes": 4
+    "readingMinutes": 5
   },
   "api:sdks/python-sdk/index": {
     "updated": "2026-12-06T07:49:59Z",
@@ -197,7 +197,7 @@
   "api:utilities/fallback-models": {
     "updated": "2026-12-06T07:49:59Z",
     "sourceSha256": "8adb1981a463e38d9685bc7d1d174311f7ffeeb883a01fb74d79f921761b309e",
-    "readingMinutes": 5
+    "readingMinutes": 6
   },
   "api:utilities/models": {
     "updated": "2026-12-06T06:56:32Z",
@@ -432,7 +432,7 @@
   "default:principles": {
     "updated": "2026-10-05T10:57:03Z",
     "sourceSha256": "9b899de5a52665924915a65d7cd3d58fc2cd5ef6603fc8729cd9704326d2de92",
-    "readingMinutes": 1
+    "readingMinutes": 2
   },
   "default:security/best-practices": {
     "updated": "2026-12-06T06:56:32Z",

@@ -1,5 +1,7 @@
 # Images API
 
+Generate images with POST /v1/images/generations on Apertis: parameters, prompt length limits, sizes, transparent backgrounds and response formats.
+
 ```
 POST /v1/images/generations
 ```

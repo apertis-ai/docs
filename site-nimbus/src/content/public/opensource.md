@@ -1,5 +1,7 @@
 # Open-Source Models
 
+Open-source model families on Apertis, including Llama, Gemma, Qwen and Mistral, with the model list, through one OpenAI-compatible API.
+
 ## Open-Source Model Services
 
 At Apertis AI, we specialize in offering a variety of cutting-edge open-source large language model services. These models, developed by globally leading technology companies, are carefully fine-tuned and optimized by our team to meet the unique requirements of diverse clients.

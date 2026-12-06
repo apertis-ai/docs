@@ -1,5 +1,7 @@
 # Flask
 
+Call the Apertis API from a Flask route with the OpenAI Python SDK.
+
 Add a `/chat` route to a Flask app that returns a chat completion from Apertis, using the OpenAI Python SDK.
 
 ## Install

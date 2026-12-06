@@ -1,5 +1,7 @@
 # Call Apertis via OpenAI SDK
 
+Call Apertis with the OpenAI SDK in Python, JavaScript, TypeScript or cURL: set base_url to https://api.apertis.ai/v1 and choose a model ID.
+
 ### Python
 
 Apertis provides **OpenAI Compatible APIs**, so you can use the `OpenAI` package in `Python` and modify the `model` variable to call all supported models.

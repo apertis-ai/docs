@@ -1,5 +1,7 @@
 # Kilo Code
 
+Connect Kilo Code, the VS Code extension with MCP support, to Apertis for code generation, debugging and project work in the editor.
+
 ## Features
 
 - **Code Generation**: Generate code from natural language descriptions
