@@ -60,6 +60,7 @@ const sidebars = {
           label: 'AI Coding Assistants',
           collapsed: false,
           items: [
+            'installation/one-line',
             'installation/claude-code',
             'installation/opencode',
             'installation/codex',

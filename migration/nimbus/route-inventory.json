@@ -5088,7 +5088,7 @@
           "Integrations",
           "Frameworks"
         ],
-        "order": 30
+        "order": 31
       },
       "listed": true,
       "disposition": "preserve",
@@ -5152,7 +5152,7 @@
           "Integrations",
           "Frameworks"
         ],
-        "order": 29
+        "order": 30
       },
       "listed": true,
       "disposition": "preserve",
@@ -5216,7 +5216,7 @@
           "Integrations",
           "Frameworks"
         ],
-        "order": 31
+        "order": 32
       },
       "listed": true,
       "disposition": "preserve",
@@ -5280,7 +5280,7 @@
           "Integrations",
           "Frameworks"
         ],
-        "order": 32
+        "order": 33
       },
       "listed": true,
       "disposition": "preserve",
@@ -5343,7 +5343,7 @@
           "Integrations",
           "Frameworks"
         ],
-        "order": 33
+        "order": 34
       },
       "listed": true,
       "disposition": "preserve",
@@ -5497,7 +5497,7 @@
         "trail": [
           "Help & Security"
         ],
-        "order": 39
+        "order": 40
       },
       "listed": true,
       "disposition": "preserve",
@@ -5594,7 +5594,7 @@
         "trail": [
           "Help & Security"
         ],
-        "order": 37
+        "order": 38
       },
       "listed": true,
       "disposition": "preserve",
@@ -5766,7 +5766,7 @@
         "trail": [
           "Help & Security"
         ],
-        "order": 40
+        "order": 41
       },
       "listed": true,
       "disposition": "preserve",
@@ -5857,7 +5857,7 @@
         "trail": [
           "Help & Security"
         ],
-        "order": 38
+        "order": 39
       },
       "listed": true,
       "disposition": "preserve",
@@ -6305,7 +6305,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 21
+        "order": 22
       },
       "listed": true,
       "disposition": "preserve",
@@ -6363,6 +6363,74 @@
       }
     },
     {
+      "path": "/installation/one-line",
+      "kind": "doc",
+      "documentId": "default:installation/one-line",
+      "sourcePath": "docs/installation/one-line.mdx",
+      "sidebar": {
+        "sidebar": "tutorialSidebar",
+        "trail": [
+          "Integrations",
+          "AI Coding Assistants"
+        ],
+        "order": 14
+      },
+      "listed": true,
+      "disposition": "preserve",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "legacy": {
+        "search": false,
+        "rag": false
+      },
+      "poc": false,
+      "built": false,
+      "live": {
+        "requested": "/installation/one-line",
+        "status": 308,
+        "location": "/installation/one-line/",
+        "final": {
+          "path": "/installation/one-line/",
+          "status": 200
+        },
+        "slashVariant": {
+          "path": "/installation/one-line/",
+          "status": 200,
+          "location": null
+        },
+        "canonical": "https://docs.apertis.ai/installation/one-line",
+        "title": "One-line setup | Apertis Documentation",
+        "headingIds": [
+          "prerequisites",
+          "run-it",
+          "how-the-key-is-handled",
+          "options",
+          "verify-the-setup",
+          "undo",
+          "troubleshooting",
+          "related-resources"
+        ],
+        "links": [
+          "/",
+          "/api/sdks/cli",
+          "/installation/claude-code",
+          "/installation/codex",
+          "/installation/cursor",
+          "https://apertis.ai/setting?tab=keys",
+          "https://docs.apertis.ai",
+          "https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally",
+          "https://github.com/apertis-ai/apertis-skills",
+          "https://github.com/apertis-ai/docs/tree/main/docs/installation/one-line.mdx"
+        ],
+        "images": [],
+        "articleSha256": null
+      }
+    },
+    {
       "path": "/installation/codex",
       "kind": "doc",
       "documentId": "default:installation/codex",
@@ -6373,7 +6441,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 16
+        "order": 17
       },
       "listed": true,
       "disposition": "preserve",
@@ -6439,7 +6507,7 @@
           "Integrations",
           "Client Applications"
         ],
-        "order": 28
+        "order": 29
       },
       "listed": true,
       "disposition": "preserve",
@@ -6502,7 +6570,7 @@
           "Integrations",
           "Client Applications"
         ],
-        "order": 26
+        "order": 27
       },
       "listed": true,
       "disposition": "preserve",
@@ -6563,7 +6631,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 14
+        "order": 15
       },
       "listed": true,
       "disposition": "preserve",
@@ -6644,7 +6712,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 19
+        "order": 20
       },
       "listed": true,
       "disposition": "preserve",
@@ -6701,7 +6769,7 @@
         "trail": [
           "Configuration"
         ],
-        "order": 34
+        "order": 35
       },
       "listed": true,
       "disposition": "preserve",
@@ -6761,7 +6829,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 22
+        "order": 23
       },
       "listed": true,
       "disposition": "preserve",
@@ -6824,7 +6892,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 17
+        "order": 18
       },
       "listed": true,
       "disposition": "preserve",
@@ -6898,7 +6966,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 20
+        "order": 21
       },
       "listed": true,
       "disposition": "preserve",
@@ -6961,7 +7029,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 18
+        "order": 19
       },
       "listed": true,
       "disposition": "preserve",
@@ -7036,7 +7104,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 25
+        "order": 26
       },
       "listed": true,
       "disposition": "preserve",
@@ -7108,7 +7176,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 24
+        "order": 25
       },
       "listed": true,
       "disposition": "preserve",
@@ -7232,7 +7300,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 15
+        "order": 16
       },
       "listed": true,
       "disposition": "preserve",
@@ -7311,7 +7379,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 23
+        "order": 24
       },
       "listed": true,
       "disposition": "preserve",
@@ -7374,7 +7442,7 @@
         "trail": [
           "Configuration"
         ],
-        "order": 35
+        "order": 36
       },
       "listed": true,
       "disposition": "preserve",
@@ -7430,7 +7498,7 @@
           "Integrations",
           "Client Applications"
         ],
-        "order": 27
+        "order": 28
       },
       "listed": true,
       "disposition": "preserve",
@@ -7726,7 +7794,7 @@
         "trail": [
           "Resources"
         ],
-        "order": 41
+        "order": 42
       },
       "listed": true,
       "disposition": "preserve",
@@ -7958,7 +8026,7 @@
         "trail": [
           "Help & Security"
         ],
-        "order": 36
+        "order": 37
       },
       "listed": true,
       "disposition": "preserve",
@@ -8088,7 +8156,7 @@
         "trail": [
           "Resources"
         ],
-        "order": 42
+        "order": 43
       },
       "listed": true,
       "disposition": "preserve",
