@@ -342,6 +342,7 @@ If too many wrong password confirmations lock a security change, the notice name
 Some account changes ask for a one-time code before they go through: creating an API key, raising or turning off a key's spend limit, turning on or changing auto top-up, adding or changing a payment method, setting up two-factor authentication or a passkey, and inviting organization members.
 
 - **With two-factor on**, enter your authenticator code, or a backup code (each backup code works once).
+- **With a passkey**, you can confirm with it instead of typing a code.
 - **Without two-factor**, Apertis emails a six-digit code to your account address. It is valid for 10 minutes and works once; sending a new code replaces the old one. You can request one code a minute and five an hour.
 - After a correct code, these actions go through without asking again for 10 minutes.
 - For 72 hours after your account email address changes, emailed codes are not sent. Use two-factor during that time, or wait.

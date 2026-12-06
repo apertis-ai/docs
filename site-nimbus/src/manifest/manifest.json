@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "37e51c69e5f7ee90ecfeba54b079626bb936a57d",
-  "buildId": "37e51c69e5f7ee90ecfeba54b079626bb936a57d.80d5b6c42f5d",
+  "sourceSha": "ebd87e64d162ca6e8e1a5ee55264001d93d8b0b8",
+  "buildId": "ebd87e64d162ca6e8e1a5ee55264001d93d8b0b8.80d5b6c42f5d",
   "documents": [
     {
       "id": "page:index",
@@ -1599,9 +1599,9 @@
       },
       "markdown": {
         "path": "/security/best-practices.md",
-        "sha256": "8717aafddf56297949550152526e01eac202b5c697c43c5af9b974c975607c2f"
+        "sha256": "a2150acc8cb9a1a6a6f16d80b9f67cecf02ed23dd2cdcf60674817565d9dc363"
       },
-      "contentSha256": "8717aafddf56297949550152526e01eac202b5c697c43c5af9b974c975607c2f"
+      "contentSha256": "a2150acc8cb9a1a6a6f16d80b9f67cecf02ed23dd2cdcf60674817565d9dc363"
     },
     {
       "id": "default:stimachat",
