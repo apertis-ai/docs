@@ -842,6 +842,7 @@
         ],
         "links": [
           "/",
+          "/installation/one-line",
           "https://apertis.ai/pricing",
           "https://apertis.ai/setting?tab=keys",
           "https://github.com/apertis-ai/apertis-cli",
@@ -6421,7 +6422,6 @@
           "/installation/codex",
           "/installation/cursor",
           "https://apertis.ai/setting?tab=keys",
-          "https://docs.apertis.ai",
           "https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally",
           "https://github.com/apertis-ai/apertis-skills",
           "https://github.com/apertis-ai/docs/tree/main/docs/installation/one-line.mdx"
