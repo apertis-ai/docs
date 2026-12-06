@@ -15,6 +15,7 @@ import { validateManifest } from '../src/contracts/validate-manifest.ts';
 import type { InventoryRoute } from '../src/contracts/navigation.ts';
 import { mainTextSha256 } from '../converter/convert.ts';
 import { servedUrl } from '../src/contracts/page.ts';
+import { analyticsScript } from '../src/lib/analytics.ts';
 import { LEGACY_REDIRECTS, NOINDEX_PATHS, RETIRED_TARGET, llmsFiles, publicationFiles } from '../converter/integration.ts';
 import { readArticles } from '../converter/articles.ts';
 import { ARTICLE_TEMPLATE_PATH, bylineParts, categoryPath, CATEGORIES_PATH, isNativeArticle, LISTING_TEMPLATE_PATH, tagPath, TAGS_PATH } from '../src/contracts/articles.ts';
@@ -156,7 +157,8 @@ test('no simulated or canned Ask Docs answer path ships (baseline defect 6)', ()
   ];
   assert.ok(scripts.some((s) => s.includes('apertis-docs:open')), 'the assistant client is not in the output');
   const canned = /Local preview response|isLocalPreview|location\.hostname|["'](localhost|127\.0\.0\.1|::1)["']/;
-  assert.deepEqual(scripts.filter((s) => canned.test(s)).map((s) => s.match(canned)![0]), []);
+  // The GA4 bootstrap (src/lib/analytics.ts) reads the host to skip localhost and preview hosts; it is not an Ask Docs path.
+  assert.deepEqual(scripts.filter((s) => s !== analyticsScript() && canned.test(s)).map((s) => s.match(canned)![0]), []);
   // The shipped client carries the real Turnstile sitekey, never Cloudflare's test keys (a preview build's choice).
   assert.ok(scripts.some((s) => s.includes('0x4AAAAAACS2SzpYBFytHb_E')), 'the real Turnstile sitekey is not in the output');
   assert.deepEqual(scripts.filter((s) => /[`"'][123]x0{20}AA[`"']/.test(s)).length, 0, 'a Turnstile test sitekey ships');
@@ -334,7 +336,7 @@ test('m8: sitemap.xml lists exactly the canonical URLs of the published HTML rou
   ].sort();
   assert.deepEqual(locs, expected);
   assert.equal(locs.length, 92 + native.length);
-  assert.ok(!locs.some((l) => l.includes('/search')), '/search/ is noindex and not in the sitemap');
+  assert.ok(!locs.includes('https://docs.apertis.ai/search/'), '/search/ is noindex and not in the sitemap');
   assert.equal(read('sitemap.xml'), publicationFiles(manifest, routes, dist)['sitemap.xml']);
 });
 
@@ -598,7 +600,9 @@ test('the live article templates: noindex, in no sitemap, search index or llms f
     for (const tag of ['<title>', '<link rel="canonical"', '<meta name="description"', '<meta property="og:url"', '<meta property="og:title"', '<meta property="og:description"', '<meta name="twitter:title"', '<meta name="twitter:description"', '<meta name="apertis-docs:id"']) {
       assert.equal(html.split(tag).length - 1, 1, `${p}: ${tag}`);
     }
-    assert.ok(!html.includes('og:image') && !html.includes('page-feedback'), p);
+    // The site's default card, once: the edge drops it when an article has a card of its own (functions/blog/[[path]].ts).
+    assert.equal(html.split('<meta property="og:image" ').length - 1, 1, `${p}: og:image`);
+    assert.ok(!html.includes('page-feedback'), p);
   }
   const article = read(`${ARTICLE_TEMPLATE_PATH.slice(1)}index.html`);
   for (const re of [/<meta name="author" content="Author">/, /<meta property="article:published_time"/, /<meta property="article:tag" content="tag">/,
@@ -674,7 +678,7 @@ test('analytics: every page loads GA4 async for both apertis.ai measurement IDs,
 
 test('/search/ is noindex and not in the sitemap; the home page and a doc page carry a description and the default card', () => {
   assert.match(read('search/index.html'), /<meta name="robots" content="noindex">/);
-  assert.ok(!read('sitemap.xml').includes('/search'));
+  assert.ok(!read('sitemap.xml').includes('<loc>https://docs.apertis.ai/search/</loc>'));
   assert.ok(!/<meta name="robots"/.test(read('getting-started/quick-start/index.html')));
   assert.match(read('index.html'), /<meta name="description" content="Apertis docs: guides, API reference and integration setup for calling leading AI models through one OpenAI-compatible API key\.">/);
 });

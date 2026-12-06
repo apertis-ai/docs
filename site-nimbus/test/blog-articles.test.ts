@@ -194,7 +194,8 @@ test('a published article the build does not have is rendered into the article t
   assert.ok(h.includes('<meta property="og:url" content="https://docs.apertis.ai/blog/edge-notes/">'));
   assert.ok(h.includes('<meta name="description" content="What the edge does.">'));
   assert.ok(h.includes('<meta property="article:tag" content="ci"><meta property="article:tag" content="edge">'));
-  assert.ok(h.includes('<meta name="twitter:card" content="summary">') && !h.includes('og:image'), 'the default card');
+  // No card of its own: the template's default site card stays, once.
+  assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image">') && h.split('<meta property="og:image" ').length === 2 && h.includes('/_astro/docs-card.BJ8h_bGE.png'), 'the default card');
   assert.ok(!h.includes('noindex') && !h.includes('_article') && !h.includes('Description') && !h.includes('>Body<') && !h.includes('data-live-cards'), 'a placeholder is left');
   assert.ok(h.includes('<a href="/blog/categories/ci/">CI</a>'), 'the category the committed article names');
   assert.ok(h.includes('<h1 id="edge-notes">Edge notes</h1>'));
@@ -220,9 +221,14 @@ test('a live article with a committed social card gets it as a committed article
   // DocumentHead's order: og:image and its size and alt just before twitter:card, twitter:image right after twitter:title.
   assert.ok(h.includes(`<meta property="og:image" content="${card}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Card notes"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Card notes"><meta name="twitter:image" content="${card}">`));
   assert.equal(JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]).image, card);
+  // The article's own card replaces the template's default: one og:image and one twitter:image, never both.
+  assert.equal(h.split('<meta property="og:image" ').length, 2);
+  assert.equal(h.split('<meta name="twitter:image" ').length, 2);
+  assert.ok(!h.includes('docs-card'), 'the default card is gone');
   assert.ok(!h.includes('data-live-cards') && !h.includes('ci-moved-three-times.CJ'), 'the list itself is not served');
   for (const page of [(await live('foreign-card')).body, (await live('card-notes', { ...STATICS, '/blog/_article/': STATICS['/blog/_article/'].replace('{"card-notes"', '{"card-notes",') })).body]) {
-    assert.ok(page.includes('<meta name="twitter:card" content="summary">') && !page.includes('og:image') && !page.includes('twitter:image') && !page.includes('data-live-cards'));
+    // Without a usable card the template's default card stays (once).
+    assert.ok(page.includes('<meta name="twitter:card" content="summary_large_image">') && page.split('<meta property="og:image" ').length === 2 && page.includes('docs-card') && !page.includes('data-live-cards'));
     assert.ok(page.includes('<h1 id="card-notes">Card notes</h1>'), 'the article is still rendered');
   }
 });
@@ -432,7 +438,7 @@ test('parity: a live article page has every item a committed article page has, p
     'tags': h.includes('<li><a class="tag" href="/blog/tags/ci/">#ci</a></li>'),
     'category link': h.includes('<p class="doc-header__tag" data-pagefind-ignore><a href="/blog/categories/ci/">CI</a></p>'),
     'description': h.includes('<p class="doc-header__desc">What the edge does.</p>') && h.includes('<meta name="description" content="What the edge does.">'),
-    'social card meta': h.includes('<meta property="og:title" content="Edge notes">') && h.includes('<meta name="twitter:card" content="summary">'),
+    'social card meta': h.includes('<meta property="og:title" content="Edge notes">') && h.includes('<meta name="twitter:card" content="summary_large_image">'),
     'page actions': /<div class="doc-header__actions" data-pagefind-ignore="all"><astro-island[^>]*PageActions/.test(h),
     'the Markdown meta': h.includes(`<meta name="apertis-docs:markdown" content="${md}">`),
     'the actions\' own Markdown path': h.includes(`markdownPath&quot;:[0,&quot;${md}&quot;]`),
