@@ -14,6 +14,7 @@ Apertis supports multiple payment methods to accommodate users worldwide. This g
 | Link | Global | USD | Instant |
 | Alipay | Customers in China, Add Credits only | USD | Instant |
 | WeChat Pay | Customers in China, Add Credits only | USD | Instant |
+| Crypto (stablecoins) | Global, except sanctioned countries; Add Credits only | USD | Instant once the payment is confirmed |
 
 All payments are securely processed through **Stripe**.
 
@@ -24,6 +25,15 @@ When you add credits, the checkout can also offer **Alipay** and **WeChat Pay** 
 - Each is a one-time payment: it is not saved as a payment method, so it cannot be used for auto top-up or subscription renewals. Those use a saved card or Link.
 - Alipay opens the Alipay page or app to approve the payment. WeChat Pay shows a QR code to scan with the WeChat app.
 - If you close the page or the QR code before approving, nothing is charged.
+
+## Crypto (stablecoins)
+
+When you add credits, the checkout can also offer **Crypto**, so you can pay with stablecoins such as USDC from your own wallet.
+
+- Pick an amount, continue with a new payment method, and choose **Crypto**. When you confirm, Stripe opens its own crypto checkout page, where you connect your wallet, choose the stablecoin and the network, and confirm the payment.
+- You pay in USD, up to US$10,000 per payment. The credits arrive once, when the payment is confirmed; a payment you cancel or that fails adds nothing.
+- It is a one-time payment: it is not saved as a payment method, so it cannot be used for auto top-up or subscription renewals.
+- Refunds are returned as stablecoins to the wallet that paid. The coins and networks are listed in Stripe's [stablecoin payments docs](https://docs.stripe.com/payments/stablecoin-payments).
 
 ## Link
 
