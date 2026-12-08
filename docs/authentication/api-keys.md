@@ -241,6 +241,18 @@ Service account behavior:
 - Deleting the service account disables keys owned by it.
 - The audit trail identifies the service account instead of a personal user key.
 
+Keys for short-lived tasks can carry their own limits. When an admin key creates a service account with `POST /v1/organization/projects/{project_id}/service_accounts`, the request may set:
+
+- `remain_quota`: the key's budget, in internal units where 1,000,000 = US$1.
+- `expired_time`: when the key stops working, as a Unix timestamp in seconds. It must be in the future.
+- `models`: the model names the key may call.
+- `spend_rate_limit_quota_per_hour`: the most the key may spend in one hour, in the same units.
+- `batch`: a label for the task, 1 to 64 letters, digits, `.`, `_` or `-`.
+
+A request that sets none of these creates the same unlimited key as before. A negative value, an expiry in the past or an unknown model name is refused with HTTP 400 before anything is created.
+
+To stop every key of one task at once, call `POST /v1/organization/projects/{project_id}/service_accounts/revoke` with `{"batch": "<label>"}`. It deletes the active service accounts of that batch in that project and disables their keys, returns how many it revoked, and records an audit event. It covers the service accounts that exist when it runs, so if a task may still be creating keys, repeat the call until it returns 0.
+
 #### User keys
 
 User keys are owned by individual organization members. Use user keys for personal development, CLI usage, local testing, notebooks, or workflows where the audit trail should point directly to one member.
@@ -275,6 +287,7 @@ Admin key behavior:
 - Restricted admin keys should grant only the scopes the automation needs.
 - Revoking an admin key immediately rejects future requests using it.
 - If the creating member is removed from the organization, admin access tied to that membership is revoked.
+- An admin key can carry ceilings for the keys it creates: `max_remain_quota`, `max_key_lifetime_seconds`, `allowed_models` and `max_spend_rate_limit_quota_per_hour`. A service account key created under it gets the ceiling for any limit the request leaves out, and a request above a ceiling is refused with HTTP 400 `cap_exceeds_ceiling`. An admin key with ceilings cannot create another admin key whose ceilings are wider or missing.
 
 Use an admin key when:
 
