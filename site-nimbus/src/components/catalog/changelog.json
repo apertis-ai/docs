@@ -1,5 +1,265 @@
 [
   {
+    "version": "2.2.154",
+    "date": "2026-12-09",
+    "title": "Models Added",
+    "description": "Add Nano Banana 3, Qwen4 35B A3B, MiniMax M4 and GLM 5.4",
+    "category": "feature",
+    "items": [
+      "Nano Banana 3",
+      "Qwen4 35B A3B",
+      "MiniMax M4",
+      "GLM 5.4"
+    ]
+  },
+  {
+    "version": "2.2.153",
+    "date": "2026-12-09",
+    "title": "Feature Added",
+    "description": "A personal account can export the requests of a time range from the API as CSV or JSON, with tokens, cost and latency per request.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.152",
+    "date": "2026-12-06",
+    "title": "Feature Added",
+    "description": "A streamed request whose first route answered empty used to hand your caller an empty stream; now it is retried on another route before any output reaches you, and only the attempt that answers is billed.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.151",
+    "date": "2026-12-05",
+    "title": "Models Deprecated",
+    "description": "13 Models Leaving Subscription Plans on 13 December 2026; gpt-5.4 and gpt-6-luna Leaving on 14 December 2026; Four Models Leaving the Free Plan on 14 December 2026; deepseek-v3.2 Leaving the Plus and Max Plans on 14 December 2026; 8 Allowances Reduced",
+    "category": "models",
+    "items": [
+      "Leaving subscription plans after 13 December 2026, 02:00 UTC:",
+      "claude-opus-4-5-20251101",
+      "claude-opus-4-6",
+      "claude-opus-4-6-thinking",
+      "claude-opus-4-7",
+      "claude-haiku-4-5",
+      "claude-haiku-4.5",
+      "gpt-5.4-pro",
+      "gpt-5.6-sol",
+      "gemini-2.5-flash",
+      "gemini-3.1-flash-lite-preview",
+      "grok-4.3",
+      "qwen3.5-flash-02-23",
+      "minimax-m2",
+      "Leaving subscription plans after 14 December 2026, 02:00 UTC:",
+      "gpt-5.4",
+      "gpt-6-luna",
+      "Leaving the Free plan after 14 December 2026, 02:00 UTC:",
+      "gpt-oss-120b",
+      "deepseek-v3.2",
+      "deepseek-chat-v3.1",
+      "nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "Leaving the Plus and Max plans after 14 December 2026, 02:00 UTC:",
+      "deepseek-v3.2",
+      "Allowance reduced from 13 December 2026, 02:00 UTC:",
+      "qwen3.6-plus (allowance reduced from 13 December 2026, 02:00 UTC)",
+      "minimax-m2.5 (allowance reduced from 13 December 2026, 02:00 UTC)",
+      "qwen3.7-max (allowance reduced from 13 December 2026, 02:00 UTC)",
+      "qwen3.5-397b-a17b (allowance reduced from 13 December 2026, 02:00 UTC)",
+      "qwen3.5-122b-a10b (allowance reduced from 13 December 2026, 02:00 UTC)",
+      "qwen3.5-plus-02-15 (allowance reduced from 13 December 2026, 02:00 UTC)",
+      "qwen3.5-35b-a3b (allowance reduced from 13 December 2026, 02:00 UTC)",
+      "qwen3.5-27b (allowance reduced from 13 December 2026, 02:00 UTC)",
+      "glm-5.2 available again on subscription plans with a new monthly allowance:",
+      "glm-5.2 (available again on subscription plans with a new monthly allowance)"
+    ]
+  },
+  {
+    "version": "2.2.150",
+    "date": "2026-12-04",
+    "title": "Feature Added",
+    "description": "Your sign-in history now shows the device, method and country of each sign-in, and lists failed attempts against your account.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.148",
+    "date": "2026-12-03",
+    "title": "Models Deprecated",
+    "description": "28 Models Deprecated",
+    "category": "models",
+    "items": [
+      "o1-pro",
+      "o3-deep-research",
+      "o4-mini-deep-research",
+      "gpt-4o-audio-preview",
+      "gpt-4o-audio-preview-2024-10-01",
+      "gpt-4o-audio-preview-2024-12-17",
+      "gpt-4o-audio-preview-2025-06-03",
+      "gpt-4o-mini-audio-preview",
+      "gpt-4o-mini-audio-preview-2024-12-17",
+      "gpt-4o-search-preview",
+      "gpt-4o-search-preview-2025-03-11",
+      "gpt-4o-mini-search-preview",
+      "gpt-5-codex",
+      "gpt-5-codex-high",
+      "gpt-5-codex-low",
+      "gpt-5-codex-medium",
+      "gpt-5.1-codex",
+      "gpt-5.1-codex-high",
+      "gpt-5.1-codex-medium",
+      "gpt-5.1-codex-max",
+      "gpt-5.1-codex-max-high",
+      "gpt-5.1-codex-max-xhigh",
+      "gemini-2.0-flash-lite-preview-02-05",
+      "gemini-2.5-flash-preview",
+      "gemini-2.5-flash-preview:thinking",
+      "gemini-2.5-flash-preview-05-20",
+      "gemini-2.5-flash-preview-05-20:thinking",
+      "gemini-2.5-flash-lite-preview-09-2025"
+    ]
+  },
+  {
+    "version": "2.2.147",
+    "date": "2026-12-03",
+    "title": "Feature Added",
+    "description": "GPT-6.2 Astra and Sol are available, and tokens served from cache are billed at 0.05x the input price.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.146",
+    "date": "2026-12-02",
+    "title": "Feature Added",
+    "description": "Your account, monthly limit and organization keys now return US-dollar fields beside each credit amount, limits can be set in US dollars, and two out-of-credits refusals now say credits.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.145",
+    "date": "2026-12-01",
+    "title": "Feature Added",
+    "description": "Each API key can now carry its own requests-per-minute cap and daily and weekly spend caps in US dollars, set from the key's settings.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.144",
+    "date": "2026-11-30",
+    "title": "System Update",
+    "description": "When the Overview or Usage read fails, the dashboard now says so and shows the request ID instead of drawing zero usage.",
+    "category": "fix",
+    "items": []
+  },
+  {
+    "version": "2.2.143",
+    "date": "2026-11-29",
+    "title": "Feature Added",
+    "description": "Add credits accepts Alipay and WeChat Pay as one-time payments in US dollars, next to Card and Google Pay.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.141",
+    "date": "2026-11-28",
+    "title": "Feature Added",
+    "description": "A public page lists the dated ownership changes of three AI gateways with their primary sources, four questions to ask about portability, and our answers; the same copy is served as Markdown.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.140",
+    "date": "2026-11-27",
+    "title": "System Update",
+    "description": "npx -y @apertis/mcp-server starts again on a fresh install, and list_models returns the whole catalog, 404 models, instead of the first 50.",
+    "category": "fix",
+    "items": []
+  },
+  {
+    "version": "2.2.137",
+    "date": "2026-11-25",
+    "title": "System Update",
+    "description": "Speech and transcription models priced per character, per UTF-8 byte or per audio second now show that price on their own page, in the unit the provider counts.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.136",
+    "date": "2026-11-24",
+    "title": "System Update",
+    "description": "The old availability card could show a model as up when we did not know its state; now a model's page names its Service Status when something is wrong, and a public API answers for up to 50 models in one call.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.135",
+    "date": "2026-11-23",
+    "title": "System Update",
+    "description": "A provider that never completed the connection used to hold your request for the attempt's whole wait; now the request moves to the next provider in seconds, and a stream that sets no timeout, to a model with one provider, is no longer cut at a fixed wait.",
+    "category": "fix",
+    "items": []
+  },
+  {
+    "version": "2.2.133",
+    "date": "2026-11-22",
+    "title": "System Update",
+    "description": "An upgrade on a card whose bank asks for 3D Secure used to fail; now the bank's confirmation step opens in the dashboard and the plan changes once it confirms. A failed renewal shows its next retry date with Pay now, and Settings has a Billing tab.",
+    "category": "fix",
+    "items": []
+  },
+  {
+    "version": "2.2.132",
+    "date": "2026-11-21",
+    "title": "System Update",
+    "description": "A client reading error.type on /v1/messages could not tell a bad key from a server fault; now an error there is an Anthropic error with the type its status means, and a 429 from a request or token limit says how long to wait.",
+    "category": "fix",
+    "items": []
+  },
+  {
+    "version": "2.2.131",
+    "date": "2026-11-20",
+    "title": "Price Updated",
+    "description": "Cache reads on Claude 5.5 models were billed at twice their list rate; now each model's cache reads bill at its list rate, and a streamed chat completion your client leaves before the first byte is not billed.",
+    "category": "fix",
+    "items": []
+  },
+  {
+    "version": "2.2.130",
+    "date": "2026-11-19",
+    "title": "Feature Added",
+    "description": "Replacing a personal API key by hand loses its settings, and deleting the old one breaks every client that still holds it; now it is one step, and the old key keeps working for up to 7 days.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.129",
+    "date": "2026-11-19",
+    "title": "Models Added",
+    "description": "Add Gemini 4 Neon",
+    "category": "feature",
+    "items": [
+      "Gemini 4 Neon"
+    ]
+  },
+  {
+    "version": "2.2.128",
+    "date": "2026-11-18",
+    "title": "Models Added",
+    "description": "Add GPT-6.2 Sol",
+    "category": "feature",
+    "items": [
+      "GPT-6.2 Sol"
+    ]
+  },
+  {
+    "version": "2.2.127",
+    "date": "2026-11-18",
+    "title": "Models Added",
+    "description": "Add GPT-6.2 Astra",
+    "category": "feature",
+    "items": [
+      "GPT-6.2 Astra"
+    ]
+  },
+  {
     "version": "2.2.126",
     "date": "2026-11-15",
     "title": "Feature Added",
@@ -71,7 +331,7 @@
     "version": "2.2.117",
     "date": "2026-11-12",
     "title": "Feature Added",
-    "description": "Point an MCP client at `npx @apertis/mcp-server`, set `APERTIS_API_KEY`, and list models, check quota, create a key, or hand bulk grunt work to a lower-cost model of your choice — without leaving the session.",
+    "description": "Point an MCP client at `npx @apertis/mcp-server`, set `APERTIS_API_KEY`, and list models, check credits, or hand bulk grunt work to a lower-cost model of your choice — without leaving the session.",
     "category": "feature",
     "items": []
   },
@@ -656,7 +916,7 @@
     "version": "2.2.59",
     "date": "2026-05-09",
     "title": "Models Added",
-    "description": "Add Mistral Medium 3.5 & Baidu Cobuddy",
+    "description": "Add Mistral Medium 3.5 & ERNIE Cobuddy",
     "category": "feature",
     "items": [
       "Mistral Medium 3.5",
@@ -788,8 +1048,8 @@
   {
     "version": "2.2.46",
     "date": "2026-04-17",
-    "title": "Subscription Quota Multiplier Update",
-    "description": "Quota multiplier adjustments for Lite, Pro, and Plus plans — effective 2026-04-24 00:00 UTC",
+    "title": "Subscription Allowance Multiplier Update",
+    "description": "Allowance multiplier adjustments for Lite, Pro, and Plus plans — effective 2026-04-24 00:00 UTC",
     "category": "system",
     "items": [
       "glm-5.1 multiplier raised on Lite/Pro/Plus",
@@ -1208,7 +1468,7 @@
     "category": "feature",
     "items": [
       "Aurora Alpha by OpenRouter",
-      "Qwen3 Max Thinking by Alibaba",
+      "Qwen3 Max Thinking by Qwen",
       "Gemini Embedding 001 by Google"
     ]
   },
