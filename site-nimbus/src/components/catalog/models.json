@@ -2,6 +2,58 @@
   "version": "216",
   "models": [
     {
+      "id": "gemini-nano-banana-3",
+      "name": "Nano Banana 3",
+      "provider": "Google",
+      "category": "image",
+      "context": 131000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$1.50",
+        "output": "$30.00"
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "provider": "Qwen",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$0.039",
+        "output": "$0.29"
+      }
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "provider": "MiniMax",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$0.80",
+        "output": "$3.10"
+      }
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM 5.4",
+      "provider": "Z.AI",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$1.20",
+        "output": "$4.00"
+      }
+    },
+    {
       "id": "claude-fable-5.2",
       "name": "Claude Fable 5.2",
       "provider": "Anthropic",
