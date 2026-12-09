@@ -335,8 +335,11 @@ The CSV export above summarizes usage per model per day. To export one row per r
 
 ```bash
 curl -X POST "https://api.apertis.ai/api/log/self/usage-exports?start_timestamp=1795910400&end_timestamp=1796515200&model_name=<MODEL>" \
-    -H "Authorization: <ACCESS_TOKEN>"
+    -H "Authorization: <ACCESS_TOKEN>" \
+    -H "Origin: https://apertis.ai"
 ```
+
+The POST needs the `Origin` header; without it the request is refused with `403`.
 
 | Query parameter | Description |
 |-----------------|-------------|
