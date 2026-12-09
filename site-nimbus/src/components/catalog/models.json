@@ -1,10 +1,101 @@
 {
-  "version": "216",
+  "version": "54",
   "models": [
     {
-      "id": "claude-fable-5.2",
-      "name": "Claude Fable 5.2",
-      "provider": "Anthropic",
+      "id": "gemini-nano-banana-3",
+      "name": "Nano Banana 3",
+      "provider": "Google",
+      "category": "chat",
+      "context": 131000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$1.50",
+        "output": "$30.00"
+      }
+    },
+    {
+      "id": "hy4",
+      "name": "Hy4",
+      "provider": "Tencent",
+      "category": "chat",
+      "context": 1048576,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$0.834",
+        "output": "$2.50"
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "provider": "Qwen",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$0.039",
+        "output": "$0.29"
+      }
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "provider": "MiniMax",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$0.80",
+        "output": "$3.10"
+      }
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM 5.4",
+      "provider": "Z.AI",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$1.20",
+        "output": "$4.00"
+      }
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "provider": "Google",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$3.00",
+        "output": "$15.00"
+      }
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$2.00",
+        "output": "$10.00"
+      }
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "provider": "OpenAI",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -12,6 +103,32 @@
         "kind": "token",
         "input": "$8.00",
         "output": "$40.00"
+      }
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "provider": "Google",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$4.00",
+        "output": "$20.00"
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$1.50",
+        "output": "$7.50"
       }
     },
     {
@@ -99,8 +216,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$2.00",
-        "output": "$10.00"
+        "input": "$4.00",
+        "output": "$20.00"
       }
     },
     {
@@ -117,44 +234,8 @@
       }
     },
     {
-      "id": "gemini-3.1-flash-lite-image-vertex",
-      "name": "Gemini 3.1 Flash Lite Image (Google Vertex AI)",
-      "provider": "Google",
-      "category": "image",
-      "context": null,
-      "charge": "Pay Per Request",
-      "price": {
-        "kind": "request",
-        "price": "$0.0336"
-      }
-    },
-    {
-      "id": "gemini-3.1-flash-lite-image-aistudio",
-      "name": "Gemini 3.1 Flash Lite Image (Google AI Studio)",
-      "provider": "Google",
-      "category": "image",
-      "context": null,
-      "charge": "Pay Per Request",
-      "price": {
-        "kind": "request",
-        "price": "$0.0336"
-      }
-    },
-    {
-      "id": "gemini-3.1-flash-image-vertex",
-      "name": "Gemini 3.1 Flash Image (Google Vertex AI)",
-      "provider": "Google",
-      "category": "image",
-      "context": null,
-      "charge": "Pay Per Request",
-      "price": {
-        "kind": "request",
-        "price": "$0.067"
-      }
-    },
-    {
       "id": "gemini-3.1-flash-image-aistudio",
-      "name": "Gemini 3.1 Flash Image (Google AI Studio)",
+      "name": "Gemini 3.1 Flash Image (Source 1)",
       "provider": "Google",
       "category": "image",
       "context": null,
@@ -162,23 +243,11 @@
       "price": {
         "kind": "request",
         "price": "$0.067"
-      }
-    },
-    {
-      "id": "gemini-3-pro-image-vertex",
-      "name": "Gemini 3 Pro Image (Google Vertex AI)",
-      "provider": "Google",
-      "category": "image",
-      "context": null,
-      "charge": "Pay Per Request",
-      "price": {
-        "kind": "request",
-        "price": "$0.134"
       }
     },
     {
       "id": "gemini-3-pro-image-aistudio",
-      "name": "Gemini 3 Pro Image (Google AI Studio)",
+      "name": "Gemini 3 Pro Image (Source 1)",
       "provider": "Google",
       "category": "image",
       "context": null,
@@ -258,19 +327,6 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "usage"
-      }
-    },
-    {
-      "id": "gpt-6-luna-pro",
-      "name": "GPT-6 Luna Pro",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 1100000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.10",
-        "output": "$0.50"
       }
     },
     {
@@ -415,32 +471,6 @@
       }
     },
     {
-      "id": "claude-fable-5.1",
-      "name": "Claude Fable 5.1",
-      "provider": "Anthropic",
-      "category": "chat",
-      "context": 1000000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$10.00",
-        "output": "$50.00"
-      }
-    },
-    {
-      "id": "hy4-preview",
-      "name": "Hy4 preview",
-      "provider": "Tencent",
-      "category": "chat",
-      "context": 1000000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.834",
-        "output": "$2.50"
-      }
-    },
-    {
       "id": "glm-5.3-flash",
       "name": "GLM 5.3 Flash",
       "provider": "Z.AI",
@@ -449,8 +479,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$0.075",
-        "output": "$0.25"
+        "input": "$0.15",
+        "output": "$0.58"
       }
     },
     {
@@ -508,14 +538,14 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$0.375",
-        "output": "$1.88"
+        "input": "$0.75",
+        "output": "$3.75"
       }
     },
     {
       "id": "qwen3.8-27b",
       "name": "Qwen3.8 27B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262000,
       "charge": "Pay As You Go",
@@ -550,7 +580,7 @@
     {
       "id": "qwen3.8-2.4t-a95b",
       "name": "Qwen3.8 2.4T A95B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262000,
       "charge": "Pay As You Go",
@@ -582,8 +612,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$0.435",
-        "output": "$0.87"
+        "input": "$1.30",
+        "output": "$3.20"
       }
     },
     {
@@ -648,7 +678,7 @@
     {
       "id": "qwen3.8-max",
       "name": "Qwen3.8 Max",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -703,22 +733,9 @@
       }
     },
     {
-      "id": "claude-opus-5-fast",
-      "name": "Claude Opus 5 (Fast)",
-      "provider": "Anthropic",
-      "category": "chat",
-      "context": 1000000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$10.00",
-        "output": "$50.00"
-      }
-    },
-    {
       "id": "qwen3.7-flash",
       "name": "Qwen3.7 Flash",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -807,8 +824,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$1.50",
-        "output": "$7.50"
+        "input": "$0.75",
+        "output": "$3.75"
       }
     },
     {
@@ -942,8 +959,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$5.00",
-        "output": "$30.00"
+        "input": "$4.00",
+        "output": "$20.00"
       }
     },
     {
@@ -978,11 +995,10 @@
       "provider": "Google",
       "category": "image",
       "context": 66000,
-      "charge": "Pay As You Go",
+      "charge": "Pay Per Request",
       "price": {
-        "kind": "token",
-        "input": "$0.25",
-        "output": "$1.50"
+        "kind": "request",
+        "price": "$0.0336"
       }
     },
     {
@@ -1038,19 +1054,6 @@
       }
     },
     {
-      "id": "claude-fable-5",
-      "name": "Claude Fable 5",
-      "provider": "Anthropic",
-      "category": "chat",
-      "context": 1000000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$10.00",
-        "output": "$50.00"
-      }
-    },
-    {
       "id": "nemotron-3.5-content-safety:free",
       "name": "Nemotron 3.5 Content Safety (Free)",
       "provider": "NVIDIA",
@@ -1088,7 +1091,7 @@
     {
       "id": "qwen3.7-plus",
       "name": "Qwen3.7 Plus",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -1112,19 +1115,6 @@
       }
     },
     {
-      "id": "claude-opus-4-8-fast",
-      "name": "Claude Opus 4.8 (Fast)",
-      "provider": "Anthropic",
-      "category": "chat",
-      "context": 1000000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$10.00",
-        "output": "$50.00"
-      }
-    },
-    {
       "id": "claude-opus-4-8",
       "name": "Claude Opus 4.8",
       "provider": "Anthropic",
@@ -1138,22 +1128,9 @@
       }
     },
     {
-      "id": "grok-build-0.1",
-      "name": "Grok Build 0.1",
-      "provider": "xAI",
-      "category": "chat",
-      "context": 256000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$1.00",
-        "output": "$2.00"
-      }
-    },
-    {
       "id": "qwen3.7-max",
       "name": "Qwen3.7 Max",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -1177,55 +1154,14 @@
       }
     },
     {
-      "id": "gemini-3.1-flash-tts-preview",
-      "name": "Gemini 3.1 Flash TTS Preview",
-      "provider": "Google",
-      "category": "voice",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$27.50",
-        "output": null
-      }
-    },
-    {
-      "id": "gpt-4o-mini-tts-2025-12-15",
-      "name": "GPT-4o Mini TTS",
-      "provider": "OpenAI",
-      "category": "voice",
-      "context": 4096,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.30",
-        "output": null
-      }
-    },
-    {
-      "id": "whisper-large-v3-turbo",
-      "name": "Whisper Large V3 Turbo",
+      "id": "whisper-1",
+      "name": "Whisper",
       "provider": "OpenAI",
       "category": "voice",
       "context": null,
       "charge": "Pay As You Go",
       "price": {
-        "kind": "token",
-        "input": "$3.33",
-        "output": null
-      }
-    },
-    {
-      "id": "gpt-4o-mini-transcribe",
-      "name": "GPT-4o Mini Transcribe",
-      "provider": "OpenAI",
-      "category": "voice",
-      "context": 128000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.625",
-        "output": "$0.625"
+        "kind": "usage"
       }
     },
     {
@@ -1236,35 +1172,18 @@
       "context": 128000,
       "charge": "Pay As You Go",
       "price": {
-        "kind": "token",
-        "input": "$1.25",
-        "output": null
+        "kind": "usage"
       }
     },
     {
-      "id": "whisper-large-v3",
-      "name": "Whisper Large V3",
+      "id": "gpt-4o-mini-transcribe",
+      "name": "GPT-4o Mini Transcribe",
       "provider": "OpenAI",
       "category": "voice",
-      "context": null,
+      "context": 128000,
       "charge": "Pay As You Go",
       "price": {
-        "kind": "token",
-        "input": "$9.25",
-        "output": null
-      }
-    },
-    {
-      "id": "whisper-1",
-      "name": "Whisper 1",
-      "provider": "OpenAI",
-      "category": "voice",
-      "context": null,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$75.00",
-        "output": "$75.00"
+        "kind": "usage"
       }
     },
     {
@@ -1307,7 +1226,7 @@
     {
       "id": "qwen3.5-plus-20260420",
       "name": "Qwen3.5 Plus 2026-04-20",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -1320,7 +1239,7 @@
     {
       "id": "qwen3.6-max-preview",
       "name": "Qwen3.6 Max Preview",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -1333,7 +1252,7 @@
     {
       "id": "qwen3.6-flash",
       "name": "Qwen3.6 Flash",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -1365,8 +1284,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$0.435",
-        "output": "$0.87"
+        "input": "$1.30",
+        "output": "$3.20"
       }
     },
     {
@@ -1391,14 +1310,14 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$4.00",
-        "output": "$24.00"
+        "input": "$5.00",
+        "output": "$30.00"
       }
     },
     {
       "id": "qwen3.6-35b-a3b",
       "name": "Qwen3.6-35B-A3B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -1411,7 +1330,7 @@
     {
       "id": "qwen3.6-27b",
       "name": "Qwen3.6-27B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -1453,10 +1372,11 @@
       "provider": "OpenAI",
       "category": "image",
       "context": 272000,
-      "charge": "Pay Per Request",
+      "charge": "Pay As You Go",
       "price": {
-        "kind": "request",
-        "price": "$0.04"
+        "kind": "token",
+        "input": "$5.00",
+        "output": "$30.00"
       }
     },
     {
@@ -1488,7 +1408,7 @@
     {
       "id": "qwen3.6-plus",
       "name": "Qwen3.6 Plus",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -1729,17 +1649,6 @@
       }
     },
     {
-      "id": "nemotron-3-super-120b-a12b:free",
-      "name": "Nemotron 3 Super (Free)",
-      "provider": "NVIDIA",
-      "category": "chat",
-      "context": 262144,
-      "charge": "Free",
-      "price": {
-        "kind": "free"
-      }
-    },
-    {
       "id": "seed-2.0-lite",
       "name": "Seed-2.0-Lite",
       "provider": "ByteDance",
@@ -1755,7 +1664,7 @@
     {
       "id": "qwen3.5-9b",
       "name": "Qwen3.5-9B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -1774,8 +1683,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$24.00",
-        "output": "$144.00"
+        "input": "$30.00",
+        "output": "$180.00"
       }
     },
     {
@@ -1787,8 +1696,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$2.00",
-        "output": "$12.00"
+        "input": "$2.50",
+        "output": "$15.00"
       }
     },
     {
@@ -1833,7 +1742,7 @@
     {
       "id": "qwen3.5-flash-02-23",
       "name": "Qwen3.5-Flash",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -1846,7 +1755,7 @@
     {
       "id": "qwen3.5-122b-a10b",
       "name": "Qwen3.5-122B-A10B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -1859,7 +1768,7 @@
     {
       "id": "qwen3.5-35b-a3b",
       "name": "Qwen3.5-35B-A3B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -1872,7 +1781,7 @@
     {
       "id": "qwen3.5-27b",
       "name": "Qwen3.5-27B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -1911,7 +1820,7 @@
     {
       "id": "qwen3.5-397b-a17b",
       "name": "Qwen3.5 397B A17B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 256000,
       "charge": "Pay As You Go",
@@ -1924,7 +1833,7 @@
     {
       "id": "qwen3.5-plus-02-15",
       "name": "Qwen3.5 Plus 2026-02-15",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -1976,7 +1885,7 @@
     {
       "id": "qwen3-max-thinking",
       "name": "Qwen3 Max Thinking",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -2028,7 +1937,7 @@
     {
       "id": "qwen3-coder-next",
       "name": "Qwen3 Coder Next",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -2049,19 +1958,6 @@
         "kind": "token",
         "input": "$0.40",
         "output": "$2.24"
-      }
-    },
-    {
-      "id": "qwen3-max-2026-01-23",
-      "name": "Qwen 3 Max (0123)",
-      "provider": "Alibaba",
-      "category": "chat",
-      "context": 262000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$1.25",
-        "output": "$5.00"
       }
     },
     {
@@ -2138,8 +2034,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$0.25",
-        "output": "$1.50"
+        "input": "$0.50",
+        "output": "$3.00"
       }
     },
     {
@@ -2244,19 +2140,6 @@
         "kind": "token",
         "input": "$0.225",
         "output": "$0.75"
-      }
-    },
-    {
-      "id": "gpt-5.1-codex-max",
-      "name": "GPT-5.1-Codex-Max",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 400000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.375",
-        "output": "$3.00"
       }
     },
     {
@@ -2403,19 +2286,6 @@
       }
     },
     {
-      "id": "gpt-5.1-codex",
-      "name": "GPT-5.1 Codex",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 400000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.375",
-        "output": "$3.00"
-      }
-    },
-    {
       "id": "gpt-5.1-chat",
       "name": "GPT-5.1 Chat",
       "provider": "OpenAI",
@@ -2548,7 +2418,7 @@
     {
       "id": "qwen3-vl-8b-thinking",
       "name": "Qwen3 VL 8B Thinking",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 256000,
       "charge": "Pay As You Go",
@@ -2561,7 +2431,7 @@
     {
       "id": "qwen3-vl-8b-instruct",
       "name": "Qwen3 VL 8B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -2585,35 +2455,9 @@
       }
     },
     {
-      "id": "o4-mini-deep-research",
-      "name": "o4 Mini Deep Research",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 200000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$2.00",
-        "output": "$8.00"
-      }
-    },
-    {
-      "id": "o3-deep-research",
-      "name": "o3 Deep Research",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 200000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$10.00",
-        "output": "$40.00"
-      }
-    },
-    {
       "id": "ernie-4.5-21b-a3b-thinking",
       "name": "ERNIE 4.5 21B A3B Thinking",
-      "provider": "Baidu",
+      "provider": "ERNIE",
       "category": "chat",
       "context": 131072,
       "charge": "Pay As You Go",
@@ -2629,24 +2473,10 @@
       "provider": "Google",
       "category": "image",
       "context": null,
-      "charge": "Pay As You Go",
+      "charge": "Pay Per Request",
       "price": {
-        "kind": "token",
-        "input": "$0.30",
-        "output": "$2.50"
-      }
-    },
-    {
-      "id": "gpt-5-pro",
-      "name": "GPT-5 Pro",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 400000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$7.50",
-        "output": "$60.00"
+        "kind": "request",
+        "price": "$0.039"
       }
     },
     {
@@ -2663,61 +2493,9 @@
       }
     },
     {
-      "id": "deepseek-v3.2-exp",
-      "name": "DeepSeek V3.2 Exp",
-      "provider": "DeepSeek",
-      "category": "chat",
-      "context": 163840,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.15",
-        "output": "$0.24"
-      }
-    },
-    {
-      "id": "gemini-2.5-flash-lite-preview-09-2025",
-      "name": "Gemini 2.5 Flash Lite Preview 09-2025",
-      "provider": "Google",
-      "category": "chat",
-      "context": 1048576,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.05",
-        "output": "$0.20"
-      }
-    },
-    {
-      "id": "gemini-2.5-flash-preview:thinking",
-      "name": "Gemini 2.5 Flash Preview (thinking)",
-      "provider": "Google",
-      "category": "chat",
-      "context": 1048576,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.075",
-        "output": "$1.75"
-      }
-    },
-    {
-      "id": "gemini-2.5-flash-preview",
-      "name": "Gemini 2.5 Flash Preview",
-      "provider": "Google",
-      "category": "chat",
-      "context": 1048576,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.075",
-        "output": "$0.30"
-      }
-    },
-    {
       "id": "qwen3-vl-235b-a22b-thinking",
       "name": "Qwen3 VL 235B A22B Thinking",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 131072,
       "charge": "Pay As You Go",
@@ -2730,7 +2508,7 @@
     {
       "id": "qwen3-vl-235b-a22b-instruct",
       "name": "Qwen3 VL 235B A22B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 131072,
       "charge": "Pay As You Go",
@@ -2741,22 +2519,9 @@
       }
     },
     {
-      "id": "gpt-5-codex",
-      "name": "GPT-5 Codex",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 400000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.625",
-        "output": "$5.00"
-      }
-    },
-    {
       "id": "qwen3-max",
       "name": "Qwen3 Max",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 256000,
       "charge": "Pay As You Go",
@@ -2782,7 +2547,7 @@
     {
       "id": "tongyi-deepresearch-30b-a3b",
       "name": "Tongyi DeepResearch 30B A3B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 131072,
       "charge": "Pay As You Go",
@@ -2795,7 +2560,7 @@
     {
       "id": "qwen3-coder-flash",
       "name": "Qwen3 Coder Flash",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 128000,
       "charge": "Pay As You Go",
@@ -2808,7 +2573,7 @@
     {
       "id": "qwen3-next-80b-a3b-thinking",
       "name": "Qwen3 Next 80B A3B Thinking",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -2821,7 +2586,7 @@
     {
       "id": "qwen3-next-80b-a3b-instruct",
       "name": "Qwen3 Next 80B A3B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -2834,7 +2599,7 @@
     {
       "id": "qwen-plus-2025-07-28:thinking",
       "name": "Qwen Plus 2025-07-28 Thinking",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -2847,7 +2612,7 @@
     {
       "id": "qwen-plus-2025-07-28",
       "name": "Qwen Plus 2025-07-28",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -2897,7 +2662,7 @@
     {
       "id": "qwen3-30b-a3b-think",
       "name": "Qwen3 30B A3B Think",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 32767,
       "charge": "Pay As You Go",
@@ -2910,7 +2675,7 @@
     {
       "id": "qwen3-30b-a3b",
       "name": "Qwen3 30B A3B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 40960,
       "charge": "Pay As You Go",
@@ -2947,19 +2712,6 @@
       }
     },
     {
-      "id": "gpt-4o-audio-preview",
-      "name": "GPT-4o Audio Preview",
-      "provider": "OpenAI",
-      "category": "voice",
-      "context": 128000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.875",
-        "output": "$3.50"
-      }
-    },
-    {
       "id": "mistral-medium-3.1",
       "name": "Mistral Medium 3.1",
       "provider": "Mistral AI",
@@ -2970,19 +2722,6 @@
         "kind": "token",
         "input": "$0.40",
         "output": "$2.00"
-      }
-    },
-    {
-      "id": "gpt-5-nano-2025-08-07",
-      "name": "GPT-5 Nano",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 400000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.0175",
-        "output": "$0.14"
       }
     },
     {
@@ -3033,8 +2772,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$0.15",
-        "output": "$0.60"
+        "input": "$0.10",
+        "output": "$0.40"
       }
     },
     {
@@ -3048,45 +2787,6 @@
         "kind": "token",
         "input": "$0.025",
         "output": "$0.10"
-      }
-    },
-    {
-      "id": "gemini-2.5-flash",
-      "name": "Gemini 2.5 Flash",
-      "provider": "Google",
-      "category": "chat",
-      "context": 1048576,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.075",
-        "output": "$0.625"
-      }
-    },
-    {
-      "id": "gemini-2.5-pro",
-      "name": "Gemini 2.5 Pro",
-      "provider": "Google",
-      "category": "chat",
-      "context": 1048576,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.3125",
-        "output": "$2.50"
-      }
-    },
-    {
-      "id": "gemini-2.5-flash-preview-05-20:thinking",
-      "name": "Gemini 2.5 Flash Preview 05-20 (thinking)",
-      "provider": "Google",
-      "category": "chat",
-      "context": 1048576,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.075",
-        "output": "$1.75"
       }
     },
     {
@@ -3207,6 +2907,19 @@
       }
     },
     {
+      "id": "claude-haiku-4-5-20251001",
+      "name": "Claude Haiku 4.5",
+      "provider": "Anthropic",
+      "category": "chat",
+      "context": 200000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$1.00",
+        "output": "$5.00"
+      }
+    },
+    {
       "id": "jina-colbert-v2",
       "name": "Jina Colbert V2",
       "provider": "Jina AI",
@@ -3233,35 +2946,61 @@
       }
     },
     {
-      "id": "qwen3-coder-480b-a35b-instruct",
-      "name": "Qwen3 Coder 480B A35B Instruct",
-      "provider": "Alibaba",
-      "category": "chat",
-      "context": 1000000,
+      "id": "gpt-image-2.6-flare-openai",
+      "name": "GPT Image 2.6 Flare (OpenAI direct)",
+      "provider": "OpenAI",
+      "category": "image",
+      "context": null,
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$0.80",
-        "output": "$0.80"
+        "input": "$5.00",
+        "output": "$30.00"
       }
     },
     {
-      "id": "qwen3-coder-plus",
-      "name": "Qwen3 Coder Plus",
-      "provider": "Alibaba",
-      "category": "chat",
-      "context": 1000000,
+      "id": "gpt-image-2.5-sunburst-openai",
+      "name": "GPT Image 2.5 Sunburst (OpenAI direct)",
+      "provider": "OpenAI",
+      "category": "image",
+      "context": null,
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$1.00",
-        "output": "$5.00"
+        "input": "$5.00",
+        "output": "$30.00"
+      }
+    },
+    {
+      "id": "gpt-image-2.5-flare-openai",
+      "name": "GPT Image 2.5 Flare (OpenAI direct)",
+      "provider": "OpenAI",
+      "category": "image",
+      "context": null,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$5.00",
+        "output": "$30.00"
+      }
+    },
+    {
+      "id": "gpt-image-2-openai",
+      "name": "GPT Image 2 (OpenAI direct)",
+      "provider": "OpenAI",
+      "category": "image",
+      "context": 272000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$5.00",
+        "output": "$30.00"
       }
     },
     {
       "id": "qwen3-235b-a22b-07-25",
       "name": "Qwen3 235B A22B 2507",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 262144,
       "charge": "Pay As You Go",
@@ -3269,58 +3008,6 @@
         "kind": "token",
         "input": "$0.30",
         "output": "$1.70"
-      }
-    },
-    {
-      "id": "BAAI/bge-reranker-v2-m3",
-      "name": "BGE Reranker V2 M3",
-      "provider": "Reranker",
-      "category": "chat",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.14",
-        "output": "$0.14"
-      }
-    },
-    {
-      "id": "Qwen/Qwen3-Reranker-0.6B",
-      "name": "Qwen3 Reranker 0.6B",
-      "provider": "Reranker",
-      "category": "chat",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.14",
-        "output": "$0.14"
-      }
-    },
-    {
-      "id": "Qwen/Qwen3-Reranker-4B",
-      "name": "Qwen3 Reranker 4B",
-      "provider": "Reranker",
-      "category": "chat",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.28",
-        "output": "$0.28"
-      }
-    },
-    {
-      "id": "Qwen/Qwen3-Reranker-8B",
-      "name": "Qwen3 Reranker 8B",
-      "provider": "Reranker",
-      "category": "chat",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.56",
-        "output": "$0.56"
       }
     },
     {
@@ -3347,84 +3034,6 @@
         "kind": "token",
         "input": "$0.20",
         "output": "$0.60"
-      }
-    },
-    {
-      "id": "ERNIE-4.0-8K",
-      "name": "ERNIE 4.0 8K",
-      "provider": "Baidu",
-      "category": "chat",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$49.72",
-        "output": "$49.72"
-      }
-    },
-    {
-      "id": "ERNIE-Lite-8K-0308",
-      "name": "ERNIE Lite 8K 0308",
-      "provider": "Baidu",
-      "category": "chat",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$112.50",
-        "output": "$225.00"
-      }
-    },
-    {
-      "id": "ERNIE-Lite-8K-0922",
-      "name": "ERNIE Lite 8K 0922",
-      "provider": "Baidu",
-      "category": "chat",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$112.50",
-        "output": "$225.00"
-      }
-    },
-    {
-      "id": "ERNIE-Speed-128K",
-      "name": "ERNIE Speed 128K",
-      "provider": "Baidu",
-      "category": "chat",
-      "context": 131072,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$1.46",
-        "output": "$2.92"
-      }
-    },
-    {
-      "id": "ERNIE-Speed-8K",
-      "name": "ERNIE Speed 8K",
-      "provider": "Baidu",
-      "category": "chat",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$1.46",
-        "output": "$2.92"
-      }
-    },
-    {
-      "id": "ERNIE-3.5-8K",
-      "name": "ERNIE 3.5 8K",
-      "provider": "Baidu",
-      "category": "chat",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$5.57",
-        "output": "$5.57"
       }
     },
     {
@@ -3503,54 +3112,6 @@
         "kind": "token",
         "input": "$2.00",
         "output": "$5.00"
-      }
-    },
-    {
-      "id": "veo3-fast",
-      "name": "Veo 3 Fast",
-      "provider": "Google",
-      "category": "video",
-      "context": null,
-      "charge": "Pay Per Request",
-      "price": {
-        "kind": "request",
-        "price": "$1.26"
-      }
-    },
-    {
-      "id": "veo3",
-      "name": "Veo 3",
-      "provider": "Google",
-      "category": "video",
-      "context": null,
-      "charge": "Pay Per Request",
-      "price": {
-        "kind": "request",
-        "price": "$1.26"
-      }
-    },
-    {
-      "id": "veo3-pro",
-      "name": "Veo 3 Pro",
-      "provider": "Google",
-      "category": "video",
-      "context": null,
-      "charge": "Pay Per Request",
-      "price": {
-        "kind": "request",
-        "price": "$5.60"
-      }
-    },
-    {
-      "id": "veo3-pro-frames",
-      "name": "Veo 3 Pro Frames",
-      "provider": "Google",
-      "category": "video",
-      "context": null,
-      "charge": "Pay Per Request",
-      "price": {
-        "kind": "request",
-        "price": "$5.60"
       }
     },
     {
@@ -3647,7 +3208,7 @@
     {
       "id": "qwen3-14b",
       "name": "Qwen3 14B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 40960,
       "charge": "Pay As You Go",
@@ -3660,7 +3221,7 @@
     {
       "id": "qwen3-32b",
       "name": "Qwen3 32B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 40960,
       "charge": "Pay As You Go",
@@ -3673,7 +3234,7 @@
     {
       "id": "qwen3-235b-a22b",
       "name": "Qwen3 235B A22B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 40960,
       "charge": "Pay As You Go",
@@ -3699,7 +3260,7 @@
     {
       "id": "qwen2.5-coder-7b-instruct",
       "name": "Qwen2.5 Coder 7B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 32768,
       "charge": "Pay As You Go",
@@ -3786,22 +3347,9 @@
       }
     },
     {
-      "id": "deepseek-v3-search",
-      "name": "DeepSeek V3 Search",
-      "provider": "DeepSeek",
-      "category": "chat",
-      "context": 163840,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$2.80",
-        "output": "$11.20"
-      }
-    },
-    {
       "id": "qwen2.5-vl-72b-instruct",
       "name": "Qwen2.5 VL 72B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 32000,
       "charge": "Pay As You Go",
@@ -3814,7 +3362,7 @@
     {
       "id": "qwen2.5-vl-3b-instruct",
       "name": "Qwen2.5 VL 3B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 64000,
       "charge": "Pay As You Go",
@@ -3825,7 +3373,7 @@
     {
       "id": "qwen-vl-max",
       "name": "Qwen VL Max",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 7500,
       "charge": "Pay As You Go",
@@ -3838,51 +3386,12 @@
     {
       "id": "qwen2.5-vl-32b-instruct",
       "name": "Qwen2.5 VL 32B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 8192,
       "charge": "Pay As You Go",
       "price": {
         "kind": "usage"
-      }
-    },
-    {
-      "id": "deepseek-chat-v3-0324",
-      "name": "DeepSeek V3 0324",
-      "provider": "DeepSeek",
-      "category": "chat",
-      "context": 163840,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.30",
-        "output": "$0.88"
-      }
-    },
-    {
-      "id": "o1-pro",
-      "name": "o1-pro",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 200000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$450.00",
-        "output": "$1,800.00"
-      }
-    },
-    {
-      "id": "deepseek-r1-searching",
-      "name": "DeepSeek R1 Searching",
-      "provider": "DeepSeek",
-      "category": "chat",
-      "context": 163840,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$5.60",
-        "output": "$22.40"
       }
     },
     {
@@ -4064,32 +3573,6 @@
       }
     },
     {
-      "id": "gpt-4o-search-preview",
-      "name": "GPT-4o Search Preview",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 128000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$2.50",
-        "output": "$10.00"
-      }
-    },
-    {
-      "id": "gpt-4o-mini-search-preview",
-      "name": "GPT-4o Mini Search Preview",
-      "provider": "OpenAI",
-      "category": "chat",
-      "context": 128000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.15",
-        "output": "$0.60"
-      }
-    },
-    {
       "id": "gemma-3-27b-it",
       "name": "Gemma 3 27B",
       "provider": "Google",
@@ -4168,7 +3651,7 @@
     {
       "id": "qwq-32b",
       "name": "QwQ 32B",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 40960,
       "charge": "Pay As You Go",
@@ -4181,7 +3664,7 @@
     {
       "id": "qwen2.5-32b-instruct",
       "name": "Qwen2.5 32B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 128000,
       "charge": "Pay As You Go",
@@ -4200,58 +3683,6 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "usage"
-      }
-    },
-    {
-      "id": "moonshot-v1-128k",
-      "name": "Moonshot V1 128k",
-      "provider": "Moonshot AI",
-      "category": "chat",
-      "context": 128000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$8.24",
-        "output": "$8.24"
-      }
-    },
-    {
-      "id": "moonshot-v1-32k",
-      "name": "Moonshot V1 32k",
-      "provider": "Moonshot AI",
-      "category": "chat",
-      "context": 32000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$3.29",
-        "output": "$3.29"
-      }
-    },
-    {
-      "id": "moonshot-v1-8k",
-      "name": "Moonshot V1 8k",
-      "provider": "Moonshot AI",
-      "category": "chat",
-      "context": 8192,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$1.65",
-        "output": "$1.65"
-      }
-    },
-    {
-      "id": "gemini-2.0-flash-lite-001",
-      "name": "Gemini 2.0 Flash Lite",
-      "provider": "Google",
-      "category": "chat",
-      "context": 1048576,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.105",
-        "output": "$0.42"
       }
     },
     {
@@ -4333,17 +3764,6 @@
       }
     },
     {
-      "id": "gemini-2.0-flash-lite-preview-02-05",
-      "name": "Gemini Flash Lite 2.0 Preview",
-      "provider": "Google",
-      "category": "chat",
-      "context": 1048576,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "usage"
-      }
-    },
-    {
       "id": "gemini-2.0-pro-exp-02-05",
       "name": "Gemini Pro 2.0 Experimental",
       "provider": "Google",
@@ -4357,7 +3777,7 @@
     {
       "id": "qwen-vl-plus",
       "name": "Qwen VL Plus",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 7500,
       "charge": "Pay As You Go",
@@ -4370,7 +3790,7 @@
     {
       "id": "qwen-max",
       "name": "Qwen Max",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 32768,
       "charge": "Pay As You Go",
@@ -4383,7 +3803,7 @@
     {
       "id": "qwen-plus",
       "name": "Qwen Plus",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 131072,
       "charge": "Pay As You Go",
@@ -4396,7 +3816,7 @@
     {
       "id": "qwen-turbo",
       "name": "Qwen Turbo",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 1000000,
       "charge": "Pay As You Go",
@@ -4563,19 +3983,6 @@
       }
     },
     {
-      "id": "deepseek-v3",
-      "name": "DeepSeek V3",
-      "provider": "DeepSeek",
-      "category": "chat",
-      "context": 163840,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$0.38",
-        "output": "$0.89"
-      }
-    },
-    {
       "id": "grok-2-vision-1212",
       "name": "Grok 2 Vision 1212",
       "provider": "xAI",
@@ -4656,7 +4063,7 @@
     {
       "id": "qwq-32b-preview",
       "name": "QwQ 32B Preview",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 32768,
       "charge": "Pay As You Go",
@@ -4721,7 +4128,7 @@
     {
       "id": "qwen-2.5-coder-32b-instruct",
       "name": "Qwen2.5 Coder 32B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 32768,
       "charge": "Pay As You Go",
@@ -4784,19 +4191,6 @@
       }
     },
     {
-      "id": "gemini-1.5-pro-002",
-      "name": "Gemini 1.5 Pro 002",
-      "provider": "Google",
-      "category": "chat",
-      "context": 2000000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$1.26",
-        "output": "$5.04"
-      }
-    },
-    {
       "id": "llama-3.2-3b-instruct",
       "name": "Llama 3.2 3B Instruct",
       "provider": "Meta",
@@ -4838,7 +4232,7 @@
     {
       "id": "qwen-2-vl-72b-instruct",
       "name": "Qwen2-VL 72B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 32000,
       "charge": "Pay As You Go",
@@ -4851,7 +4245,7 @@
     {
       "id": "qwen-2.5-72b-instruct",
       "name": "Qwen2.5 72B Instruct",
-      "provider": "Alibaba",
+      "provider": "Qwen",
       "category": "chat",
       "context": 32000,
       "charge": "Pay As You Go",
@@ -4872,19 +4266,6 @@
         "kind": "token",
         "input": "$0.10",
         "output": "$0.10"
-      }
-    },
-    {
-      "id": "gemini-1.5-flash-exp-0827",
-      "name": "Gemini 1.5 Flash Experimental 0827",
-      "provider": "Google",
-      "category": "chat",
-      "context": 1000000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$3.50",
-        "output": "$10.50"
       }
     },
     {
@@ -4911,19 +4292,6 @@
         "kind": "token",
         "input": "$0.81",
         "output": "$0.81"
-      }
-    },
-    {
-      "id": "gemini-1.5-pro-latest",
-      "name": "Gemini 1.5 Pro",
-      "provider": "Google",
-      "category": "chat",
-      "context": 2000000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$1.26",
-        "output": "$5.04"
       }
     },
     {
