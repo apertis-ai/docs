@@ -378,6 +378,34 @@ Include all required parameters in your request.
 2. Reduce image size (max 20MB)
 3. Check base64 encoding
 
+### Model parameter errors
+
+When a model rejects a parameter or a value in your request, the 400 response carries the model's own sentence as the `message`, followed by ` (request id: <id>)`. The `type` and `code` are the ones the model returned. Any model name in the message is the model id you sent.
+
+```json
+{
+  "error": {
+    "message": "Unsupported value: 'reasoning_effort' does not support 'max' with this model. Supported values are: 'none', 'low', 'medium', 'high', and 'xhigh'. (request id: <request-id>)",
+    "type": "invalid_request_error",
+    "code": "unsupported_value"
+  }
+}
+```
+
+| Code | What to change |
+|------|----------------|
+| `missing_required_parameter` | Add the parameter the message names, for example `tools[0].name`. |
+| `unsupported_value` | Replace the value with one of the supported values the message lists. |
+| `invalid_value` | Replace the value with one the message lists as valid. |
+| `unsupported_parameter` | Remove the parameter the message names, for example `max_tokens`, or use the one the message suggests. |
+| `unknown_parameter` | Remove the field the message names, for example `messages[0].content[0].cache_control`. |
+
+Only messages of the documented shapes, about parameters in your own request body, are passed through in this form. Any other model error keeps the generic message for its status code.
+
+**Solutions:**
+1. Use one of the supported values the message lists
+2. Or remove the parameter from the request
+
 ---
 
 ## Rate Limit Errors (429)
