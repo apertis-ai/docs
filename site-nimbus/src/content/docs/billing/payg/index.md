@@ -78,6 +78,16 @@ PAYG uses standard pricing per token based on the model used. For current model 
 Cost = (Input Tokens × Input Rate) + (Output Tokens × Output Rate)
 ```
 
+### Failed and Interrupted Requests
+
+Whether a request that fails, is cut off or is abandoned is billed depends on whether the model provider may have billed it:
+
+- **Not billed:** the provider refused the request or could not be reached before accepting it, for example an error response before any output.
+- **Billed:** the provider accepted the request and then it ended early: a stream cut off mid-way, a background response that expired, or a client that disconnected after the request was sent. You pay for the usage the provider reports.
+- **Billed as an estimate:** when the provider accepted the request but reported no usage, the charge is an estimate based on the request's input and any output already delivered. The Logs page marks it "Billed: an estimate of the usage, as the provider reported none".
+
+If you think a charge is wrong, contact support with the request id from the Logs page.
+
 ## PAYG Fallback for Subscriptions
 
 Subscription users can enable PAYG as a fallback when the subscription allowance is exhausted.
