@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "4185d264066c2d8036a210d2e586261f67d0cee2",
-  "buildId": "4185d264066c2d8036a210d2e586261f67d0cee2.cdb11c86b6f2",
+  "sourceSha": "bc4d9d23c3d07c30fd2e9041c8b9a61c1b0b8804",
+  "buildId": "bc4d9d23c3d07c30fd2e9041c8b9a61c1b0b8804.cdb11c86b6f2",
   "documents": [
     {
       "id": "page:index",
@@ -573,9 +573,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/messages.md",
-        "sha256": "0470703e2329a2c221b6086e54806aef863b3bcfef6df7d851e522d04e6daa83"
+        "sha256": "d15115d8745f3c9a4bd0c87805152c71296b5fcbbe0b641118b6019043dc9250"
       },
-      "contentSha256": "0470703e2329a2c221b6086e54806aef863b3bcfef6df7d851e522d04e6daa83"
+      "contentSha256": "d15115d8745f3c9a4bd0c87805152c71296b5fcbbe0b641118b6019043dc9250"
     },
     {
       "id": "api:text-generation/prompt-cache",
@@ -1131,9 +1131,9 @@
       },
       "markdown": {
         "path": "/help/error-codes.md",
-        "sha256": "ce84f542b2b73fdcdf9c7a6654edefe40e15f3edd0fcb803feb79636a487094c"
+        "sha256": "816c0eb1897dbf68b6c03f70fa02e72966eff61f4dcc6b314f492a0886141699"
       },
-      "contentSha256": "ce84f542b2b73fdcdf9c7a6654edefe40e15f3edd0fcb803feb79636a487094c"
+      "contentSha256": "816c0eb1897dbf68b6c03f70fa02e72966eff61f4dcc6b314f492a0886141699"
     },
     {
       "id": "default:help/faq",
