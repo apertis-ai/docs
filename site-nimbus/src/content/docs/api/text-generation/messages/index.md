@@ -221,7 +221,7 @@ These additional parameters are supported for compatibility with upstream provid
 
 ### Pre-warming the Prompt Cache
 
-A request with `max_tokens: 0` writes the cacheable prefix of the request into the prompt cache without generating any output, so the first real request reads it from the cache. The response has an empty `content` array and `stop_reason` `max_tokens`. Mark the prefix with `cache_control` as usual.
+A `POST /v1/messages` request with `max_tokens: 0` writes the cacheable prefix of the request into the prompt cache without generating any output, so the first real request reads it from the cache. The response has an empty `content` array and `stop_reason` `max_tokens`. Mark the prefix with `cache_control` as usual.
 
 ```bash
 curl https://api.apertis.ai/v1/messages \
@@ -241,7 +241,7 @@ curl https://api.apertis.ai/v1/messages \
   }'
 ```
 
-A pre-warm request is billed like any other request: its input tokens and the cache write in its `usage`. It returns no output tokens.
+A pre-warm `/v1/messages` request is billed like any other request: its input tokens and the cache write in its `usage`. It returns no output tokens.
 
 ## Example Usage
 
