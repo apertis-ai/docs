@@ -398,7 +398,7 @@ When a model rejects a parameter or a value in your request, the 400 response ca
 
 Only messages of the documented shapes, about parameters in your own request body, are passed through in this form. Any other model error keeps the generic message for its status code.
 
-On `/v1/messages`, the same rule applies in the Anthropic error format: when a Claude model rejects a parameter of your request with one of the documented validation sentences, the 400 response carries that sentence with `type` `invalid_request_error`, and any model name in it is the model id you sent. The request id is in the top-level `request_id` field.
+The same rule applies to requests in the Anthropic format: when a Claude model rejects a parameter of your request with one of the documented validation sentences, the 400 response carries that sentence with `type` `invalid_request_error`, and any model name in it is the model id you sent. The request id is in the top-level `request_id` field.
 
 ```json
 {
@@ -581,9 +581,9 @@ See [Per-Key Limits and Budget Blocks](/billing/per-key-limits) for every limit 
 1. Retry after the `Retry-After` header's number of seconds, which can be longer than for a `429`
 2. Use a fallback model in the meantime
 
-### Capacity errors on `/v1/messages`
+### Capacity errors in the Anthropic format
 
-On `/v1/messages`, the two capacity errors use the Anthropic error format: `upstream_capacity_limited` is a 429 with `type` `rate_limit_error`, and `model_capacity_exhausted` is a 503 with `type` `overloaded_error`. Both carry the `Retry-After` header and name their code in `error.details.error_code`, so a client can tell them apart from an overload reported by the model itself.
+For requests in the Anthropic format, the two capacity errors use the Anthropic error envelope: `upstream_capacity_limited` is a 429 with `type` `rate_limit_error`, and `model_capacity_exhausted` is a 503 with `type` `overloaded_error`. Both carry the `Retry-After` header and name their code in `error.details.error_code`, so a client can tell them apart from an overload reported by the model itself.
 
 ```json
 {
