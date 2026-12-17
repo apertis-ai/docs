@@ -150,8 +150,8 @@
     "readingMinutes": 7
   },
   "api:text-generation/messages": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "21b2a4ffac6d737d62be1a2115949c0c4a9b1fef1af97af3da7782e8bce82a49",
+    "updated": "2026-12-17T13:40:41Z",
+    "sourceSha256": "a0a53daf8f37e540da8af23488ca9c1a880c8127bc3e0acfa8ab802cff0c01a9",
     "readingMinutes": 5
   },
   "api:text-generation/prompt-cache": {
@@ -305,9 +305,9 @@
     "readingMinutes": 3
   },
   "default:help/error-codes": {
-    "updated": "2026-12-15T03:39:21Z",
-    "sourceSha256": "448a2344c0f1506c44893e3ce86775d046edbdfa156c0fc52d6c6bdf7083758b",
-    "readingMinutes": 6
+    "updated": "2026-12-17T13:40:41Z",
+    "sourceSha256": "311b078b7001480c145317bc36cff69189e5a99269911bbbc08b46a606221fe7",
+    "readingMinutes": 7
   },
   "default:help/faq": {
     "updated": "2026-12-02T10:30:23Z",

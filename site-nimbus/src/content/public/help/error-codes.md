@@ -398,6 +398,19 @@ When a model rejects a parameter or a value in your request, the 400 response ca
 
 Only messages of the documented shapes, about parameters in your own request body, are passed through in this form. Any other model error keeps the generic message for its status code.
 
+On `/v1/messages`, the same rule applies in the Anthropic error format: when a Claude model rejects a parameter of your request with one of the documented validation sentences, the 400 response carries that sentence with `type` `invalid_request_error`, and any model name in it is the model id you sent. The request id is in the top-level `request_id` field.
+
+```json
+{
+  "type": "error",
+  "error": {
+    "type": "invalid_request_error",
+    "message": "max_tokens: 200000 > 64000, which is the maximum allowed number of output tokens for claude-opus-4-5"
+  },
+  "request_id": "<request-id>"
+}
+```
+
 **Solutions:**
 1. Use one of the supported values the message lists
 2. Or remove the parameter from the request
@@ -475,6 +488,25 @@ Retry-After: 45
 
 See [Per-Key Limits and Budget Blocks](/billing/per-key-limits) for every limit a key can carry.
 
+### `upstream_capacity_limited`
+
+```json
+{
+  "error": {
+    "message": "This model is at capacity right now. Please retry shortly.",
+    "type": "rate_limit_error",
+    "code": "upstream_capacity_limited"
+  }
+}
+```
+
+**Causes:**
+- Every route serving the model is at its request capacity for the moment. The request was not sent to any model and is not billed
+
+**Solutions:**
+1. Wait for `Retry-After` seconds, then retry
+2. Spread bursts of requests over time
+
 ---
 
 ## Server Errors (5xx)
@@ -529,6 +561,43 @@ See [Per-Key Limits and Budget Blocks](/billing/per-key-limits) for every limit 
 1. Use fallback models
 2. Retry after a delay
 3. Try a different model
+
+### `model_capacity_exhausted` (503)
+
+```json
+{
+  "error": {
+    "message": "This model has reached its capacity for now. Please retry after the time indicated by the Retry-After header.",
+    "type": "api_error",
+    "code": "model_capacity_exhausted"
+  }
+}
+```
+
+**Causes:**
+- The model has no capacity left on any of its routes for now. The request was not sent to any model and is not billed
+
+**Solutions:**
+1. Retry after the `Retry-After` header's number of seconds, which can be longer than for a `429`
+2. Use a fallback model in the meantime
+
+### Capacity errors on `/v1/messages`
+
+On `/v1/messages`, the two capacity errors use the Anthropic error format: `upstream_capacity_limited` is a 429 with `type` `rate_limit_error`, and `model_capacity_exhausted` is a 503 with `type` `overloaded_error`. Both carry the `Retry-After` header and name their code in `error.details.error_code`, so a client can tell them apart from an overload reported by the model itself.
+
+```json
+{
+  "type": "error",
+  "error": {
+    "type": "overloaded_error",
+    "message": "This model has reached its capacity for now. Please retry after the time indicated by the Retry-After header.",
+    "details": {
+      "error_code": "model_capacity_exhausted"
+    }
+  },
+  "request_id": "<request-id>"
+}
+```
 
 ### `upstream_error` (502)
 

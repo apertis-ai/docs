@@ -115,7 +115,7 @@ The Messages API supports both authentication methods:
 |-----------|------|-------------|
 | `model` | string | The Claude model to use |
 | `messages` | array | Array of message objects |
-| `max_tokens` | integer | Maximum tokens in the response |
+| `max_tokens` | integer | Maximum tokens in the response. `0` pre-warms the prompt cache (see below) |
 
 ### Optional Parameters (Native Anthropic)
 
@@ -218,6 +218,30 @@ These additional parameters are supported for compatibility with upstream provid
 | `user` | string | Unique identifier for end-user tracking |
 | `response_format` | object | Specify output format (e.g., JSON mode) |
 | `seed` | number | Seed for deterministic sampling |
+
+### Pre-warming the Prompt Cache
+
+A request with `max_tokens: 0` writes the cacheable prefix of the request into the prompt cache without generating any output, so the first real request reads it from the cache. The response has an empty `content` array and `stop_reason` `max_tokens`. Mark the prefix with `cache_control` as usual.
+
+```bash
+curl https://api.apertis.ai/v1/messages \
+  -H "x-api-key: <APERTIS_API_KEY>" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "claude-sonnet-4-6",
+    "max_tokens": 0,
+    "system": [
+      {
+        "type": "text",
+        "text": "You are an expert software engineer with deep knowledge of distributed systems...",
+        "cache_control": {"type": "ephemeral"}
+      }
+    ],
+    "messages": [{"role": "user", "content": "warmup"}]
+  }'
+```
+
+A pre-warm request is billed like any other request: its input tokens and the cache write in its `usage`. It returns no output tokens.
 
 ## Example Usage
 
