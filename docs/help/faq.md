@@ -106,6 +106,16 @@ Cost = (Input Tokens × Input Rate) + (Output Tokens × Output Rate)
 
 Different models have different rates. [View current pricing →](https://apertis.ai/models)
 
+### Am I charged for a failed or interrupted request?
+
+Whether a request that fails, is cut off or is abandoned is billed depends on whether the model provider may have billed it:
+
+- **Not billed:** the provider refused the request or could not be reached before accepting it, for example an error response before any output.
+- **Billed:** the provider accepted the request and then it ended early: a stream cut off mid-way, a background response that expired, or a client that disconnected after the request was sent. You pay for the usage the provider reports.
+- **Billed as an estimate:** when the provider accepted the request but reported no usage, the charge is an estimate based on the request's input and any output already delivered. The Logs page marks it "Billed: an estimate of the usage, as the provider reported none".
+
+If you think a charge is wrong, contact support with the request id from the Logs page.
+
 ### What happens when I run out of credits or allowance?
 
 - **Subscription**: Enable PAYG fallback to continue, or wait for cycle reset
