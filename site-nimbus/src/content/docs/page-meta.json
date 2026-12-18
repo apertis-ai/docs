@@ -190,8 +190,8 @@
     "readingMinutes": 3
   },
   "api:utilities/organization-usage-costs": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "62426d3f6d1a1f65f3a287239853f7a06aace5937779d4bf920840070b43e493",
+    "updated": "2026-12-18T02:54:34Z",
+    "sourceSha256": "cf5bde0c8e7f1930959a86c1f1647543b3d4d36203d2e5cdf2d9b228cb6ef7d3",
     "readingMinutes": 7
   },
   "api:utilities/fallback-models": {

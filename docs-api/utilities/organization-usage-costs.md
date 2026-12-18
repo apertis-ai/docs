@@ -90,6 +90,7 @@ curl "https://api.apertis.ai/v1/organization/costs?start_time=$(( $(date +%s) - 
   "totals_by_charge_basis": {
     "configured_price": {"value": 1.234567, "currency": "usd"},
     "unknown_model_fallback": {"value": 0.000000, "currency": "usd"},
+    "free_offering": {"value": 0.000000, "currency": "usd"},
     "not_recorded": {"value": 0.000000, "currency": "usd"}
   }
 }
@@ -174,7 +175,7 @@ An `organization.costs.result` carries `amount` (`value` in USD, `currency: "usd
 - `cache_write_tokens` (usage): prompt-cache write tokens, 5-minute and 1-hour writes together.
 - `charge_basis` (both): how the charge was priced. See [Charge basis](#charge-basis).
 - `api_key_id` on costs, and `api_key_name` on both, when grouping by key.
-- `totals_by_charge_basis` (costs): this page's amounts per charge basis. The three values sum to the page's total.
+- `totals_by_charge_basis` (costs): this page's amounts per charge basis. The four values sum to the page's total.
 
 ## How amounts are calculated
 
@@ -182,12 +183,13 @@ An `organization.costs.result` carries `amount` (`value` in USD, `currency: "usd
 
 ### Charge basis
 
-Every result says how its charge was priced, and the three bases are always separate results:
+Every result says how its charge was priced, and the four bases are always separate results:
 
 | `charge_basis` | Meaning |
 |---|---|
 | `configured_price` | A published price for the model priced the request. |
 | `unknown_model_fallback` | The model had no published price, and the fallback rate priced it. |
+| `free_offering` | The model is a free offering (its id ends in `:free`). The request was not charged; the amount is always 0. |
 | `not_recorded` | The request was served before the basis was recorded, or by a path that does not record it (images, audio, video, asynchronous tasks, per-request prices). |
 
 A charge is never reported as `configured_price` unless it was one.
