@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "bc4d9d23c3d07c30fd2e9041c8b9a61c1b0b8804",
-  "buildId": "bc4d9d23c3d07c30fd2e9041c8b9a61c1b0b8804.cdb11c86b6f2",
+  "sourceSha": "ae32c45fdf7af7a8692cda0e520d6e9957a0f0a8",
+  "buildId": "ae32c45fdf7af7a8692cda0e520d6e9957a0f0a8.cdb11c86b6f2",
   "documents": [
     {
       "id": "page:index",
@@ -717,9 +717,9 @@
       },
       "markdown": {
         "path": "/api/utilities/organization-usage-costs.md",
-        "sha256": "855647e9bb9c4874d6b7511fe556325a3cfb906830c6c468efa6ef9588eebe3d"
+        "sha256": "4bfd84f801db4a521336f2ee110a4ce9cd6d08b05335c7261209987355a405a0"
       },
-      "contentSha256": "855647e9bb9c4874d6b7511fe556325a3cfb906830c6c468efa6ef9588eebe3d"
+      "contentSha256": "4bfd84f801db4a521336f2ee110a4ce9cd6d08b05335c7261209987355a405a0"
     },
     {
       "id": "api:utilities/fallback-models",
