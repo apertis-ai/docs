@@ -113,8 +113,8 @@ console.log(data.total_charged_usd);
 | `usage.prompt_tokens` | Input tokens |
 | `usage.completion_tokens` | Output tokens |
 | `usage.cache_read_tokens` | Input tokens read from the prompt cache |
-| `usage.cache_write_5m_tokens` | Input tokens written to the 5-minute prompt cache |
-| `usage.cache_write_1h_tokens` | Input tokens written to the 1-hour prompt cache |
+| `usage.cache_write_5m_tokens` | Input tokens written to the 5-minute prompt cache (the 30-minute cache on OpenAI models) |
+| `usage.cache_write_1h_tokens` | Input tokens written to the 1-hour prompt cache (the 12-hour cache on OpenAI models) |
 | `usage.reasoning_tokens` | Reasoning tokens, when the model reports them |
 | `latency_ms` | Total request time in milliseconds, when measured |
 | `ttft_ms` | Time to first token in milliseconds, when measured |
