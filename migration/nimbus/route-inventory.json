@@ -2882,14 +2882,12 @@
           "use-a-file-id-in-a-request",
           "limits",
           "pricing",
-          "who-pays",
           "errors"
         ],
         "links": [
           "/",
           "/api/text-generation/chat-completions",
           "/api/text-generation/responses",
-          "/billing/payg#non-token-charges",
           "/billing/rate-limits",
           "/help/error-codes",
           "https://github.com/apertis-ai/docs/tree/main/docs-api/files.md"
@@ -3584,7 +3582,7 @@
         ],
         "links": [
           "/",
-          "/api/files#pricing",
+          "/api/files#limits",
           "/authentication/api-keys",
           "/billing/quota-management",
           "/billing/rate-limits",
