@@ -172,7 +172,7 @@ An `organization.costs.result` carries `amount` (`value` in USD, `currency: "usd
 
 ### Apertis extensions
 
-- `cache_write_tokens` (usage): prompt-cache write tokens, 5-minute and 1-hour writes together.
+- `cache_write_tokens` (usage): prompt-cache write tokens, 5-minute and 1-hour writes together (30-minute and 12-hour on OpenAI models).
 - `charge_basis` (both): how the charge was priced. See [Charge basis](#charge-basis).
 - `api_key_id` on costs, and `api_key_name` on both, when grouping by key.
 - `totals_by_charge_basis` (costs): this page's amounts per charge basis. The four values sum to the page's total.
