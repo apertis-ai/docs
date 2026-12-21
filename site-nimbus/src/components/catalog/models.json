@@ -1,6 +1,19 @@
 {
-  "version": "54",
+  "version": "91",
   "models": [
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "category": "chat",
+      "context": 1000000,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$8.00",
+        "output": "$40.00"
+      }
+    },
     {
       "id": "gemini-nano-banana-3",
       "name": "Nano Banana 3",
@@ -64,19 +77,6 @@
         "kind": "token",
         "input": "$1.20",
         "output": "$4.00"
-      }
-    },
-    {
-      "id": "gemini-4-neon",
-      "name": "Gemini 4 Neon",
-      "provider": "Google",
-      "category": "chat",
-      "context": 1000000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$3.00",
-        "output": "$15.00"
       }
     },
     {
@@ -612,8 +612,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$1.30",
-        "output": "$3.20"
+        "input": "$1.72",
+        "output": "$5.15"
       }
     },
     {
@@ -1284,8 +1284,8 @@
       "charge": "Pay As You Go",
       "price": {
         "kind": "token",
-        "input": "$1.30",
-        "output": "$3.20"
+        "input": "$1.72",
+        "output": "$5.15"
       }
     },
     {
