@@ -323,7 +323,7 @@ The usage export writes one row per model per UTC day for the selected range, up
 | `prompt_tokens` | Input tokens |
 | `completion_tokens` | Output tokens |
 | `cache_read_tokens` | Input tokens read from the prompt cache |
-| `cache_write_tokens` | Input tokens written to the prompt cache (5-minute and 1-hour) |
+| `cache_write_tokens` | Input tokens written to the prompt cache (5-minute and 1-hour; 30-minute and 12-hour on OpenAI models) |
 
 The token columns come after `spend_usd`, so a parser that reads the first seven columns by position keeps working. A blank token cell means the count was not available for that row, not zero usage.
 

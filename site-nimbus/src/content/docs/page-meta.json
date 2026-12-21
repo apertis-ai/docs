@@ -185,13 +185,13 @@
     "readingMinutes": 3
   },
   "api:utilities/request-lookup": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "8fcf5ab924bb0b72b5e1a6988478f6396d5609020afc966b2dedf78ee9bf38a2",
-    "readingMinutes": 3
+    "updated": "2026-12-21T18:25:47Z",
+    "sourceSha256": "dc2f254e755cfd22d8cb6b644fb1ab556fb748f2a4186cf63e05dd49398812bd",
+    "readingMinutes": 4
   },
   "api:utilities/organization-usage-costs": {
-    "updated": "2026-12-18T02:54:34Z",
-    "sourceSha256": "cf5bde0c8e7f1930959a86c1f1647543b3d4d36203d2e5cdf2d9b228cb6ef7d3",
+    "updated": "2026-12-21T18:25:47Z",
+    "sourceSha256": "7ae1eed2e57ac27b667a341972b0ff81711b440c47f8599e1dca29cb3fa8fe34",
     "readingMinutes": 7
   },
   "api:files": {
@@ -260,8 +260,8 @@
     "readingMinutes": 7
   },
   "default:billing/quota-management": {
-    "updated": "2026-12-06T10:18:15Z",
-    "sourceSha256": "34db2c09050545c01758b40820717d7c181f8f848c623ed8877a48eaac09eb98",
+    "updated": "2026-12-21T18:25:47Z",
+    "sourceSha256": "346b60e2520db72f1c1ac881904ad21f39c4d9bf874b6e146350b04384daa5ed",
     "readingMinutes": 9
   },
   "default:billing/rate-limits": {

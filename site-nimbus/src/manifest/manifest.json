@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "54207953cf751d8731886097c85ff5b7a6130bb6",
-  "buildId": "54207953cf751d8731886097c85ff5b7a6130bb6.8517b4964d2e",
+  "sourceSha": "227f15a5aadb73b71a91f538377035e528b6a6e7",
+  "buildId": "227f15a5aadb73b71a91f538377035e528b6a6e7.8517b4964d2e",
   "documents": [
     {
       "id": "page:index",
@@ -699,9 +699,9 @@
       },
       "markdown": {
         "path": "/api/utilities/request-lookup.md",
-        "sha256": "c8785c1d9dd2942afde553a603ea4be05856e5c0f44105fa33fa5aa63e96527f"
+        "sha256": "e931963b481192f8d8533a78b0ff178f86cd180f6e2e5e3d1f653ebed006caee"
       },
-      "contentSha256": "c8785c1d9dd2942afde553a603ea4be05856e5c0f44105fa33fa5aa63e96527f"
+      "contentSha256": "e931963b481192f8d8533a78b0ff178f86cd180f6e2e5e3d1f653ebed006caee"
     },
     {
       "id": "api:utilities/organization-usage-costs",
@@ -717,9 +717,9 @@
       },
       "markdown": {
         "path": "/api/utilities/organization-usage-costs.md",
-        "sha256": "4bfd84f801db4a521336f2ee110a4ce9cd6d08b05335c7261209987355a405a0"
+        "sha256": "57014dd327c4bfa2cf74dce0382cf005cfd1768d18707922971fd0cd3ec7b1f7"
       },
-      "contentSha256": "4bfd84f801db4a521336f2ee110a4ce9cd6d08b05335c7261209987355a405a0"
+      "contentSha256": "57014dd327c4bfa2cf74dce0382cf005cfd1768d18707922971fd0cd3ec7b1f7"
     },
     {
       "id": "api:files",
@@ -969,9 +969,9 @@
       },
       "markdown": {
         "path": "/billing/quota-management.md",
-        "sha256": "23202bdd45664318447cee2ece0f27afb158b6221e94776f1ebd7892de0d3078"
+        "sha256": "9712deab823c5645ddb16168d25334527613a1075b399134870a1a3099cc8023"
       },
-      "contentSha256": "23202bdd45664318447cee2ece0f27afb158b6221e94776f1ebd7892de0d3078"
+      "contentSha256": "9712deab823c5645ddb16168d25334527613a1075b399134870a1a3099cc8023"
     },
     {
       "id": "default:billing/rate-limits",
