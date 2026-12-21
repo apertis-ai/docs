@@ -150,6 +150,7 @@
           "/",
           "/api/audio-video/audio",
           "/api/audio-video/video",
+          "/api/files",
           "/api/sdks/ai-sdk-provider",
           "/api/sdks/langchain",
           "/api/sdks/litellm",
@@ -2830,6 +2831,74 @@
       }
     },
     {
+      "path": "/api/files",
+      "kind": "doc",
+      "documentId": "api:files",
+      "sourcePath": "docs-api/files.md",
+      "sidebar": {
+        "sidebar": "apiSidebar",
+        "trail": [
+          "Utilities"
+        ],
+        "order": 46
+      },
+      "listed": true,
+      "disposition": "preserve",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "legacy": {
+        "search": false,
+        "rag": false
+      },
+      "poc": false,
+      "built": false,
+      "live": {
+        "requested": "/api/files",
+        "status": 308,
+        "location": "/api/files/",
+        "final": {
+          "path": "/api/files/",
+          "status": 200
+        },
+        "slashVariant": {
+          "path": "/api/files/",
+          "status": 200,
+          "location": null
+        },
+        "canonical": "https://docs.apertis.ai/api/files",
+        "title": "Files | Apertis Documentation",
+        "headingIds": [
+          "upload-a-file",
+          "form-fields",
+          "response",
+          "list-files",
+          "retrieve-a-file",
+          "retrieve-the-content",
+          "delete-a-file",
+          "use-a-file-id-in-a-request",
+          "limits",
+          "pricing",
+          "who-pays",
+          "errors"
+        ],
+        "links": [
+          "/",
+          "/api/text-generation/chat-completions",
+          "/api/text-generation/responses",
+          "/billing/payg#non-token-charges",
+          "/billing/rate-limits",
+          "/help/error-codes",
+          "https://github.com/apertis-ai/docs/tree/main/docs-api/files.md"
+        ],
+        "images": [],
+        "articleSha256": null
+      }
+    },
+    {
       "path": "/api/utilities/fallback-models",
       "kind": "doc",
       "documentId": "api:utilities/fallback-models",
@@ -3515,6 +3584,7 @@
         ],
         "links": [
           "/",
+          "/api/files#pricing",
           "/authentication/api-keys",
           "/billing/quota-management",
           "/billing/rate-limits",

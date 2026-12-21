@@ -145,6 +145,7 @@ const sidebars = {
         "utilities/model-performance",
         "utilities/request-lookup",
         "utilities/organization-usage-costs",
+        "files",
       ],
     },
   ],

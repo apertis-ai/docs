@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "ae32c45fdf7af7a8692cda0e520d6e9957a0f0a8",
-  "buildId": "ae32c45fdf7af7a8692cda0e520d6e9957a0f0a8.caf4e68a1338",
+  "sourceSha": "929a3ba01d3b9a4944ff55858c5e3ee7d3a787ed",
+  "buildId": "929a3ba01d3b9a4944ff55858c5e3ee7d3a787ed.c5611586b805",
   "documents": [
     {
       "id": "page:index",
@@ -33,9 +33,9 @@
       },
       "markdown": {
         "path": "/api/index.md",
-        "sha256": "682b7d9080fa80545b634ea69dc92248a9b45988bff17296dd3d01cd7389075d"
+        "sha256": "2c115b45cd2562dccafe579c4cb800fd7ce7b7bb1d9db662bec3b58cd55fab56"
       },
-      "contentSha256": "682b7d9080fa80545b634ea69dc92248a9b45988bff17296dd3d01cd7389075d"
+      "contentSha256": "2c115b45cd2562dccafe579c4cb800fd7ce7b7bb1d9db662bec3b58cd55fab56"
     },
     {
       "id": "api:audio-video/audio",
@@ -722,6 +722,24 @@
       "contentSha256": "4bfd84f801db4a521336f2ee110a4ce9cd6d08b05335c7261209987355a405a0"
     },
     {
+      "id": "api:files",
+      "sourcePath": "docs-api/files.md",
+      "servedPath": "/api/files/",
+      "canonicalUrl": "https://docs.apertis.ai/api/files",
+      "title": "Files",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "markdown": {
+        "path": "/api/files.md",
+        "sha256": "164bb89e4fe6a8fa52aa42c6bbb7a7094930a24c44b685ef66728f0344bd9ae7"
+      },
+      "contentSha256": "164bb89e4fe6a8fa52aa42c6bbb7a7094930a24c44b685ef66728f0344bd9ae7"
+    },
+    {
       "id": "api:utilities/fallback-models",
       "sourcePath": "docs-api/utilities/fallback-models.md",
       "servedPath": "/api/utilities/fallback-models/",
@@ -897,9 +915,9 @@
       },
       "markdown": {
         "path": "/billing/payg.md",
-        "sha256": "647d4e61d3aca9d7b740bd639c05688621477a8b9326fd2ddc43225a49361329"
+        "sha256": "0e327111ea0a426d08aa211ca007344b20708a64de5d5d923c334fbdf35343f4"
       },
-      "contentSha256": "647d4e61d3aca9d7b740bd639c05688621477a8b9326fd2ddc43225a49361329"
+      "contentSha256": "0e327111ea0a426d08aa211ca007344b20708a64de5d5d923c334fbdf35343f4"
     },
     {
       "id": "default:billing/balance-alerts-and-webhooks",
