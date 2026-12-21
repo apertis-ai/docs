@@ -1,7 +1,7 @@
 {
   "api:index": {
-    "updated": "2026-12-01T11:24:46Z",
-    "sourceSha256": "3baf4cb7b6ec87dd9d89210580952b557625ac0b07578ab857e4e4785e719076",
+    "updated": "2026-12-21T11:27:02Z",
+    "sourceSha256": "c06095910dc1b1dce19a2fb90a01c78de5842f6c83751359f43b188b3e913e22",
     "readingMinutes": 3
   },
   "api:audio-video/audio": {
@@ -194,6 +194,11 @@
     "sourceSha256": "cf5bde0c8e7f1930959a86c1f1647543b3d4d36203d2e5cdf2d9b228cb6ef7d3",
     "readingMinutes": 7
   },
+  "api:files": {
+    "updated": "2026-12-21T11:27:17Z",
+    "sourceSha256": "d2fd05a8c6e9677a3178670b37f63662411ee3b3db6c632a79216d6e223ef27f",
+    "readingMinutes": 8
+  },
   "api:utilities/fallback-models": {
     "updated": "2026-12-06T07:49:59Z",
     "sourceSha256": "8adb1981a463e38d9685bc7d1d174311f7ffeeb883a01fb74d79f921761b309e",
@@ -240,8 +245,8 @@
     "readingMinutes": 6
   },
   "default:billing/payg": {
-    "updated": "2026-12-17T13:41:59Z",
-    "sourceSha256": "139a425577db66c7e8cd0bf5216c2cc13c90c480eec62ccf476914df68ff649b",
+    "updated": "2026-12-21T11:27:02Z",
+    "sourceSha256": "ebdac9d796aff06684ca174dc2c41cd571d2a095b1369b7b5ec701b763d646f7",
     "readingMinutes": 8
   },
   "default:billing/balance-alerts-and-webhooks": {

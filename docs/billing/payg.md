@@ -84,6 +84,16 @@ Whether a request that fails, is cut off or is abandoned is billed depends on wh
 
 If you think a charge is wrong, contact support with the request id from the Logs page.
 
+## Non-token charges
+
+Most usage is billed per token. File storage is not.
+
+| Charge | Price | How it is measured |
+|--------|-------|--------------------|
+| Files API storage | First 1 GiB free (1 GiB = 2^30 bytes), then US$0.10 per GiB-day | The average stored size over the UTC day, from hourly samples. One `file-storage` row per day in your usage logs, charged to the payer of the key that owns the files |
+
+A day that averages 3 GiB costs (3 − 1) × US$0.10 = US$0.20. A day at or below 1 GiB costs nothing and has no row. See [Files](/api/files#pricing) for how a day is measured, who pays and what happens when credits run out.
+
 ## PAYG Fallback for Subscriptions
 
 Subscription users can enable PAYG as a fallback when the subscription allowance is exhausted.
