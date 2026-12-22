@@ -1,14 +1,134 @@
 ---
-description: "Video generation endpoints are not currently available on the Apertis API."
+description: "Create a video from a prompt or an image with POST /v1/videos, follow the job, and download the file. Works with the OpenAI SDKs."
 ---
 
 # Video API
 
-:::caution Not currently available
-Video generation is not available on `api.apertis.ai`. Requests to `/v1/video/create`, `/v1/video/query`, `/v1/videos` (including its `/{id}`, `/{id}/content` and `/{id}/remix` routes) and `/sora/v1/characters` return HTTP 404 `Invalid URL` (checked 2026-10-06).
-:::
+A video takes minutes to make, so it is a job with three calls: start it, read it until it ends, download the file. The requests and answers have the shape the OpenAI SDKs use for videos, so those SDKs work with the Apertis base URL.
 
-The [model catalog](/models/) lists Veo models in its video category, but no API endpoint serves them at the moment.
+| Call | What it does |
+|---|---|
+| `POST /v1/videos` | Starts a job and returns its `id` at once |
+| `GET /v1/videos/{id}` | Reads the job |
+| `GET /v1/videos/{id}/content` | Downloads the finished file |
+
+## Example
+
+```bash tab="cURL"
+curl https://api.apertis.ai/v1/videos \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer <APERTIS_API_KEY>" \
+    -d '{
+        "model": "muse-video-2",
+        "prompt": "A red kite over the sea at sunset.",
+        "seconds": "4",
+        "size": "1280x720"
+    }'
+
+curl https://api.apertis.ai/v1/videos/<VIDEO_ID> \
+    -H "Authorization: Bearer <APERTIS_API_KEY>"
+
+curl https://api.apertis.ai/v1/videos/<VIDEO_ID>/content \
+    -H "Authorization: Bearer <APERTIS_API_KEY>" \
+    -o kite.mp4
+```
+
+```python tab="Python"
+from openai import OpenAI
+
+client = OpenAI(
+    api_key="<APERTIS_API_KEY>",
+    base_url="https://api.apertis.ai/v1"
+)
+
+video = client.videos.create_and_poll(
+    model="muse-video-2",
+    prompt="A red kite over the sea at sunset.",
+    seconds="4",
+    size="1280x720",
+)
+
+if video.status == "completed":
+    client.videos.download_content(video.id).write_to_file("kite.mp4")
+else:
+    print(video.error)
+```
+
+```javascript tab="JavaScript"
+import { writeFile } from 'node:fs/promises';
+import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: '<APERTIS_API_KEY>',
+  baseURL: 'https://api.apertis.ai/v1'
+});
+
+let video = await client.videos.create({
+  model: 'muse-video-2',
+  prompt: 'A red kite over the sea at sunset.',
+  seconds: '4',
+  size: '1280x720'
+});
+
+while (video.status === 'queued' || video.status === 'in_progress') {
+  await new Promise((resolve) => setTimeout(resolve, 10_000));
+  video = await client.videos.retrieve(video.id);
+}
+
+if (video.status === 'completed') {
+  const file = await client.videos.downloadContent(video.id);
+  await writeFile('kite.mp4', Buffer.from(await file.arrayBuffer()));
+} else {
+  console.error(video.error);
+}
+```
+
+## Start a job
+
+Send JSON or a multipart form.
+
+| Field | Required | Description |
+|---|---|---|
+| `model` | yes | A video model. See [Models](/models/) for the current list. |
+| `prompt` | yes | What the video shows |
+| `seconds` | no | A whole number. Default `4`. `muse-video-2` takes 4 to 30. |
+| `size` | no | Default `720x1280`. `muse-video-2` takes `1280x720`, `720x1280`, `720x720`, `960x720`, `720x960` and `1680x720`. |
+| `input_reference` | no | One image to start from: `{"image_url": "https://..."}`, a `data:image/...;base64,` URL, or a JPEG, PNG or WebP file in a form, up to 20 MB |
+
+Any other field is answered with HTTP 400 and its name, so a setting is never ignored without telling you.
+
+## Read a job
+
+`status` is `queued`, `in_progress`, `completed` or `failed`, and `progress` runs from 0 to 100. While the job runs, the `openai-poll-after-ms` header says how long to wait before the next read. Reading more often returns the same answer.
+
+A failed job carries an `error` with a `code` and a `message`:
+
+| `code` | Meaning |
+|---|---|
+| `video_content_rejected` | Content moderation refused the video. Change the prompt or the image. |
+| `video_generation_failed` | The video could not be made. |
+| `video_generation_cancelled` | The job was cancelled before it was finished. |
+| `video_generation_expired` | The job was not finished in time. |
+
+A job can be read only by the account, organization and workspace that started it. Any other key gets HTTP 404 `video_not_found`.
+
+## Download the file
+
+Download the file soon after the job completes. `expires_at` on the job, when present, says until when it is kept.
+
+| Status | `code` | Meaning |
+|---|---|---|
+| 409 | `video_not_ready` | The job is still running |
+| 404 | `video_not_available` | The job failed, so there is no file |
+| 410 | `video_expired` | The file is no longer kept |
+
+## Billing and access
+
+- The price is per second of video. The whole price is held when the job starts and charged when the job completes.
+- A job that ends with no video is charged only what the model provider billed for it, and nothing when that is zero. When the provider never confirms, the held price is the charge.
+- A create call answered with HTTP 503 `video_submit_unconfirmed` is charged, because a video may have been made. It carries `x-should-retry: false`: do not retry it automatically.
+- The endpoint is pay as you go. A subscription key is refused with HTTP 403 and the code `videos_requires_payg`.
+- An API key with restricted permissions needs the `videos` permission. If the held price used up the key's own limit, read the job with another key of the same account, or raise the limit.
 
 ## Video understanding
 

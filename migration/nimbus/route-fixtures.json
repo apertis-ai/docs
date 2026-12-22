@@ -18,6 +18,7 @@
   "pocCoverageLimits": [
     "/api/audio-video/audio",
     "/api/audio-video/video",
+    "/api/decisions",
     "/api/files",
     "/api/sdks/langchain",
     "/api/sdks/litellm",
