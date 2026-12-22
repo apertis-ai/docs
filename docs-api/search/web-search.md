@@ -34,7 +34,7 @@ All non-free models support the `:web` suffix:
 | Provider | Example Models |
 |----------|----------------|
 | OpenAI | `gpt-5.5:web`, `gpt-5.4-mini:web`, `o4-mini-high:web` |
-| Anthropic | `claude-sonnet-4-6:web`, `claude-opus-4-5-20251101:web` |
+| Anthropic | `claude-sonnet-4-6:web`, `claude-opus-5.5:web` |
 | Google | `gemini-3.1-pro-preview:web`, `gemini-3-flash-preview:web` |
 | Others | Any available non-free model can use `:web` |
 
