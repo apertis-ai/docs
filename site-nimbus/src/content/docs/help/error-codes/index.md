@@ -409,7 +409,7 @@ The same rule applies to requests in the Anthropic format: when a Claude model r
   "type": "error",
   "error": {
     "type": "invalid_request_error",
-    "message": "max_tokens: 200000 > 64000, which is the maximum allowed number of output tokens for claude-opus-4-5"
+    "message": "max_tokens: 200000 > 64000, which is the maximum allowed number of output tokens for claude-haiku-4.5"
   },
   "request_id": "<request-id>"
 }

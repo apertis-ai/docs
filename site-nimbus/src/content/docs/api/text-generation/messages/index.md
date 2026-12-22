@@ -31,7 +31,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-opus-4-5-20251101",
+        "model": "claude-sonnet-4-6",
         "max_tokens": 1024,
         "messages": [
             {"role": "user", "content": "Hello, Claude!"}
@@ -52,7 +52,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-opus-4-5-20251101",
+    model="claude-sonnet-4-6",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "Hello, Claude!"}
@@ -75,7 +75,7 @@ const client = new Anthropic({
 });
 
 const message: Anthropic.Message = await client.messages.create({
-  model: 'claude-opus-4-5-20251101',
+  model: 'claude-sonnet-4-6',
   max_tokens: 1024,
   messages: [
     { role: 'user', content: 'Hello, Claude!' }
@@ -138,8 +138,17 @@ The `thinking` parameter enables Claude's extended thinking capability for more 
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `type` | string | `"enabled"` or `"disabled"` |
-| `budget_tokens` | integer | Token budget for thinking (1024-32768) |
+| `type` | string | `"adaptive"`, `"enabled"` or `"disabled"`; which ones a model accepts is below |
+| `budget_tokens` | integer | Token budget for thinking, with `"enabled"` only: at least 1024 and below `max_tokens` |
+| `display` | string | `"summarized"` returns readable thinking text, `"omitted"` returns an empty `thinking` field |
+
+| Models | `type` to send |
+|--------|----------------|
+| Claude Opus 4.7, Claude Sonnet 5, Claude Haiku 5.5 and later | `"adaptive"`; `"enabled"` returns a 400 error |
+| Claude Opus 4.6, Claude Sonnet 4.6 | `"adaptive"`; `"enabled"` still works and is deprecated |
+| Claude Haiku 4.5, Claude Sonnet 4.5 and earlier | `"enabled"` with `budget_tokens`; `"adaptive"` returns a 400 error |
+
+Claude Opus 5.5 always thinks, so its answer comes after a `thinking` block: read the block whose `type` is `text`, not the first one. Thinking tokens count toward `max_tokens`.
 
 
 <div class="code-tabs">
@@ -152,9 +161,9 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-opus-4-5-20251101",
-        "max_tokens": 4096,
-        "thinking": {"type": "enabled", "budget_tokens": 10240},
+        "model": "claude-opus-5.5",
+        "max_tokens": 16000,
+        "thinking": {"type": "adaptive", "display": "summarized"},
         "messages": [
             {"role": "user", "content": "Solve this complex math problem step by step..."}
         ]
@@ -168,11 +177,11 @@ curl https://api.apertis.ai/v1/messages \
 ```python
 # Extended Thinking Example
 message = client.messages.create(
-    model="claude-opus-4-5-20251101",
-    max_tokens=4096,
+    model="claude-opus-5.5",
+    max_tokens=16000,
     thinking={
-        "type": "enabled",
-        "budget_tokens": 10240
+        "type": "adaptive",
+        "display": "summarized"
     },
     messages=[
         {"role": "user", "content": "Solve this complex math problem step by step..."}
@@ -187,11 +196,11 @@ message = client.messages.create(
 ```typescript
 // Extended Thinking Example
 const message = await client.messages.create({
-  model: 'claude-opus-4-5-20251101',
-  max_tokens: 4096,
+  model: 'claude-opus-5.5',
+  max_tokens: 16000,
   thinking: {
-    type: 'enabled',
-    budget_tokens: 10240
+    type: 'adaptive',
+    display: 'summarized'
   },
   messages: [
     { role: 'user', content: 'Solve this complex math problem step by step...' }
@@ -300,7 +309,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-opus-4-5-20251101",
+        "model": "claude-sonnet-4-6",
         "max_tokens": 1024,
         "system": "You are a helpful assistant that speaks like a pirate.",
         "messages": [
@@ -315,7 +324,7 @@ curl https://api.apertis.ai/v1/messages \
 
 ```python
 message = client.messages.create(
-    model="claude-opus-4-5-20251101",
+    model="claude-sonnet-4-6",
     max_tokens=1024,
     system="You are a helpful assistant that speaks like a pirate.",
     messages=[
@@ -330,7 +339,7 @@ message = client.messages.create(
 
 ```typescript
 const message = await client.messages.create({
-  model: 'claude-opus-4-5-20251101',
+  model: 'claude-sonnet-4-6',
   max_tokens: 1024,
   system: 'You are a helpful assistant that speaks like a pirate.',
   messages: [
@@ -357,7 +366,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-opus-4-5-20251101",
+        "model": "claude-sonnet-4-6",
         "max_tokens": 1024,
         "messages": [
             {"role": "user", "content": "What is Python?"},
@@ -373,7 +382,7 @@ curl https://api.apertis.ai/v1/messages \
 
 ```python
 message = client.messages.create(
-    model="claude-opus-4-5-20251101",
+    model="claude-sonnet-4-6",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "What is Python?"},
@@ -389,7 +398,7 @@ message = client.messages.create(
 
 ```typescript
 const message = await client.messages.create({
-  model: 'claude-opus-4-5-20251101',
+  model: 'claude-sonnet-4-6',
   max_tokens: 1024,
   messages: [
     { role: 'user', content: 'What is Python?' },
@@ -424,7 +433,7 @@ curl https://api.apertis.ai/v1/messages \
   -H "Content-Type: application/json" \
   -H "anthropic-version: 2023-06-01" \
   -d '{
-    "model": "claude-opus-4-5-20251101",
+    "model": "claude-sonnet-4-6",
     "max_tokens": 100,
     "stream": true,
     "messages": [{"role": "user", "content": "Hello!"}]
@@ -452,7 +461,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-opus-4-5-20251101",
+        "model": "claude-sonnet-4-6",
         "max_tokens": 1024,
         "messages": [
             {
@@ -480,7 +489,7 @@ with open("image.png", "rb") as f:
     image_data = base64.standard_b64encode(f.read()).decode("utf-8")
 
 message = client.messages.create(
-    model="claude-opus-4-5-20251101",
+    model="claude-sonnet-4-6",
     max_tokens=1024,
     messages=[
         {
@@ -514,7 +523,7 @@ import fs from 'node:fs';
 const imageData = fs.readFileSync('image.png').toString('base64');
 
 const message = await client.messages.create({
-  model: 'claude-opus-4-5-20251101',
+  model: 'claude-sonnet-4-6',
   max_tokens: 1024,
   messages: [
     {
@@ -558,7 +567,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-opus-4-5-20251101",
+        "model": "claude-sonnet-4-6",
         "max_tokens": 4096,
         "messages": [
             {
@@ -586,7 +595,7 @@ with open("document.pdf", "rb") as f:
     pdf_data = base64.standard_b64encode(f.read()).decode("utf-8")
 
 message = client.messages.create(
-    model="claude-opus-4-5-20251101",
+    model="claude-sonnet-4-6",
     max_tokens=4096,
     messages=[
         {
@@ -620,7 +629,7 @@ import fs from 'node:fs';
 const pdfData = fs.readFileSync('document.pdf').toString('base64');
 
 const message = await client.messages.create({
-  model: 'claude-opus-4-5-20251101',
+  model: 'claude-sonnet-4-6',
   max_tokens: 4096,
   messages: [
     {
@@ -692,7 +701,7 @@ The Messages API supports Claude models via Anthropic-type channels:
 
 | Model | Description |
 |-------|-------------|
-| `claude-opus-4-5-20251101` | Claude Opus 4.5 - most capable |
+| `claude-opus-5.5` | Claude Opus 5.5 - most capable |
 | `claude-sonnet-4-6` | Claude Sonnet 4.6 - balanced |
 | `claude-haiku-4.5` | Claude Haiku 4.5 - fast and efficient |
 

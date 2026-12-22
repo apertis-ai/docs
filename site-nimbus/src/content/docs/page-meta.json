@@ -65,8 +65,8 @@
     "readingMinutes": 5
   },
   "api:sdks/python-sdk/index": {
-    "updated": "2026-12-06T07:49:59Z",
-    "sourceSha256": "35c5f15f88b1596511a2d509677f9af2eb5bccd4e017bb84329572857bce304f",
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "c2a35f85c4d3b6f81310d9c0247f5dc69db45fca2771d9ab2075d5e7183796bb",
     "readingMinutes": 2
   },
   "api:sdks/python-sdk/async": {
@@ -80,8 +80,8 @@
     "readingMinutes": 3
   },
   "api:sdks/python-sdk/chat-completions": {
-    "updated": "2026-10-07T05:02:12Z",
-    "sourceSha256": "11804f8237d2989f7783f688aca6df8b2aeff708123fc1e7c6d51b10f1071005",
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "dba77ef75bcf2c9ae9045f111f4520cc63f080c2435cf01975ca50cb027796da",
     "readingMinutes": 2
   },
   "api:sdks/python-sdk/embeddings": {
@@ -90,13 +90,13 @@
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/messages-api": {
-    "updated": "2026-10-07T01:41:41Z",
-    "sourceSha256": "e51fa5fa1e270cc5280daf6bde89348bffba6c6ec82252339548f56ca4f6074d",
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "4fd855862cdd9d527589904fc70cf565d11d7c07a02849c7e80d693ae8f3057b",
     "readingMinutes": 3
   },
   "api:sdks/python-sdk/reasoning": {
-    "updated": "2026-10-07T01:41:41Z",
-    "sourceSha256": "d223b650c825634d99747247b100e1d9f2683ef6ad5172e882831e58f24bf84a",
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "69636fcc784b041dde5785c41fe3fa70e8172f7200c395361e7fccdf8d709dd9",
     "readingMinutes": 2
   },
   "api:sdks/python-sdk/rerank": {
@@ -110,13 +110,13 @@
     "readingMinutes": 3
   },
   "api:sdks/python-sdk/streaming": {
-    "updated": "2026-10-06T08:40:47Z",
-    "sourceSha256": "79ac69369717b014ee7c8ca3d5ff458659ecf7cfcb1416bc2f6fc4f0d952ad0e",
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "9e36172de9c77ee7aff81417db0594c0a5eeef52f2489b36603560372af892fd",
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/tool-calling": {
-    "updated": "2026-10-07T01:41:41Z",
-    "sourceSha256": "2f1120e98560438399121d4204ed967a89d747ae806b5db8fa3e9795f2adf9c8",
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "40c30b187f05f293529aec418e78034cc3569107cb61aebd4fbb60114d7ec192",
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/video": {
@@ -125,18 +125,18 @@
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/vision": {
-    "updated": "2026-10-06T08:40:47Z",
-    "sourceSha256": "defdaa09c6139fdbcd514cf80ce90418a23856460abac3e30a0cd01a8869873e",
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "c67e17e8839a8ab70cae61829200dfce3b0806c6a6d5dc8536f35b6365189e47",
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/web-search": {
-    "updated": "2026-10-06T08:09:16Z",
-    "sourceSha256": "3461e346e02cfa239e8d753897d51d87dadec73faf4fbd7aa5312e9cd3d72668",
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "148839b3e0a1c8833c8831efa77f0b51a46b196ab12769641c6197f088c48119",
     "readingMinutes": 2
   },
   "api:search/web-search": {
-    "updated": "2026-12-01T11:24:46Z",
-    "sourceSha256": "131420b54a3a67c9fccb1c81f4d5f29e28ae9f02de286257c0cb9b0029e1aeaa",
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "364a27c734630beca427f1c8ad6bcfcb2834c496e04a5b4767508f550b5fa842",
     "readingMinutes": 3
   },
   "api:text-generation/chat-completions": {
@@ -150,9 +150,9 @@
     "readingMinutes": 7
   },
   "api:text-generation/messages": {
-    "updated": "2026-12-17T13:59:46Z",
-    "sourceSha256": "a2c5646e4187af43bc0e2f7b490f8dde8f676efadd85f886686d3d7e9218f01b",
-    "readingMinutes": 5
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "575bb9ecdf7b359ee2f9fb907b32e4b1d3cea17068bd3b67fc0da8d86f28fff8",
+    "readingMinutes": 6
   },
   "api:text-generation/prompt-cache": {
     "updated": "2026-12-06T06:56:32Z",
@@ -310,8 +310,8 @@
     "readingMinutes": 3
   },
   "default:help/error-codes": {
-    "updated": "2026-12-17T13:48:03Z",
-    "sourceSha256": "3f6cc7f976e5c533295e6a635fb82e55d00c8cf2c57d198cf870f85181c291e7",
+    "updated": "2026-12-22T03:56:50Z",
+    "sourceSha256": "e7ad151bf91b96e14c88ffaaab1ee7f38214f2d255c08dbe3454b0b572fde594",
     "readingMinutes": 7
   },
   "default:help/faq": {

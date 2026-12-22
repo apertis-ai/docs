@@ -282,7 +282,7 @@ Tool calling is supported by:
 | Provider | Models |
 |----------|--------|
 | OpenAI | `gpt-5.5`, `gpt-5.4-mini`, `gpt-5.4-nano` |
-| Anthropic | `claude-sonnet-4-6`, `claude-opus-4-5-20251101`, `claude-haiku-4.5` |
+| Anthropic | `claude-sonnet-4-6`, `claude-opus-5.5`, `claude-haiku-4.5` |
 | Google | `gemini-3.1-pro-preview`, `gemini-2.5-flash` |
 | DeepSeek | `deepseek-v3.2` |
 
