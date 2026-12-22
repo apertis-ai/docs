@@ -1,7 +1,7 @@
 {
   "api:index": {
-    "updated": "2026-12-21T15:02:26Z",
-    "sourceSha256": "d594d1f1865812b766bedd0f68fba193fddf5c255c66a6e46d5db297962873c6",
+    "updated": "2026-12-22T17:35:02Z",
+    "sourceSha256": "b1a50e2b439cb491eeac3cd07486962d3cf4c33a6bcc44b7618f272789925fd6",
     "readingMinutes": 3
   },
   "api:audio-video/audio": {
@@ -10,9 +10,9 @@
     "readingMinutes": 6
   },
   "api:audio-video/video": {
-    "updated": "2026-10-06T08:19:21Z",
-    "sourceSha256": "1b46f5b735eefc198b93784c8c1ddb75ca99527768e4354a7cf70de625ea0bf5",
-    "readingMinutes": 1
+    "updated": "2026-12-22T17:40:42Z",
+    "sourceSha256": "fdeab4387b977bcdb1f4429ea14d3cdb5d5b255caa94bcb886e6b4dc4b93d353",
+    "readingMinutes": 4
   },
   "api:embeddings/embeddings-api": {
     "updated": "2026-10-06T06:59:11Z",
@@ -193,6 +193,11 @@
     "updated": "2026-12-21T18:25:47Z",
     "sourceSha256": "7ae1eed2e57ac27b667a341972b0ff81711b440c47f8599e1dca29cb3fa8fe34",
     "readingMinutes": 7
+  },
+  "api:decisions": {
+    "updated": "2026-12-22T17:35:02Z",
+    "sourceSha256": "4931cefd144eea224aced885397eea71972d5b8b9d2ef92a04cf355bb3ed41b7",
+    "readingMinutes": 2
   },
   "api:files": {
     "updated": "2026-12-21T15:05:50Z",

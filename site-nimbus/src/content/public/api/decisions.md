@@ -1,0 +1,138 @@
+# Decisions API
+
+Ask typed questions about a text or an image with POST /v1/decisions and get a probability, a label or a score back instead of prose.
+
+`POST /v1/decisions` asks a decision model one or more typed questions about a piece of state and returns typed answers: a probability, a label or a score. The answer has no prose to parse. Use it to route a ticket, gate an action or grade a case.
+
+These models do not chat. They answer on this endpoint only, not on Chat Completions, Responses or Messages.
+
+## Example
+
+```bash tab="cURL"
+curl https://api.apertis.ai/v1/decisions \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer <APERTIS_API_KEY>" \
+    -d '{
+        "model": "clef-2",
+        "state": "Ticket: my card was charged twice for order 1182 and I want one charge back.",
+        "questions": {
+            "duplicate_charge": {
+                "type": "noul",
+                "instructions": "Was the customer charged twice?"
+            },
+            "team": {
+                "type": "choice",
+                "instructions": "Which team should take this ticket?",
+                "criteria": {
+                    "billing": "Charges, refunds and invoices.",
+                    "technical": "Errors, latency and integration."
+                }
+            }
+        }
+    }'
+```
+
+```python tab="Python"
+import requests
+
+response = requests.post(
+    "https://api.apertis.ai/v1/decisions",
+    headers={"Authorization": "Bearer <APERTIS_API_KEY>"},
+    json={
+        "model": "clef-2",
+        "state": "Ticket: my card was charged twice for order 1182 and I want one charge back.",
+        "questions": {
+            "duplicate_charge": {
+                "type": "noul",
+                "instructions": "Was the customer charged twice?",
+            },
+            "team": {
+                "type": "choice",
+                "instructions": "Which team should take this ticket?",
+                "criteria": {
+                    "billing": "Charges, refunds and invoices.",
+                    "technical": "Errors, latency and integration.",
+                },
+            },
+        },
+    },
+)
+response.raise_for_status()
+print(response.json()["answers"]["team"]["choice"])
+```
+
+```javascript tab="JavaScript"
+const response = await fetch('https://api.apertis.ai/v1/decisions', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Bearer <APERTIS_API_KEY>',
+  },
+  body: JSON.stringify({
+    model: 'clef-2',
+    state: 'Ticket: my card was charged twice for order 1182 and I want one charge back.',
+    questions: {
+      duplicate_charge: {
+        type: 'noul',
+        instructions: 'Was the customer charged twice?',
+      },
+      team: {
+        type: 'choice',
+        instructions: 'Which team should take this ticket?',
+        criteria: {
+          billing: 'Charges, refunds and invoices.',
+          technical: 'Errors, latency and integration.',
+        },
+      },
+    },
+  }),
+});
+const { answers } = await response.json();
+console.log(answers.team.choice);
+```
+
+## Request
+
+| Field | Required | Description |
+|---|---|---|
+| `model` | yes | A decision model. See [Models](/models) for the current list. |
+| `questions` | yes | An object with one entry per question. You choose each key, and the answer comes back under the same key. |
+| `state` | unless `assets` is sent | What the questions are about: a string, an object, or an array of strings and content parts (`image_url`, `input_audio`, `video_url`). |
+| `assets` | no | An object of files, each `{"type": "image", "format": "png", "data_base64": "..."}`. Name a file by its key in `state` or in a question. |
+
+### Question types
+
+| `type` | Answer | `criteria` |
+|---|---|---|
+| `noul` | `noul`, the probability from 0 to 1 that the statement is true | optional |
+| `choice` | `choice`, one of your labels, with `probabilities` | an object, label to description |
+| `score` | `score`, a position on your scale, with `probabilities` | an array, lowest step first |
+
+Each model decides which types and which media it takes. A type it does not take is answered with HTTP 400.
+
+## Response
+
+```json
+{
+  "id": "dec_...",
+  "model": "clef-2",
+  "answers": {
+    "duplicate_charge": { "type": "noul", "noul": 0.98 },
+    "team": {
+      "type": "choice",
+      "choice": "billing",
+      "probabilities": { "billing": 0.99, "technical": 0.01 },
+      "confidence": 0.99
+    }
+  },
+  "usage": { "input_tokens": 128, "output_tokens": 0 }
+}
+```
+
+A probability is the model's own estimate. Set your thresholds on your own cases before you act on an answer without a person.
+
+## Billing and access
+
+- The charge is `usage.input_tokens` at the model's input price. Output is not charged.
+- The endpoint is pay as you go. A subscription key is refused with HTTP 403 and the code `decisions_requires_payg`.
+- An API key with restricted permissions needs the `decisions` permission.

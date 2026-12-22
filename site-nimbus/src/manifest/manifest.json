@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "2aa92ebd34c1eec4d3913ea38d9b55dc121d7abc",
-  "buildId": "2aa92ebd34c1eec4d3913ea38d9b55dc121d7abc.408237fa5aa5",
+  "sourceSha": "9a61f823cab07c4ff7e485a8bf30eb94fcab0ef0",
+  "buildId": "9a61f823cab07c4ff7e485a8bf30eb94fcab0ef0.aba7b26627b3",
   "documents": [
     {
       "id": "page:index",
@@ -33,9 +33,9 @@
       },
       "markdown": {
         "path": "/api/index.md",
-        "sha256": "8ac3f04f7cf8e1ed3cb2a66431b0424c9c7835dfd795c7c65b947ef120eca291"
+        "sha256": "fe01897a33b98be70984fbe2070b5b994993dfdd546ca04b622ee96717e858ae"
       },
-      "contentSha256": "8ac3f04f7cf8e1ed3cb2a66431b0424c9c7835dfd795c7c65b947ef120eca291"
+      "contentSha256": "fe01897a33b98be70984fbe2070b5b994993dfdd546ca04b622ee96717e858ae"
     },
     {
       "id": "api:audio-video/audio",
@@ -69,9 +69,9 @@
       },
       "markdown": {
         "path": "/api/audio-video/video.md",
-        "sha256": "212e8433d4a2fd3af039c093750b579215db3133a7c8f5c4619707f7f48da4db"
+        "sha256": "de10adc77a27b2ac134394b18e8b4aaf89c6651fe73bd3a06e9bb157ed855327"
       },
-      "contentSha256": "212e8433d4a2fd3af039c093750b579215db3133a7c8f5c4619707f7f48da4db"
+      "contentSha256": "de10adc77a27b2ac134394b18e8b4aaf89c6651fe73bd3a06e9bb157ed855327"
     },
     {
       "id": "api:embeddings/embeddings-api",
@@ -720,6 +720,24 @@
         "sha256": "57014dd327c4bfa2cf74dce0382cf005cfd1768d18707922971fd0cd3ec7b1f7"
       },
       "contentSha256": "57014dd327c4bfa2cf74dce0382cf005cfd1768d18707922971fd0cd3ec7b1f7"
+    },
+    {
+      "id": "api:decisions",
+      "sourcePath": "docs-api/decisions.md",
+      "servedPath": "/api/decisions/",
+      "canonicalUrl": "https://docs.apertis.ai/api/decisions",
+      "title": "Decisions API",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "markdown": {
+        "path": "/api/decisions.md",
+        "sha256": "8af7da1373cfbccc080ac643b9ea7d34f9c0f8a919f3a0f16421e46866bcfdd8"
+      },
+      "contentSha256": "8af7da1373cfbccc080ac643b9ea7d34f9c0f8a919f3a0f16421e46866bcfdd8"
     },
     {
       "id": "api:files",
