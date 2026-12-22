@@ -359,6 +359,8 @@ Failed to resolve 'api.apertis.ai'
 
 2. **Check for connection issues:**
    - Unstable network can interrupt streams
+   - A stream that sends no data for several minutes is ended, so your client does not wait forever
+   - A stream that ends with an error or without its final event is incomplete: send the request again
    - Consider retry logic for incomplete streams
 
 3. **Increase read timeout:**

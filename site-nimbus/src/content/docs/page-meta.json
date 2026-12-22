@@ -140,8 +140,8 @@
     "readingMinutes": 3
   },
   "api:text-generation/chat-completions": {
-    "updated": "2026-10-05T11:32:27Z",
-    "sourceSha256": "df016bee4d881061c4d0c095c767bed9fc18431973e66ac583fae577e071ef02",
+    "updated": "2026-12-22T10:36:24Z",
+    "sourceSha256": "47ed3165dffa7f94ebd0ac3fd1a5ab2b8e8cc90ef8877b67138b7dff9e30bc0c",
     "readingMinutes": 2
   },
   "api:text-generation/context-compression": {
@@ -330,8 +330,8 @@
     "readingMinutes": 4
   },
   "default:help/troubleshooting": {
-    "updated": "2026-12-02T10:30:23Z",
-    "sourceSha256": "e7330c24cb84148d6cf273a7a17dd1fbb8476d1f00fa736da0b3ac7b322ed7a9",
+    "updated": "2026-12-22T10:36:24Z",
+    "sourceSha256": "0575c7c3e2f27d6c5470be08dde640595af79fd0ba1032fe99c4d08c0fb666c7",
     "readingMinutes": 4
   },
   "default:installation/antigravity": {

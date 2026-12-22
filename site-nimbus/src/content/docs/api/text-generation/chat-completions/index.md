@@ -264,7 +264,7 @@ When the timeout is exceeded, the API returns **HTTP 408** with diagnostic heade
 <aside class="admonition admonition-tip">
 <p class="admonition-title">Streaming &amp; Thinking Models</p>
 
-For streaming requests, the timeout only applies to the initial connection phase. Once the first response chunk arrives, the timer is stopped and the stream can run as long as needed. This ensures thinking models (e.g., `claude-opus-4-6`) are not interrupted mid-generation.
+For streaming requests, the timeout only applies to the initial connection phase. Once the first response chunk arrives, the timer is stopped and the stream can run as long as needed, while it keeps sending data. This ensures thinking models (e.g., `claude-opus-4-6`) are not interrupted mid-generation. A stream that sends no data for several minutes is ended: treat a stream that ends with an error or without its final event as incomplete, and send the request again.
 
 </aside>
 
