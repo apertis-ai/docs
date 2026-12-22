@@ -244,6 +244,10 @@ test('m2: images resolve in dist, and no Docusaurus/MDX syntax survives into HTM
   for (const d of converted) {
     const html = read(`${d.servedPath.slice(1)}index.html`);
     for (const [, src] of article(html).matchAll(/<img[^>]+src="\/([^"]+)"/g)) assert.ok(files.includes(src), `${d.id}: ${src}`);
+    for (const [tag] of article(html).replace(/<h1\b[\s\S]*?<\/h1>/g, '').matchAll(/<img\b[^>]*src="\/assets\/images\/[^>]*>/g)) {
+      assert.match(tag, /loading="lazy"/, `${d.id}: ${tag}`);
+      assert.match(tag, /width="[1-9]\d*" height="[1-9]\d*"/, `${d.id}: ${tag}`);
+    }
     const md = read(d.markdown!.path.slice(1));
     const prose = md.replace(/^(?:> )?[ \t]*(`{3,}|~{3,})[\s\S]*?^(?:> )?[ \t]*\1[ \t]*$/gm, '').replace(/`[^`\n]+`/g, '');
     // Directives and JSX outside code (code may legitimately show `{{ ... }}` templates, as on continue).
