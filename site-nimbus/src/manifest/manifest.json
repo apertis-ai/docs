@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "227f15a5aadb73b71a91f538377035e528b6a6e7",
-  "buildId": "227f15a5aadb73b71a91f538377035e528b6a6e7.8517b4964d2e",
+  "sourceSha": "970e746882a7ca4c01a18555784af7a1e3ba3493",
+  "buildId": "970e746882a7ca4c01a18555784af7a1e3ba3493.408237fa5aa5",
   "documents": [
     {
       "id": "page:index",
@@ -267,9 +267,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/index.md",
-        "sha256": "7bfd9dfc49170e908121cfe56734ecd8a9c9d44a8bb48c90e4e28062dc87e15f"
+        "sha256": "3eddc00a32177886b912f725a72c84434c2eed43d71e8ae8a933a423fdb42619"
       },
-      "contentSha256": "7bfd9dfc49170e908121cfe56734ecd8a9c9d44a8bb48c90e4e28062dc87e15f"
+      "contentSha256": "3eddc00a32177886b912f725a72c84434c2eed43d71e8ae8a933a423fdb42619"
     },
     {
       "id": "api:sdks/python-sdk/async",
@@ -321,9 +321,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/chat-completions.md",
-        "sha256": "11804f8237d2989f7783f688aca6df8b2aeff708123fc1e7c6d51b10f1071005"
+        "sha256": "dba77ef75bcf2c9ae9045f111f4520cc63f080c2435cf01975ca50cb027796da"
       },
-      "contentSha256": "11804f8237d2989f7783f688aca6df8b2aeff708123fc1e7c6d51b10f1071005"
+      "contentSha256": "dba77ef75bcf2c9ae9045f111f4520cc63f080c2435cf01975ca50cb027796da"
     },
     {
       "id": "api:sdks/python-sdk/embeddings",
@@ -357,9 +357,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/messages-api.md",
-        "sha256": "e51fa5fa1e270cc5280daf6bde89348bffba6c6ec82252339548f56ca4f6074d"
+        "sha256": "4fd855862cdd9d527589904fc70cf565d11d7c07a02849c7e80d693ae8f3057b"
       },
-      "contentSha256": "e51fa5fa1e270cc5280daf6bde89348bffba6c6ec82252339548f56ca4f6074d"
+      "contentSha256": "4fd855862cdd9d527589904fc70cf565d11d7c07a02849c7e80d693ae8f3057b"
     },
     {
       "id": "api:sdks/python-sdk/reasoning",
@@ -375,9 +375,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/reasoning.md",
-        "sha256": "d223b650c825634d99747247b100e1d9f2683ef6ad5172e882831e58f24bf84a"
+        "sha256": "69636fcc784b041dde5785c41fe3fa70e8172f7200c395361e7fccdf8d709dd9"
       },
-      "contentSha256": "d223b650c825634d99747247b100e1d9f2683ef6ad5172e882831e58f24bf84a"
+      "contentSha256": "69636fcc784b041dde5785c41fe3fa70e8172f7200c395361e7fccdf8d709dd9"
     },
     {
       "id": "api:sdks/python-sdk/rerank",
@@ -429,9 +429,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/streaming.md",
-        "sha256": "79ac69369717b014ee7c8ca3d5ff458659ecf7cfcb1416bc2f6fc4f0d952ad0e"
+        "sha256": "9e36172de9c77ee7aff81417db0594c0a5eeef52f2489b36603560372af892fd"
       },
-      "contentSha256": "79ac69369717b014ee7c8ca3d5ff458659ecf7cfcb1416bc2f6fc4f0d952ad0e"
+      "contentSha256": "9e36172de9c77ee7aff81417db0594c0a5eeef52f2489b36603560372af892fd"
     },
     {
       "id": "api:sdks/python-sdk/tool-calling",
@@ -447,9 +447,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/tool-calling.md",
-        "sha256": "2f1120e98560438399121d4204ed967a89d747ae806b5db8fa3e9795f2adf9c8"
+        "sha256": "40c30b187f05f293529aec418e78034cc3569107cb61aebd4fbb60114d7ec192"
       },
-      "contentSha256": "2f1120e98560438399121d4204ed967a89d747ae806b5db8fa3e9795f2adf9c8"
+      "contentSha256": "40c30b187f05f293529aec418e78034cc3569107cb61aebd4fbb60114d7ec192"
     },
     {
       "id": "api:sdks/python-sdk/video",
@@ -483,9 +483,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/vision.md",
-        "sha256": "defdaa09c6139fdbcd514cf80ce90418a23856460abac3e30a0cd01a8869873e"
+        "sha256": "c67e17e8839a8ab70cae61829200dfce3b0806c6a6d5dc8536f35b6365189e47"
       },
-      "contentSha256": "defdaa09c6139fdbcd514cf80ce90418a23856460abac3e30a0cd01a8869873e"
+      "contentSha256": "c67e17e8839a8ab70cae61829200dfce3b0806c6a6d5dc8536f35b6365189e47"
     },
     {
       "id": "api:sdks/python-sdk/web-search",
@@ -501,9 +501,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/web-search.md",
-        "sha256": "3461e346e02cfa239e8d753897d51d87dadec73faf4fbd7aa5312e9cd3d72668"
+        "sha256": "148839b3e0a1c8833c8831efa77f0b51a46b196ab12769641c6197f088c48119"
       },
-      "contentSha256": "3461e346e02cfa239e8d753897d51d87dadec73faf4fbd7aa5312e9cd3d72668"
+      "contentSha256": "148839b3e0a1c8833c8831efa77f0b51a46b196ab12769641c6197f088c48119"
     },
     {
       "id": "api:search/web-search",
@@ -519,9 +519,9 @@
       },
       "markdown": {
         "path": "/api/search/web-search.md",
-        "sha256": "9f4f120b23db977787bfbf1e6f9d631b7e3dfce55233539500f6e274842dcf9d"
+        "sha256": "42d569fa493412d92bfadff14b2d30912e42c3cd5ec62c4203780d2fb685e472"
       },
-      "contentSha256": "9f4f120b23db977787bfbf1e6f9d631b7e3dfce55233539500f6e274842dcf9d"
+      "contentSha256": "42d569fa493412d92bfadff14b2d30912e42c3cd5ec62c4203780d2fb685e472"
     },
     {
       "id": "api:text-generation/chat-completions",
@@ -573,9 +573,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/messages.md",
-        "sha256": "d15115d8745f3c9a4bd0c87805152c71296b5fcbbe0b641118b6019043dc9250"
+        "sha256": "d197ce944755638e2a38e7c40c97e0fc9b858344b1bc220def5127c447d34815"
       },
-      "contentSha256": "d15115d8745f3c9a4bd0c87805152c71296b5fcbbe0b641118b6019043dc9250"
+      "contentSha256": "d197ce944755638e2a38e7c40c97e0fc9b858344b1bc220def5127c447d34815"
     },
     {
       "id": "api:text-generation/prompt-cache",
@@ -1149,9 +1149,9 @@
       },
       "markdown": {
         "path": "/help/error-codes.md",
-        "sha256": "816c0eb1897dbf68b6c03f70fa02e72966eff61f4dcc6b314f492a0886141699"
+        "sha256": "8b7efabce0aef399b421ee966f1cdc91f6eeadf3254ff9d3d7a56b8652673b7b"
       },
-      "contentSha256": "816c0eb1897dbf68b6c03f70fa02e72966eff61f4dcc6b314f492a0886141699"
+      "contentSha256": "8b7efabce0aef399b421ee966f1cdc91f6eeadf3254ff9d3d7a56b8652673b7b"
     },
     {
       "id": "default:help/faq",

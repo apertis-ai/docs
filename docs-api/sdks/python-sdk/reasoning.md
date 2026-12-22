@@ -279,7 +279,7 @@ if __name__ == "__main__":
 | Model | Description |
 |-------|-------------|
 | `claude-sonnet-4-6` | Extended thinking via `thinking` parameter |
-| `claude-opus-4-5-20251101` | Extended thinking via `thinking` parameter |
+| `claude-opus-4-6` | Extended thinking via `thinking` parameter |
 
 [View all models →](/api/utilities/models)
 

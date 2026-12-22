@@ -1,5 +1,5 @@
 {
-  "version": "91",
+  "version": "4",
   "models": [
     {
       "id": "gpt-6.3-astra",
@@ -2244,19 +2244,6 @@
         "kind": "token",
         "input": "$0.30",
         "output": "$1.20"
-      }
-    },
-    {
-      "id": "claude-opus-4-5-20251101",
-      "name": "Claude Opus 4.5",
-      "provider": "Anthropic",
-      "category": "chat",
-      "context": 200000,
-      "charge": "Pay As You Go",
-      "price": {
-        "kind": "token",
-        "input": "$5.00",
-        "output": "$25.00"
       }
     },
     {

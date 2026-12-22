@@ -17,6 +17,7 @@ import PageActions from '../components/shell/PageActions.tsx';
 import TocMobile from '../components/shell/TocMobile.tsx';
 import CodeTabs from '../components/CodeTabs.astro';
 import TryIt from '../components/try-it/TryIt.astro';
+import { lazyBodyImages } from '../lib/body-images.ts';
 import { markTryIt } from '../components/try-it/curl.ts';
 import { editUrl } from '../components/shell/edit-link.ts';
 import { buildNavigation, pageNavigation } from '../components/shell/navigation.ts';
@@ -65,7 +66,7 @@ const seo = {
   post: article ? { author: article.author, published: meta.updated, image: article.image, tags: article.tags } : undefined,
 };
 // Try it marks its cURL samples here, at build time; pages without one render no TryIt (and load none of it).
-const body = markTryIt(header.body);
+const body = markTryIt(await lazyBodyImages(header.body));
 const category = article ? article.category : nav?.trail[0];
 // The byline is the author's avatar and name, linking to their page (src/pages/blog), which carries their role.
 const author = article ? bylineParts(article.author) : null;

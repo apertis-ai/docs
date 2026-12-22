@@ -334,7 +334,7 @@ The Messages API supports all Claude models:
 
 | Model | Description |
 |-------|-------------|
-| `claude-opus-4-5-20251101` | Most capable, best for complex tasks |
+| `claude-opus-5.5` | Most capable, best for complex tasks |
 | `claude-sonnet-4-6` | Balanced performance and cost |
 | `claude-haiku-4.5` | Fastest, most cost-effective |
 
@@ -359,7 +359,7 @@ The Messages API supports all Claude models:
 | `metadata` | `dict` | Request metadata |
 | `compression` | `dict` | [Context compression](/api/text-generation/context-compression) settings |
 | `stream` | `bool` | Return an iterator of stream events (0.4.0 or later) |
-| `thinking` | `dict` | Extended thinking, for example `{"type": "enabled", "budget_tokens": 10000}` (0.4.0 or later) |
+| `thinking` | `dict` | Extended thinking: `{"type": "adaptive"}` on Claude Opus 4.6, Claude Sonnet 4.6 and later, `{"type": "enabled", "budget_tokens": 10000}` on earlier models (0.4.0 or later) |
 | `extra_body` | `dict` | Extra fields merged into the top level of the request (0.4.0 or later) |
 
 ### Response Object
