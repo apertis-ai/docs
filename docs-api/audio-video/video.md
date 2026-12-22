@@ -126,7 +126,7 @@ Download the file soon after the job completes. `expires_at` on the job, when pr
 
 - The price is per second of video. The whole price is held when the job starts and charged when the job completes.
 - A job that ends with no video is charged only what the model provider billed for it, and nothing when that is zero. When the provider never confirms, the held price is the charge.
-- A create call answered with HTTP 503 `video_submit_unconfirmed` is charged, because a video may have been made. It carries `x-should-retry: false`: do not retry it automatically.
+- A create call answered with HTTP 503 `video_submit_unconfirmed` or `video_record_failed` is charged, because a video may have been made. It carries `x-should-retry: false`: do not retry it automatically.
 - The endpoint is pay as you go. A subscription key is refused with HTTP 403 and the code `videos_requires_payg`.
 - An API key with restricted permissions needs the `videos` permission. If the held price used up the key's own limit, read the job with another key of the same account, or raise the limit.
 
