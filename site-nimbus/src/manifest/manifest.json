@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "970e746882a7ca4c01a18555784af7a1e3ba3493",
-  "buildId": "970e746882a7ca4c01a18555784af7a1e3ba3493.408237fa5aa5",
+  "sourceSha": "2aa92ebd34c1eec4d3913ea38d9b55dc121d7abc",
+  "buildId": "2aa92ebd34c1eec4d3913ea38d9b55dc121d7abc.408237fa5aa5",
   "documents": [
     {
       "id": "page:index",
@@ -537,9 +537,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/chat-completions.md",
-        "sha256": "1244a303e3eb45cc89cc86bb62a5b5880b809d853027ce4fa4ba1356f7fd3d2b"
+        "sha256": "a9853b4b7d6001456455c19c4d131069f506431627c8d2fe1b4a5c08297f15b7"
       },
-      "contentSha256": "1244a303e3eb45cc89cc86bb62a5b5880b809d853027ce4fa4ba1356f7fd3d2b"
+      "contentSha256": "a9853b4b7d6001456455c19c4d131069f506431627c8d2fe1b4a5c08297f15b7"
     },
     {
       "id": "api:text-generation/context-compression",
@@ -1221,9 +1221,9 @@
       },
       "markdown": {
         "path": "/help/troubleshooting.md",
-        "sha256": "656ba45b463e07581e708d92f6f69870030011ed9a4399b54b29a51e3ceb28ff"
+        "sha256": "5892ff1b23c1b0b8496da1d556d8204b0880495fc41c4d469b370198748f660f"
       },
-      "contentSha256": "656ba45b463e07581e708d92f6f69870030011ed9a4399b54b29a51e3ceb28ff"
+      "contentSha256": "5892ff1b23c1b0b8496da1d556d8204b0880495fc41c4d469b370198748f660f"
     },
     {
       "id": "default:installation/antigravity",
