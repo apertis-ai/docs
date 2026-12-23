@@ -100,7 +100,7 @@ console.log(answers.team.choice);
 | `model` | yes | A decision model. See [Models](/models/) for the current list. |
 | `questions` | yes | An object with one entry per question. You choose each key, and the answer comes back under the same key. |
 | `state` | yes | What the questions are about: a string, an object, or an array of strings and `image_url` parts. |
-| `assets` | no | Images named by key, each `{"type": "image", "format": "png", "data_base64": "..."}`. `jev-1.16` takes it. With the other models, send the image in `state`. |
+| `assets` | no | Images named by key, each `{"type": "image", "format": "png", "data_base64": "..."}`. Only `jev-1.16` takes it. |
 
 ### Question types
 
@@ -157,6 +157,7 @@ A probability is the model's own estimate. Set your thresholds on your own cases
 
 ## Billing and access
 
-- The charge is `usage.input_tokens` at the model's input price. Output is not charged.
+- The charge is `usage.input_tokens` at the model's input price. Input tokens read from a cache are charged at the model's cache read price. Output is not charged.
+- When you close the connection before the answer arrives, or the answer cannot be used, the request is charged for an estimate of its input tokens.
 - The endpoint is pay as you go. A subscription key is refused with HTTP 403 and the code `decisions_requires_payg`.
 - An API key with restricted permissions needs the `decisions` permission.

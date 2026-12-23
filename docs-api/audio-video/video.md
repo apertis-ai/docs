@@ -4,11 +4,11 @@ description: "Create a video from a prompt and an optional reference image with 
 
 # Video API
 
-A video takes minutes to make, so it is a job with three calls: start it, read it until it ends, download the file. The requests and answers have the shape the OpenAI SDKs use for videos, so those SDKs work with the Apertis base URL.
+A video takes longer to make than one request should wait: a 4-second clip took about 40 seconds in our tests, and a longer one takes more. So it is a job with three calls: start it, read it until it ends, download the file. The three calls have the shape the OpenAI SDKs use, so `videos.create`, `videos.retrieve` and `videos.download_content` work with the Apertis base URL. Listing, deleting, editing and extending videos are not available.
 
 | Call | What it does |
 |---|---|
-| `POST /v1/videos` | Starts a job and returns its `id` at once |
+| `POST /v1/videos` | Starts a job and returns its `id`. The call can take up to about two minutes. |
 | `GET /v1/videos/{id}` | Reads the job |
 | `GET /v1/videos/{id}/content` | Downloads the finished file |
 
@@ -89,11 +89,11 @@ Send JSON or a multipart form.
 
 | Field | Required | Description |
 |---|---|---|
-| `model` | yes | A video model. See [Models](/models/) for the current list. |
+| `model` | yes | `muse-video-2` |
 | `prompt` | yes | What the video shows |
 | `seconds` | no | A whole number. Default `4`. `muse-video-2` takes 4 to 30. |
 | `size` | no | Default `720x1280`. `muse-video-2` takes `1280x720`, `720x1280`, `720x720`, `960x720`, `720x960` and `1680x720`. |
-| `input_reference` | no | One reference image for the video to follow: `{"image_url": "https://..."}`, a `data:image/...;base64,` URL, or a JPEG, PNG or WebP file in a form, up to 20 MB |
+| `input_reference` | no | One JPEG, PNG or WebP image for the video to follow, up to 20 MB. In JSON it is `{"image_url": "..."}` with an `https://` URL or a base64 data URL. In a form it is the file. |
 
 Any other field is answered with HTTP 400 and its name, so a setting is never ignored without telling you.
 
@@ -110,7 +110,7 @@ A failed job carries an `error` with a `code` and a `message`:
 | `video_generation_cancelled` | The job was cancelled before it was finished. |
 | `video_generation_expired` | The job was not finished in time. |
 
-A job can be read only by the account, organization and workspace that started it. Any other key gets HTTP 404 `video_not_found`.
+A job can be read only by the account, organization and workspace that started it, for 30 days. After that, and for a key of anyone else, the answer is HTTP 404 `video_not_found`.
 
 ## Download the file
 
@@ -118,17 +118,18 @@ Download the file soon after the job completes. `expires_at` on the job, when pr
 
 | Status | `code` | Meaning |
 |---|---|---|
-| 409 | `video_not_ready` | The job is still running |
+| 409 | `video_not_ready` | The file cannot be downloaded yet. On a job that completed a while ago, it is no longer kept. |
 | 404 | `video_not_available` | The job failed, so there is no file |
 | 410 | `video_expired` | The file is no longer kept |
 
 ## Billing and access
 
 - The price is per second of video. The whole price is held when the job starts and charged when the job completes.
-- A job that ends with no video is charged only what the model provider billed for it, and nothing when that is zero. When the provider never confirms, the held price is the charge.
+- A job that fails is charged only for the work done before it failed, and nothing when that is zero. The rest of the held price is returned.
+- A job with no final status 24 hours after it started is charged the held price. So is a failed job whose cost cannot be confirmed for 24 hours.
 - A create call answered with HTTP 503 `video_submit_unconfirmed` or `video_record_failed` is charged, because a video may have been made. It carries `x-should-retry: false`: do not retry it automatically.
 - The endpoint is pay as you go. A subscription key is refused with HTTP 403 and the code `videos_requires_payg`.
-- An API key with restricted permissions needs the `videos` permission. If the held price used up the key's own limit, read the job with another key of the same account, or raise the limit.
+- An API key with restricted permissions needs the `videos` permission. If the held price used up the key's own limit, read the job with another key of the same account, organization and workspace, or raise the limit.
 
 ## Video understanding
 

@@ -17,7 +17,7 @@ const PAGE_SIZE = 100;
 
 export type Price =
   | { kind: 'free' }
-  | { kind: 'request'; price: string }
+  | { kind: 'request'; price: string; unit?: 'second' }
   | { kind: 'usage' }
   | { kind: 'token'; input: string | null; output: string | null };
 export interface CatalogModel { id: string; name: string; provider: string; category: string; context: number | null; charge: string; price: Price }
@@ -53,7 +53,7 @@ export function priceOf(row: Record<string, any>): Price {
   if (fold(row.category) === 'free' || fold(row.model_id || row.id).endsWith(':free') || fold(row.charge_type || row.charge) === 'free') return { kind: 'free' };
   const table = Array.isArray(row.price_table || row.priceTable) ? (row.price_table || row.priceTable) as Record<string, unknown>[] : [];
   const request = table.find((t) => clean(t?.spec) === 'default' && num(t?.price) > 0) ?? table.find((t) => num(t?.price) > 0);
-  if (charge === 'Pay Per Request' && request) return { kind: 'request', price: formatTokenPrice(num(request.price), '1K') };
+  if (charge === 'Pay Per Request' && request) return { kind: 'request', price: formatTokenPrice(num(request.price), '1K'), ...(/^per second\b/i.test(clean(request.spec)) ? { unit: 'second' as const } : {}) };
   const input = num(row.input_price), output = num(row.output_price);
   if (!(input > 0) && !(output > 0)) return { kind: 'usage' };
   return { kind: 'token', input: input > 0 ? formatTokenPrice(input) : null, output: output > 0 ? formatTokenPrice(output) : null };
@@ -118,7 +118,7 @@ const categoryLabel = (c: string) => c.charAt(0).toUpperCase() + c.slice(1);
 export function modelView(m: CatalogModel): View {
   const p = m.price;
   const [input, output] = p.kind === 'free' ? ['$0 / 1M', '$0 / 1M']
-    : p.kind === 'request' ? [`${p.price} / request`, '']
+    : p.kind === 'request' ? [`${p.price} / ${p.unit ?? 'request'}`, '']
       : p.kind === 'usage' ? ['Usage-based', '']
         : [p.input ? `${p.input} / 1M` : '—', p.output ? `${p.output} / 1M` : '—'];
   return {

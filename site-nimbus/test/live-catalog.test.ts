@@ -38,12 +38,14 @@ test('prices: the 1M-token unit, per request from the price table, free and usag
   assert.deepEqual(priceOf(row('tiny', { input_price: 0.000005, output_price: 0.0000015 })), { kind: 'token', input: '$0.005', output: '$0.0015' });
   assert.deepEqual(priceOf(row('img', { charge_type: 'Pay Per Request', input_price: 0, output_price: 0, price_table: [{ spec: 'Standard', price: 0 }, { spec: 'Default', price: 0.04 }] })), { kind: 'request', price: '$0.04' });
   assert.deepEqual(priceOf(row('veo', { charge_type: 'Pay Per Request', price_table: [{ spec: 'Original Ratio', price: 1.26 }, { spec: 'default', price: 5.6 }] })), { kind: 'request', price: '$5.60' });
+  assert.deepEqual(priceOf(row('clip', { charge_type: 'Pay Per Request', input_price: 0, output_price: 0, price_table: [{ spec: 'per second, 720p', price: 0.08 }] })), { kind: 'request', price: '$0.08', unit: 'second' });
   for (const free of [row('a:free'), row('b', { charge_type: 'free' }), row('c', { category: ' Free ' })]) assert.deepEqual(priceOf(free), { kind: 'free' });
   assert.deepEqual(priceOf(row('stt', { category: 'voice', input_price: 0, output_price: 0 })), { kind: 'usage' });
   assert.equal(formatTokenPrice(1.5, '1M'), '$1,500.00');
   const v = (p: object) => modelView({ id: 'a b', name: 'A', provider: 'P', category: 'voice', context: null, charge: 'Pay As You Go', price: p as never });
   assert.deepEqual([v({ kind: 'token', input: '$2.00', output: null }).input, v({ kind: 'token', input: '$2.00', output: null }).output], ['$2.00 / 1M', '—']);
   assert.deepEqual([v({ kind: 'request', price: '$0.04' }).input, v({ kind: 'usage' }).input, v({ kind: 'free' }).output], ['$0.04 / request', 'Usage-based', '$0 / 1M']);
+  assert.equal(v({ kind: 'request', price: '$0.08', unit: 'second' }).input, '$0.08 / second');
   assert.equal(v({ kind: 'free' }).href, 'https://apertis.ai/models/a%20b');
 });
 
