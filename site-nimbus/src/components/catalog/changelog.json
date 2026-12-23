@@ -1,5 +1,48 @@
 [
   {
+    "version": "2.2.157",
+    "date": "2026-12-23",
+    "title": "Models Added",
+    "description": "Add Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.2 Astra Pro, GPT-6.2 Sol Pro, Gemini Helium, Qwen4 Max, DeepSeek V4.1 Flash 1214, Mistral 5 Flash, Mistral 5 Nano, Muse Glimmer 1.5, Muse Glimmer 30B, Muse Ember 1.1, Muse Image 2, Step 5, Inkling 2 Small and SubQ Savant 1.5",
+    "category": "feature",
+    "items": [
+      "Claude Opus 5.6",
+      "Claude Sonnet 5.6",
+      "GPT-6.2 Astra Pro",
+      "GPT-6.2 Sol Pro",
+      "Gemini Helium",
+      "Qwen4 Max",
+      "DeepSeek V4.1 Flash 1214",
+      "Mistral 5 Flash",
+      "Mistral 5 Nano",
+      "Muse Glimmer 1.5",
+      "Muse Glimmer 30B",
+      "Muse Ember 1.1",
+      "Muse Image 2",
+      "Step 5",
+      "Inkling 2 Small",
+      "SubQ Savant 1.5"
+    ]
+  },
+  {
+    "version": "2.2.156",
+    "date": "2026-12-23",
+    "title": "Feature Added",
+    "description": "The usage CSV now carries token counts, Logs can be filtered by finish reason, and account security messages say what to do next.",
+    "category": "feature",
+    "items": []
+  },
+  {
+    "version": "2.2.155",
+    "date": "2026-12-22",
+    "title": "Models Deprecated",
+    "description": "1 Model Deprecated",
+    "category": "models",
+    "items": [
+      "claude-opus-4-5-20251101"
+    ]
+  },
+  {
     "version": "2.2.154",
     "date": "2026-12-09",
     "title": "Models Added",
@@ -1264,7 +1307,7 @@
     "version": "2.2.25",
     "date": "2026-03-12",
     "title": "Models Added",
-    "description": "Add OpenRouter and NVIDIA models",
+    "description": "Add NVIDIA Nemotron, Healer Alpha and Hunter Alpha",
     "category": "feature",
     "items": [
       "Nemotron 3 Super (Free)",
@@ -1467,7 +1510,7 @@
     "description": "Add Aurora Alpha, Qwen3 Max Thinking and Gemini Embedding 001",
     "category": "feature",
     "items": [
-      "Aurora Alpha by OpenRouter",
+      "Aurora Alpha",
       "Qwen3 Max Thinking by Qwen",
       "Gemini Embedding 001 by Google"
     ]
@@ -2102,7 +2145,7 @@
     "version": "2.0.15",
     "date": "2025-10-12",
     "title": "Models Deprecated",
-    "description": "Deprecate OpenRouter Models",
+    "description": "Deprecate Sonoma Sky Alpha and Sonoma Dusk Alpha",
     "category": "feature",
     "items": [
       "Sonoma Sky Alpha",

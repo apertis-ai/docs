@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "9a61f823cab07c4ff7e485a8bf30eb94fcab0ef0",
-  "buildId": "9a61f823cab07c4ff7e485a8bf30eb94fcab0ef0.aba7b26627b3",
+  "sourceSha": "1a4174d11521487eb3f7b4890bf33eda76a78d90",
+  "buildId": "1a4174d11521487eb3f7b4890bf33eda76a78d90.f5994e809d18",
   "documents": [
     {
       "id": "page:index",
@@ -33,9 +33,9 @@
       },
       "markdown": {
         "path": "/api/index.md",
-        "sha256": "fe01897a33b98be70984fbe2070b5b994993dfdd546ca04b622ee96717e858ae"
+        "sha256": "add1cac9e0acba7590732784f4b9af78faccacf715d68a267dcce3b4f478496a"
       },
-      "contentSha256": "fe01897a33b98be70984fbe2070b5b994993dfdd546ca04b622ee96717e858ae"
+      "contentSha256": "add1cac9e0acba7590732784f4b9af78faccacf715d68a267dcce3b4f478496a"
     },
     {
       "id": "api:audio-video/audio",
@@ -69,9 +69,9 @@
       },
       "markdown": {
         "path": "/api/audio-video/video.md",
-        "sha256": "de10adc77a27b2ac134394b18e8b4aaf89c6651fe73bd3a06e9bb157ed855327"
+        "sha256": "4f25beaee92f13624f64d162d120a6b421a44a4f3d49b87a46a31f939ba71d5e"
       },
-      "contentSha256": "de10adc77a27b2ac134394b18e8b4aaf89c6651fe73bd3a06e9bb157ed855327"
+      "contentSha256": "4f25beaee92f13624f64d162d120a6b421a44a4f3d49b87a46a31f939ba71d5e"
     },
     {
       "id": "api:embeddings/embeddings-api",
@@ -735,9 +735,9 @@
       },
       "markdown": {
         "path": "/api/decisions.md",
-        "sha256": "8af7da1373cfbccc080ac643b9ea7d34f9c0f8a919f3a0f16421e46866bcfdd8"
+        "sha256": "e1485d3b171f9088df0531d747cfb22749505c291d63a5ebaaff22c39a3b4353"
       },
-      "contentSha256": "8af7da1373cfbccc080ac643b9ea7d34f9c0f8a919f3a0f16421e46866bcfdd8"
+      "contentSha256": "e1485d3b171f9088df0531d747cfb22749505c291d63a5ebaaff22c39a3b4353"
     },
     {
       "id": "api:files",
@@ -789,9 +789,9 @@
       },
       "markdown": {
         "path": "/api/utilities/models.md",
-        "sha256": "bc7ce9c1e8d2b81376446f132c653e85f79462b20da60e085c78f9376bc4ec0b"
+        "sha256": "d79456ef289c2a091c2b07abbb0d41ac3e050d1475478887b39aae14bfd5101d"
       },
-      "contentSha256": "bc7ce9c1e8d2b81376446f132c653e85f79462b20da60e085c78f9376bc4ec0b"
+      "contentSha256": "d79456ef289c2a091c2b07abbb0d41ac3e050d1475478887b39aae14bfd5101d"
     },
     {
       "id": "api:utilities/recommend",

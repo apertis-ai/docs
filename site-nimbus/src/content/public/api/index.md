@@ -34,7 +34,7 @@ The gateway accepts text generation requests in three formats: Chat Completions,
 - [Vision](/api/vision/read-image) - Image understanding
 - [Image Generation](/api/vision/image-generation) - Create images with AI
 - [Audio](/api/audio-video/audio) - Speech-to-text and text-to-speech
-- [Video](/api/audio-video/video) - Create a video from a prompt or an image
+- [Video](/api/audio-video/video) - Create a video from a prompt and an optional reference image
 
 ### Utilities
 - [Billing Credits](/api/utilities/billing-credits) - Check remaining credits and subscription allowance
