@@ -38,13 +38,14 @@ The gateway accepts text generation requests in three formats: Chat Completions,
 - [Vision](/api/vision/read-image) - Image understanding
 - [Image Generation](/api/vision/image-generation) - Create images with AI
 - [Audio](/api/audio-video/audio) - Speech-to-text and text-to-speech
-- [Video](/api/audio-video/video) - Video generation (not currently available)
+- [Video](/api/audio-video/video) - Create a video from a prompt and an optional reference image
 
 ### Utilities
 - [Billing Credits](/api/utilities/billing-credits) - Check remaining credits and subscription allowance
 - [Model Performance](/api/utilities/model-performance) - Latency, time to first token and success ratio per model
 - [Request Lookup](/api/utilities/request-lookup) - Cost, tokens and timing of one request made with your key
 - [Files](/api/files) - Upload a file once and reuse its id in requests; limits and expiry
+- [Decisions](/api/decisions) - Typed answers to questions about a text or an image
 
 ### SDKs & Libraries
 - [Python SDK](/api/sdks/python-sdk) - Official Python client

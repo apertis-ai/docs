@@ -120,11 +120,11 @@ When using a subscription API key, the response includes additional fields to he
       "context_length": 1000000
     },
     {
-      "id": "gemini-2.5-flash-preview",
+      "id": "gemini-3-flash-preview",
       "object": "model",
       "created": 1626777600,
       "owned_by": "Google",
-      "root": "gemini-2.5-flash-preview",
+      "root": "gemini-3-flash-preview",
       "parent": null,
       "multiplier": 0,
       "tier": "free"
@@ -160,7 +160,7 @@ Returns details for a single model.
 ### HTTP Request
 
 ```bash tab="cURL"
-curl https://api.apertis.ai/v1/models/gemini-2.5-flash-preview \
+curl https://api.apertis.ai/v1/models/gemini-3-flash-preview \
     -H "Authorization: Bearer <APERTIS_API_KEY>"
 ```
 
@@ -172,7 +172,7 @@ client = OpenAI(
     base_url="https://api.apertis.ai/v1"
 )
 
-model = client.models.retrieve("gemini-2.5-flash-preview")
+model = client.models.retrieve("gemini-3-flash-preview")
 print(model.id, model.owned_by)
 ```
 
@@ -184,7 +184,7 @@ const client = new OpenAI({
   baseURL: 'https://api.apertis.ai/v1'
 });
 
-const model = await client.models.retrieve('gemini-2.5-flash-preview');
+const model = await client.models.retrieve('gemini-3-flash-preview');
 console.log(model.id, model.owned_by);
 ```
 

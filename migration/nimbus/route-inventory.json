@@ -150,6 +150,7 @@
           "/",
           "/api/audio-video/audio",
           "/api/audio-video/video",
+          "/api/decisions",
           "/api/files",
           "/api/sdks/ai-sdk-provider",
           "/api/sdks/langchain",
@@ -2825,6 +2826,63 @@
           "/billing/quota-management",
           "https://apertis.ai/models",
           "https://github.com/apertis-ai/docs/tree/main/docs-api/utilities/organization-usage-costs.md"
+        ],
+        "images": [],
+        "articleSha256": null
+      }
+    },
+    {
+      "path": "/api/decisions",
+      "kind": "doc",
+      "documentId": "api:decisions",
+      "sourcePath": "docs-api/decisions.md",
+      "sidebar": {
+        "sidebar": "apiSidebar",
+        "trail": [
+          "Utilities"
+        ],
+        "order": 47
+      },
+      "listed": true,
+      "disposition": "preserve",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "legacy": {
+        "search": false,
+        "rag": false
+      },
+      "poc": false,
+      "built": false,
+      "live": {
+        "requested": "/api/decisions",
+        "status": 308,
+        "location": "/api/decisions/",
+        "final": {
+          "path": "/api/decisions/",
+          "status": 200
+        },
+        "slashVariant": {
+          "path": "/api/decisions/",
+          "status": 200,
+          "location": null
+        },
+        "canonical": "https://docs.apertis.ai/api/decisions",
+        "title": "Decisions API | Apertis Documentation",
+        "headingIds": [
+          "example",
+          "request",
+          "question-types",
+          "response",
+          "billing-and-access"
+        ],
+        "links": [
+          "/",
+          "/models",
+          "https://github.com/apertis-ai/docs/tree/main/docs-api/decisions.md"
         ],
         "images": [],
         "articleSha256": null

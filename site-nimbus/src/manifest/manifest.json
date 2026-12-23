@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "2aa92ebd34c1eec4d3913ea38d9b55dc121d7abc",
-  "buildId": "2aa92ebd34c1eec4d3913ea38d9b55dc121d7abc.408237fa5aa5",
+  "sourceSha": "d95e6488bdb4d23dceeb6c1e8967e7a0cc522a03",
+  "buildId": "d95e6488bdb4d23dceeb6c1e8967e7a0cc522a03.1376f9b39bb3",
   "documents": [
     {
       "id": "page:index",
@@ -33,9 +33,9 @@
       },
       "markdown": {
         "path": "/api/index.md",
-        "sha256": "8ac3f04f7cf8e1ed3cb2a66431b0424c9c7835dfd795c7c65b947ef120eca291"
+        "sha256": "add1cac9e0acba7590732784f4b9af78faccacf715d68a267dcce3b4f478496a"
       },
-      "contentSha256": "8ac3f04f7cf8e1ed3cb2a66431b0424c9c7835dfd795c7c65b947ef120eca291"
+      "contentSha256": "add1cac9e0acba7590732784f4b9af78faccacf715d68a267dcce3b4f478496a"
     },
     {
       "id": "api:audio-video/audio",
@@ -69,9 +69,9 @@
       },
       "markdown": {
         "path": "/api/audio-video/video.md",
-        "sha256": "212e8433d4a2fd3af039c093750b579215db3133a7c8f5c4619707f7f48da4db"
+        "sha256": "dbc1c01b25b09b213be93f85c4dc546906321cc252c78c0b942e3403549fadb5"
       },
-      "contentSha256": "212e8433d4a2fd3af039c093750b579215db3133a7c8f5c4619707f7f48da4db"
+      "contentSha256": "dbc1c01b25b09b213be93f85c4dc546906321cc252c78c0b942e3403549fadb5"
     },
     {
       "id": "api:embeddings/embeddings-api",
@@ -722,6 +722,24 @@
       "contentSha256": "57014dd327c4bfa2cf74dce0382cf005cfd1768d18707922971fd0cd3ec7b1f7"
     },
     {
+      "id": "api:decisions",
+      "sourcePath": "docs-api/decisions.md",
+      "servedPath": "/api/decisions/",
+      "canonicalUrl": "https://docs.apertis.ai/api/decisions",
+      "title": "Decisions API",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "markdown": {
+        "path": "/api/decisions.md",
+        "sha256": "e1485d3b171f9088df0531d747cfb22749505c291d63a5ebaaff22c39a3b4353"
+      },
+      "contentSha256": "e1485d3b171f9088df0531d747cfb22749505c291d63a5ebaaff22c39a3b4353"
+    },
+    {
       "id": "api:files",
       "sourcePath": "docs-api/files.md",
       "servedPath": "/api/files/",
@@ -771,9 +789,9 @@
       },
       "markdown": {
         "path": "/api/utilities/models.md",
-        "sha256": "bc7ce9c1e8d2b81376446f132c653e85f79462b20da60e085c78f9376bc4ec0b"
+        "sha256": "d79456ef289c2a091c2b07abbb0d41ac3e050d1475478887b39aae14bfd5101d"
       },
-      "contentSha256": "bc7ce9c1e8d2b81376446f132c653e85f79462b20da60e085c78f9376bc4ec0b"
+      "contentSha256": "d79456ef289c2a091c2b07abbb0d41ac3e050d1475478887b39aae14bfd5101d"
     },
     {
       "id": "api:utilities/recommend",
