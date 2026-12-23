@@ -109,7 +109,7 @@
       "id": "jev-1.16",
       "name": "Jev 1.16",
       "provider": "TypeSafe",
-      "category": "chat",
+      "category": "decision",
       "context": 262144,
       "charge": "Pay As You Go",
       "price": {
@@ -122,7 +122,7 @@
       "id": "nemotron-3.5-decision-8b",
       "name": "Nemotron 3.5 Decision 8B",
       "provider": "NVIDIA",
-      "category": "chat",
+      "category": "decision",
       "context": 131072,
       "charge": "Pay As You Go",
       "price": {
@@ -147,7 +147,7 @@
       "id": "gemini-decision-2",
       "name": "Gemini Decision 2",
       "provider": "Google",
-      "category": "chat",
+      "category": "decision",
       "context": 262144,
       "charge": "Pay As You Go",
       "price": {
@@ -186,7 +186,7 @@
       "id": "clef-2",
       "name": "Clef 2",
       "provider": "Cloudflare",
-      "category": "chat",
+      "category": "decision",
       "context": 65536,
       "charge": "Pay As You Go",
       "price": {
