@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "d95e6488bdb4d23dceeb6c1e8967e7a0cc522a03",
-  "buildId": "d95e6488bdb4d23dceeb6c1e8967e7a0cc522a03.1376f9b39bb3",
+  "sourceSha": "85aaefcd05d47173c2d6cd3d2ced00e558e022e4",
+  "buildId": "85aaefcd05d47173c2d6cd3d2ced00e558e022e4.e59afc00d01b",
   "documents": [
     {
       "id": "page:index",
@@ -33,9 +33,9 @@
       },
       "markdown": {
         "path": "/api/index.md",
-        "sha256": "add1cac9e0acba7590732784f4b9af78faccacf715d68a267dcce3b4f478496a"
+        "sha256": "5fd0195f48cc4c439d71632e07d89fead22eb5fb808b6c0a2277e7175d7d5218"
       },
-      "contentSha256": "add1cac9e0acba7590732784f4b9af78faccacf715d68a267dcce3b4f478496a"
+      "contentSha256": "5fd0195f48cc4c439d71632e07d89fead22eb5fb808b6c0a2277e7175d7d5218"
     },
     {
       "id": "api:audio-video/audio",
@@ -51,9 +51,9 @@
       },
       "markdown": {
         "path": "/api/audio-video/audio.md",
-        "sha256": "b9dab619fc287c9be67846c7466a2343425b86968108a55745d0dfd8126e5e81"
+        "sha256": "d33a67ada6e87495e06618724682186504dd05866fcdb60e89d29c134c75d04c"
       },
-      "contentSha256": "b9dab619fc287c9be67846c7466a2343425b86968108a55745d0dfd8126e5e81"
+      "contentSha256": "d33a67ada6e87495e06618724682186504dd05866fcdb60e89d29c134c75d04c"
     },
     {
       "id": "api:audio-video/video",
@@ -159,9 +159,9 @@
       },
       "markdown": {
         "path": "/api/sdks/ai-sdk-provider.md",
-        "sha256": "4dbe1bc3a30deaed366c7f71cf48e1d7c3adeab824fe7834e73e2f990c7847e0"
+        "sha256": "c9cce28d4c2cff5ca921abbc908d06b53e343d2da555de7b76930fcd8176d048"
       },
-      "contentSha256": "4dbe1bc3a30deaed366c7f71cf48e1d7c3adeab824fe7834e73e2f990c7847e0"
+      "contentSha256": "c9cce28d4c2cff5ca921abbc908d06b53e343d2da555de7b76930fcd8176d048"
     },
     {
       "id": "api:sdks/cli",
@@ -195,9 +195,9 @@
       },
       "markdown": {
         "path": "/api/sdks/langchain.md",
-        "sha256": "d488fe17e9dfa3eba36d10dc2f140c4867f566c4b6a522ee36e0e468a42c97f8"
+        "sha256": "c1ca9d999dcdf509fd899cd63a8c1e7ec9baa9e6031f375cd2f035959e124822"
       },
-      "contentSha256": "d488fe17e9dfa3eba36d10dc2f140c4867f566c4b6a522ee36e0e468a42c97f8"
+      "contentSha256": "c1ca9d999dcdf509fd899cd63a8c1e7ec9baa9e6031f375cd2f035959e124822"
     },
     {
       "id": "api:sdks/litellm",
@@ -249,9 +249,9 @@
       },
       "markdown": {
         "path": "/api/sdks/mcp-server.md",
-        "sha256": "ec7478db83084006801aac5dffa0454e268c63804c5dd88ff07486c3041e5963"
+        "sha256": "c8e6615893c1144281932b84966c80b7b7c3c5f4fd503f56703452e96a6d2c03"
       },
-      "contentSha256": "ec7478db83084006801aac5dffa0454e268c63804c5dd88ff07486c3041e5963"
+      "contentSha256": "c8e6615893c1144281932b84966c80b7b7c3c5f4fd503f56703452e96a6d2c03"
     },
     {
       "id": "api:sdks/python-sdk/index",
@@ -267,9 +267,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/index.md",
-        "sha256": "3eddc00a32177886b912f725a72c84434c2eed43d71e8ae8a933a423fdb42619"
+        "sha256": "36e2687e28c629a129e4d5ae93d3be8a5a7d78dfa128a06f3386e336e2f28cc3"
       },
-      "contentSha256": "3eddc00a32177886b912f725a72c84434c2eed43d71e8ae8a933a423fdb42619"
+      "contentSha256": "36e2687e28c629a129e4d5ae93d3be8a5a7d78dfa128a06f3386e336e2f28cc3"
     },
     {
       "id": "api:sdks/python-sdk/async",
@@ -285,9 +285,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/async.md",
-        "sha256": "3e825a40237d0b9f17691e792c2fddbfb90c59ef3c08cdbc7af94770733ac028"
+        "sha256": "d09e6c40a9fef26be72a6fc5bb54a5523c750a84883cff0e0401adb125452671"
       },
-      "contentSha256": "3e825a40237d0b9f17691e792c2fddbfb90c59ef3c08cdbc7af94770733ac028"
+      "contentSha256": "d09e6c40a9fef26be72a6fc5bb54a5523c750a84883cff0e0401adb125452671"
     },
     {
       "id": "api:sdks/python-sdk/audio",
@@ -303,9 +303,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/audio.md",
-        "sha256": "5994da7b8bfaa1c460be9e7b1b5894682d64e40c23c219d4784d7bda446bcae2"
+        "sha256": "71ea7ccd8a3812dd722047bb20486dbd8fe7df5695615fb766a35fc0e0f1f3dc"
       },
-      "contentSha256": "5994da7b8bfaa1c460be9e7b1b5894682d64e40c23c219d4784d7bda446bcae2"
+      "contentSha256": "71ea7ccd8a3812dd722047bb20486dbd8fe7df5695615fb766a35fc0e0f1f3dc"
     },
     {
       "id": "api:sdks/python-sdk/chat-completions",
@@ -321,9 +321,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/chat-completions.md",
-        "sha256": "dba77ef75bcf2c9ae9045f111f4520cc63f080c2435cf01975ca50cb027796da"
+        "sha256": "01b3825291a6f1329dbb88a0e46aa129cc7c318c0738a84cbde6401d566a861e"
       },
-      "contentSha256": "dba77ef75bcf2c9ae9045f111f4520cc63f080c2435cf01975ca50cb027796da"
+      "contentSha256": "01b3825291a6f1329dbb88a0e46aa129cc7c318c0738a84cbde6401d566a861e"
     },
     {
       "id": "api:sdks/python-sdk/embeddings",
@@ -375,9 +375,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/reasoning.md",
-        "sha256": "69636fcc784b041dde5785c41fe3fa70e8172f7200c395361e7fccdf8d709dd9"
+        "sha256": "18dc924abb21a1f08a4c91ff5fa9050911fb9ae05665f3085bb68390bf727716"
       },
-      "contentSha256": "69636fcc784b041dde5785c41fe3fa70e8172f7200c395361e7fccdf8d709dd9"
+      "contentSha256": "18dc924abb21a1f08a4c91ff5fa9050911fb9ae05665f3085bb68390bf727716"
     },
     {
       "id": "api:sdks/python-sdk/rerank",
@@ -411,9 +411,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/responses-api.md",
-        "sha256": "c3281daff465d7dbf10f524051e7ed51bf91cf2be647ce0523f7f0af1af2bcb5"
+        "sha256": "0747f0145442f6698f35226c5367ccac14f5f9245c2d9ff9c66bf6b66ff6a530"
       },
-      "contentSha256": "c3281daff465d7dbf10f524051e7ed51bf91cf2be647ce0523f7f0af1af2bcb5"
+      "contentSha256": "0747f0145442f6698f35226c5367ccac14f5f9245c2d9ff9c66bf6b66ff6a530"
     },
     {
       "id": "api:sdks/python-sdk/streaming",
@@ -429,9 +429,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/streaming.md",
-        "sha256": "9e36172de9c77ee7aff81417db0594c0a5eeef52f2489b36603560372af892fd"
+        "sha256": "f3e08ae7d177232bf047cd52e008f624005626408e3b1bd8db0209d633a08c63"
       },
-      "contentSha256": "9e36172de9c77ee7aff81417db0594c0a5eeef52f2489b36603560372af892fd"
+      "contentSha256": "f3e08ae7d177232bf047cd52e008f624005626408e3b1bd8db0209d633a08c63"
     },
     {
       "id": "api:sdks/python-sdk/tool-calling",
@@ -447,9 +447,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/tool-calling.md",
-        "sha256": "40c30b187f05f293529aec418e78034cc3569107cb61aebd4fbb60114d7ec192"
+        "sha256": "88071f8a8bd629c13fc95d52dc565942543202bbf7493ef54e2871d6e93bab8a"
       },
-      "contentSha256": "40c30b187f05f293529aec418e78034cc3569107cb61aebd4fbb60114d7ec192"
+      "contentSha256": "88071f8a8bd629c13fc95d52dc565942543202bbf7493ef54e2871d6e93bab8a"
     },
     {
       "id": "api:sdks/python-sdk/video",
@@ -465,9 +465,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/video.md",
-        "sha256": "83afd447f45cb6bb216b937dcb85902a29d6d96eebd2bc04cb36b8ac6d843cea"
+        "sha256": "260d99fc77174b6b261f71b26a6395b295839813da45b8fd98bba0ece64aeed0"
       },
-      "contentSha256": "83afd447f45cb6bb216b937dcb85902a29d6d96eebd2bc04cb36b8ac6d843cea"
+      "contentSha256": "260d99fc77174b6b261f71b26a6395b295839813da45b8fd98bba0ece64aeed0"
     },
     {
       "id": "api:sdks/python-sdk/vision",
@@ -483,9 +483,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/vision.md",
-        "sha256": "c67e17e8839a8ab70cae61829200dfce3b0806c6a6d5dc8536f35b6365189e47"
+        "sha256": "8cdebc8a05e755d319462f625e9dc247b4165ec8199a828df83f680ee1c1a423"
       },
-      "contentSha256": "c67e17e8839a8ab70cae61829200dfce3b0806c6a6d5dc8536f35b6365189e47"
+      "contentSha256": "8cdebc8a05e755d319462f625e9dc247b4165ec8199a828df83f680ee1c1a423"
     },
     {
       "id": "api:sdks/python-sdk/web-search",
@@ -501,9 +501,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/web-search.md",
-        "sha256": "148839b3e0a1c8833c8831efa77f0b51a46b196ab12769641c6197f088c48119"
+        "sha256": "263e1f7898b168454a31adb1536a842a9f4598df7fc40ced25f6bd1f403b4eab"
       },
-      "contentSha256": "148839b3e0a1c8833c8831efa77f0b51a46b196ab12769641c6197f088c48119"
+      "contentSha256": "263e1f7898b168454a31adb1536a842a9f4598df7fc40ced25f6bd1f403b4eab"
     },
     {
       "id": "api:search/web-search",
@@ -519,9 +519,9 @@
       },
       "markdown": {
         "path": "/api/search/web-search.md",
-        "sha256": "42d569fa493412d92bfadff14b2d30912e42c3cd5ec62c4203780d2fb685e472"
+        "sha256": "f63d0067003afb8c5655b7809a5dec08aa7d1a51570e6eda3539000cfcb3d031"
       },
-      "contentSha256": "42d569fa493412d92bfadff14b2d30912e42c3cd5ec62c4203780d2fb685e472"
+      "contentSha256": "f63d0067003afb8c5655b7809a5dec08aa7d1a51570e6eda3539000cfcb3d031"
     },
     {
       "id": "api:text-generation/chat-completions",
@@ -555,9 +555,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/context-compression.md",
-        "sha256": "1a19a747accb1bc127235d54093c4902d2f34db7e99581313af93fa1710c16f7"
+        "sha256": "a5988a4bbcd7a483ca9f480c38db667e002c66dc32927e686c87aabb309e4d0e"
       },
-      "contentSha256": "1a19a747accb1bc127235d54093c4902d2f34db7e99581313af93fa1710c16f7"
+      "contentSha256": "a5988a4bbcd7a483ca9f480c38db667e002c66dc32927e686c87aabb309e4d0e"
     },
     {
       "id": "api:text-generation/messages",
@@ -573,9 +573,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/messages.md",
-        "sha256": "d197ce944755638e2a38e7c40c97e0fc9b858344b1bc220def5127c447d34815"
+        "sha256": "fa1f9b4b7a6613a751842874e3fe3e6579847bf681253cc14cf15acf2e4b8634"
       },
-      "contentSha256": "d197ce944755638e2a38e7c40c97e0fc9b858344b1bc220def5127c447d34815"
+      "contentSha256": "fa1f9b4b7a6613a751842874e3fe3e6579847bf681253cc14cf15acf2e4b8634"
     },
     {
       "id": "api:text-generation/prompt-cache",
@@ -609,9 +609,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/responses.md",
-        "sha256": "c85d087c26b7cffa45d556f657d48a0461d356cb15c224741c350659ff9c8ecc"
+        "sha256": "eb0ceec4e06ec0be9a27b7985c6d40e333d594451e22049854756abdbef793a3"
       },
-      "contentSha256": "c85d087c26b7cffa45d556f657d48a0461d356cb15c224741c350659ff9c8ecc"
+      "contentSha256": "eb0ceec4e06ec0be9a27b7985c6d40e333d594451e22049854756abdbef793a3"
     },
     {
       "id": "api:text-generation/streaming",
@@ -717,9 +717,9 @@
       },
       "markdown": {
         "path": "/api/utilities/organization-usage-costs.md",
-        "sha256": "57014dd327c4bfa2cf74dce0382cf005cfd1768d18707922971fd0cd3ec7b1f7"
+        "sha256": "8614332521723a7792bb92b33be4e6d3c6f118cd66e6b56ddfb0cd9f16ff327d"
       },
-      "contentSha256": "57014dd327c4bfa2cf74dce0382cf005cfd1768d18707922971fd0cd3ec7b1f7"
+      "contentSha256": "8614332521723a7792bb92b33be4e6d3c6f118cd66e6b56ddfb0cd9f16ff327d"
     },
     {
       "id": "api:decisions",
@@ -771,9 +771,9 @@
       },
       "markdown": {
         "path": "/api/utilities/fallback-models.md",
-        "sha256": "6a7ef8e273a83cbc55f011899d88e3c07818cc8a90da2a99e247731e88106551"
+        "sha256": "36e9f1f44edb0da50fd0fce55ae5c521a36b8f5c2a80620d453d9d432801fea2"
       },
-      "contentSha256": "6a7ef8e273a83cbc55f011899d88e3c07818cc8a90da2a99e247731e88106551"
+      "contentSha256": "36e9f1f44edb0da50fd0fce55ae5c521a36b8f5c2a80620d453d9d432801fea2"
     },
     {
       "id": "api:utilities/models",
@@ -807,9 +807,9 @@
       },
       "markdown": {
         "path": "/api/utilities/recommend.md",
-        "sha256": "c97b4d8ce7d75652acdf5102395b6a570060bd1ebc822848b00b6a1512ea19c3"
+        "sha256": "a32c96e4a8be74ef629e75874a0c1dbf6b75c1ae3f6d3ac66df3ed3fb47dee9d"
       },
-      "contentSha256": "c97b4d8ce7d75652acdf5102395b6a570060bd1ebc822848b00b6a1512ea19c3"
+      "contentSha256": "a32c96e4a8be74ef629e75874a0c1dbf6b75c1ae3f6d3ac66df3ed3fb47dee9d"
     },
     {
       "id": "api:vision/dalle",

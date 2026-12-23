@@ -727,29 +727,13 @@ These models natively support the Responses API format on upstream providers:
 
 | Model Series | Examples |
 |-------------|----------|
-| **o1 Series** | `o1-pro` |
-| **o3 Series** | `o3-mini-high`, `o3-deep-research` |
-| **o4 Series** | `o4-mini-high`, `o4-mini-deep-research` |
-| **GPT-5 Series** | `gpt-5.1`, `gpt-5.2`, `gpt-5.5`, `gpt-5-*` |
-| **Codex Models** | `gpt-5-codex`, `gpt-5-codex-*` |
+| **GPT-5 Series** | `gpt-5.1`, `gpt-5.2`, `gpt-5.4`, `gpt-5.5` |
+| **GPT-6 Series** | `gpt-6-sol`, `gpt-6.3-astra` |
+| **Codex Models** | `gpt-5.3-codex` |
 
 ### Responses-Only Models
 
-Some advanced models **only** support the `/v1/responses` endpoint and cannot be used with `/v1/chat/completions` or `/v1/messages`:
-
-| Model | Description |
-|-------|-------------|
-| `gpt-5-pro` | GPT-5 Pro variant |
-| `gpt-5-codex-*` | GPT-5 Codex variants |
-| `o1-pro` | O1 Pro |
-| `codex-mini` | Codex Mini |
-
-<aside class="admonition admonition-warning">
-<p class="admonition-title">Responses-Only Models</p>
-
-When using responses-only models, you must use the `/v1/responses` endpoint. Requests to `/v1/chat/completions` or `/v1/messages` will return an error for these models.
-
-</aside>
+Some models **only** support the `/v1/responses` endpoint. For those, a request to `/v1/chat/completions` or `/v1/messages` returns an error, so send it to `/v1/responses` instead. The model's page on [apertis.ai/models](https://apertis.ai/models) shows the endpoint to use.
 
 ### All Other Models
 

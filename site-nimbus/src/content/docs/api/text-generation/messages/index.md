@@ -710,7 +710,7 @@ The Messages API supports Claude models via Anthropic-type channels:
 
 Claude models are routed to Anthropic-type channels. Non-Claude models are also accepted on this endpoint: the request is converted to the Chat Completions format and the response is converted back.
 
-Note: Some advanced OpenAI models (like `gpt-5-pro`, `o1-pro`, `gpt-5-codex-*`) only support the [Responses API](/api/text-generation/responses) and cannot be used with this endpoint.
+Note: Some OpenAI models only support the [Responses API](/api/text-generation/responses) and cannot be used with this endpoint.
 
 </aside>
 

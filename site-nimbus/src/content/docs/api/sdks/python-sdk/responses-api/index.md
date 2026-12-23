@@ -321,7 +321,7 @@ def main():
     client = OpenAI(api_key=os.environ["APERTIS_API_KEY"], base_url="https://api.apertis.ai/v1")
 
     response = client.responses.create(
-        model="o4-mini-high",
+        model="gpt-5.4-mini",
         input=[
             {"role": "user", "content": "Explain distributed systems"},
             {"role": "assistant", "content": "Distributed systems are..."},
@@ -349,7 +349,7 @@ The Responses API supports:
 
 | Provider | Models |
 |----------|--------|
-| OpenAI | `gpt-5.5`, `gpt-5.4-mini`, `o4-mini-high`, `o3-mini-high` |
+| OpenAI | `gpt-5.5`, `gpt-5.4-mini` |
 | Others | Models with Responses API compatibility |
 
 [View all models →](/api/utilities/models)

@@ -123,7 +123,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="o4-mini-high",
+    model="gpt-5.5",
     input=[
         {"role": "user", "content": "Explain distributed systems"},
         {"role": "assistant", "content": "Distributed systems are..."},
@@ -149,7 +149,7 @@ curl https://api.apertis.ai/v1/responses \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "o4-mini-high",
+    "model": "gpt-5.5",
     "input": [
       {"role": "user", "content": "Hello!"}
     ],
@@ -214,7 +214,7 @@ curl https://api.apertis.ai/v1/responses \
   -H "X-Context-Compression: aggressive" \
   -H "X-Compression-Model: gpt-5.4-mini" \
   -d '{
-    "model": "o4-mini-high",
+    "model": "gpt-5.5",
     "input": [{"role": "user", "content": "Hello!"}]
   }'
 ```
@@ -258,7 +258,7 @@ When `model` is set to `"auto"` (default), Apertis automatically selects a cost-
 
 - **Claude models** → `claude-haiku-4.5` (low-cost Claude targets → `gpt-4.1-mini`)
 - **Gemini models** → `gemini-3-flash-preview` (Gemini flash targets → `gpt-4.1-mini`)
-- **All other models** (OpenAI, etc.) → `gpt-4.1-mini` (`gpt-4.1-mini` and `gpt-4o-mini` targets → `claude-haiku-4.5`)
+- **All other models** (OpenAI, etc.) → `gpt-4.1-mini` (a `gpt-4.1-mini` target → `claude-haiku-4.5`)
 
 The auto-selection avoids using the same model for both compression and the target request (e.g., if you call `claude-haiku-4.5`, compression falls back to `gpt-4.1-mini` instead).
 
