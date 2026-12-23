@@ -72,7 +72,7 @@ You can also pre-configure fallback models in your API Token settings, which wil
 - **Type**: Array of strings
 - **Description**: List of fallback models in priority order
 - **Limit**: Maximum 5 fallback models
-- **Example**: `["gpt-5.4-mini", "claude-haiku-4.5", "gemini-2.5-flash"]`
+- **Example**: `["gpt-5.4-mini", "claude-haiku-4.5", "gemini-3-flash-preview"]`
 
 ### `fallback_timeout`
 - **Type**: Integer

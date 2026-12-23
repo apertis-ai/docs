@@ -79,11 +79,11 @@ Access models from multiple providers through a single API:
 
 | Provider | Example Models |
 |----------|----------------|
-| OpenAI | `gpt-5.5`, `gpt-5.4-mini`, `o4-mini-high`, `o3-mini-high` |
+| OpenAI | `gpt-5.5`, `gpt-5.4-mini` |
 | Anthropic | `claude-sonnet-4-6`, `claude-opus-5.5`, `claude-haiku-4.5` |
-| Google | `gemini-3.1-pro-preview`, `gemini-2.5-flash`, `gemini-2.0-flash-001` |
-| DeepSeek | `deepseek-v3.2`, `deepseek-r1` |
-| xAI | `grok-4.3`, `grok-4-fast` |
+| Google | `gemini-3.1-pro-preview`, `gemini-3-flash-preview` |
+| DeepSeek | `deepseek-v3.2`, `deepseek-r1-0528` |
+| xAI | `grok-4.7`, `grok-4.3` |
 | Current catalog | [View models available to your key](/api/utilities/models) |
 
 ## Feature Documentation

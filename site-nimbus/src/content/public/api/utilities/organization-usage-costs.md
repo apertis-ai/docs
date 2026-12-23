@@ -123,7 +123,7 @@ curl "https://api.apertis.ai/v1/organization/usage/completions?start_time=179003
           "user_id": null,
           "api_key_id": "key_34",
           "api_key_name": "ci",
-          "model": "claude-sonnet-4-5",
+          "model": "claude-sonnet-4-6",
           "batch": null,
           "charge_basis": "configured_price"
         }

@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.2.158",
+    "date": "2026-12-23",
+    "title": "Models Added",
+    "description": "Add Clef 2, Gemini Decision 2, Nemotron 3.5 Decision 8B, Jev 1.16 and Muse Video 2",
+    "category": "feature",
+    "items": [
+      "Clef 2",
+      "Gemini Decision 2",
+      "Nemotron 3.5 Decision 8B",
+      "Jev 1.16",
+      "Muse Video 2"
+    ]
+  },
+  {
     "version": "2.2.157",
     "date": "2026-12-23",
     "title": "Models Added",

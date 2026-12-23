@@ -1,15 +1,15 @@
 # Audio API
 
-The Audio API enables speech-to-text transcription, audio translation, text-to-speech synthesis, and audio-input chat completions. This reference covers all audio-related endpoints.
+The Audio API enables speech-to-text transcription, text-to-speech synthesis, and audio-input chat completions. This reference covers all audio-related endpoints.
 
 ## Overview
 
 | Endpoint | Description |
 |----------|-------------|
 | `/v1/audio/transcriptions` | Convert audio to text |
-| `/v1/audio/translations` | Translate audio to English text |
+| `/v1/audio/translations` | Not currently available, see [Audio Translation](#audio-translation) |
 | `/v1/audio/speech` | Convert text to audio |
-| `/v1/chat/completions` | Reason over audio input (`gpt-4o-audio-preview`) |
+| `/v1/chat/completions` | Reason over audio input (`perceptron-mk1.5`) |
 
 :::info PAYG token required
 
@@ -43,7 +43,7 @@ Content-Type: multipart/form-data
 | `model` | string | Yes | Transcription model — see [Supported Transcription Models](#supported-transcription-models) |
 | `language` | string | No | Language code (ISO 639-1) |
 | `prompt` | string | No | Context or spelling hints |
-| `response_format` | string | No | `json`, `text`, `srt`, `vtt`, `verbose_json` (whisper-* only) — `gpt-4o-(mini-)transcribe` always returns `json` |
+| `response_format` | string | No | `json` (default) or `verbose_json`, which adds timed segments and works with `whisper-1`, `nova-3` and `gemini-3.5-transcribe`. `text`, `srt` and `vtt` return HTTP 400 `unsupported_audio_parameter` |
 | `temperature` | number | No | Sampling temperature (0-1, default 0) |
 
 #### Supported Transcription Models
@@ -51,10 +51,13 @@ Content-Type: multipart/form-data
 | Model | Best for | Notes |
 |-------|----------|-------|
 | `whisper-1` | General-purpose, multilingual | OpenAI's reliable baseline |
-| `whisper-large-v3` | Higher accuracy than whisper-1 | |
-| `whisper-large-v3-turbo` | Fastest, lowest cost in the whisper family | |
 | `gpt-4o-mini-transcribe` | Cheap GPT-4o-grade transcription | Returns `json` only |
 | `gpt-4o-transcribe` | Highest accuracy, especially Chinese / noisy audio | Returns `json` only — **recommended default for CJK content** |
+| `gpt-transcribe` | OpenAI transcription billed by audio length | Returns `json` only |
+| `nova-3` | Transcription with timed segments | Supports `verbose_json` |
+| `gemini-3.5-transcribe` | Transcription with timed segments | Supports `verbose_json` |
+
+The [Models page](https://apertis.ai/models) lists every transcription model on sale with its price.
 
 ### Supported Audio Formats
 
@@ -172,69 +175,44 @@ transcript = client.audio.transcriptions.create(
 
 ### Example: SRT Subtitles
 
-Generate subtitle files:
+Ask for `verbose_json` and write the timed segments as a subtitle file:
 
 ```python
+def srt_time(seconds):
+    ms = round(seconds * 1000)
+    return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+
 transcript = client.audio.transcriptions.create(
     model="whisper-1",
     file=audio_file,
-    response_format="srt"
+    response_format="verbose_json"
 )
 
-# Save as .srt file
 with open("subtitles.srt", "w") as f:
-    f.write(transcript)
+    for number, segment in enumerate(transcript.segments, start=1):
+        f.write(f"{number}\n{srt_time(segment.start)} --> {srt_time(segment.end)}\n{segment.text.strip()}\n\n")
 ```
 
 ## Audio Translation
 
-Translate audio from any language to English text.
+:::caution Not currently available
+`POST /v1/audio/translations` is not available on `api.apertis.ai`; requests return HTTP 501 `audio_translations_not_supported` (checked 2026-12-23).
+:::
 
-### Endpoint
+To get English text from audio in another language, transcribe it and send the text to a chat model:
 
-```
-POST /v1/audio/translations
-```
-
-### Request
-
-**Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `file` | file | Yes | Audio file (max 25 MB) |
-| `model` | string | Yes | `whisper-1`, `whisper-large-v3`, or `whisper-large-v3-turbo` (translation is whisper-only) |
-| `prompt` | string | No | Context hints |
-| `response_format` | string | No | Output format |
-| `temperature` | number | No | Sampling temperature |
-
-### Example
-
-**Python:**
 ```python
-audio_file = open("french_audio.mp3", "rb")
-translation = client.audio.translations.create(
-    model="whisper-1",
-    file=audio_file
+transcript = client.audio.transcriptions.create(
+    model="gpt-4o-transcribe",
+    file=open("french_audio.mp3", "rb")
 )
 
-print(translation.text)  # English translation
-```
+translation = client.chat.completions.create(
+    model="gpt-5.4-mini",
+    messages=[{"role": "user", "content": f"Translate into English:\n\n{transcript.text}"}]
+)
 
-**cURL:**
-```bash
-curl https://api.apertis.ai/v1/audio/translations \
-  -H "Authorization: Bearer sk-your-api-key" \
-  -F file="@french_audio.mp3" \
-  -F model="whisper-1"
-```
-
-### Response
-
-```json
-{
-  "text": "Hello, how are you today?"
-}
+print(translation.choices[0].message.content)
 ```
 
 ## Text to Speech (TTS)
@@ -262,50 +240,46 @@ Content-Type: application/json
 | `model` | string | Yes | TTS model — see [Supported TTS Models](#supported-tts-models) |
 | `input` | string | Yes | Text to convert (max 4096 chars) |
 | `voice` | string | Yes | Voice to use |
-| `response_format` | string | No | `mp3`, `opus`, `aac`, `flac`, `wav`, `pcm` |
-| `speed` | number | No | Speed (0.25-4.0, default 1.0) |
-| `instructions` | string | No | Tone / accent / pacing prompt — only honoured by `gpt-4o-mini-tts-2025-12-15` |
+| `response_format` | string | No | `mp3` or `pcm` (default: 24 kHz, 16-bit, mono, no file header). Set `mp3` to get a playable file |
+| `speed` | number | No | Speed (0.5-2.0, default 1.0) |
+
+`instructions` is not supported and returns HTTP 400 `unsupported_audio_parameter`.
 
 #### Supported TTS Models
 
-| Model | Best for | Notes |
-|-------|----------|-------|
-| `gpt-4o-mini-tts-2025-12-15` | Steerable voice (instruction-following) | Use the `instructions` field to set tone, accent, pacing |
-| `gemini-3.1-flash-tts-preview` | Multilingual TTS | Voices: `Aoede`, `Charon`, `Fenrir`, `Kore`, `Puck` |
+| Model | Best for | Voices |
+|-------|----------|--------|
+| `speech-2.8-hd` | Narration, highest quality | `alloy`, `echo`, `fable`, `onyx`, `nova`, `shimmer` |
+| `speech-2.8-turbo` | Lower price and latency | `alloy`, `echo`, `fable`, `onyx`, `nova`, `shimmer` |
+| `s2.1-pro` | Multilingual speech | `alloy` |
+| `qwen-audio-3.0-tts-plus` | Chinese and English speech | `longanlingxin` |
+| `qwen-audio-3.0-tts-flash` | Chinese and English speech, lower price | `loongjohn` |
+| `aura-2` | English speech for voice agents | `aura-2-thalia-en` |
 
-### Available Voices
-
-| Voice | Description |
-|-------|-------------|
-| `alloy` | Neutral, balanced |
-| `echo` | Warm, conversational |
-| `fable` | Expressive, storytelling |
-| `onyx` | Deep, authoritative |
-| `nova` | Energetic, youthful |
-| `shimmer` | Clear, pleasant |
-
-These voices apply to `gpt-4o-mini-tts-2025-12-15`. `gemini-3.1-flash-tts-preview` accepts only `Aoede`, `Charon`, `Fenrir`, `Kore` and `Puck`; any other voice returns HTTP 400 `voice_not_supported`.
+A voice belongs to its model: a request with a voice that the model does not have fails. The [Models page](https://apertis.ai/models) lists every speech model on sale, and each model's page has a working sample.
 
 ### Example: Basic TTS
 
 **Python:**
 ```python
 response = client.audio.speech.create(
-    model="gpt-4o-mini-tts-2025-12-15",
+    model="speech-2.8-hd",
     voice="alloy",
-    input="Hello! Welcome to Apertis API documentation."
+    input="Hello! Welcome to Apertis API documentation.",
+    response_format="mp3"
 )
 
 # Save to file
-response.stream_to_file("output.mp3")
+response.write_to_file("output.mp3")
 ```
 
 **Node.js:**
 ```javascript
 const response = await client.audio.speech.create({
-  model: 'gpt-4o-mini-tts-2025-12-15',
+  model: 'speech-2.8-hd',
   voice: 'alloy',
-  input: 'Hello! Welcome to Apertis API documentation.'
+  input: 'Hello! Welcome to Apertis API documentation.',
+  response_format: 'mp3'
 });
 
 const buffer = Buffer.from(await response.arrayBuffer());
@@ -318,26 +292,37 @@ curl https://api.apertis.ai/v1/audio/speech \
   -H "Authorization: Bearer sk-your-api-key" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-4o-mini-tts-2025-12-15",
+    "model": "speech-2.8-hd",
     "voice": "alloy",
-    "input": "Hello! Welcome to Apertis API documentation."
+    "input": "Hello! Welcome to Apertis API documentation.",
+    "response_format": "mp3"
   }' \
   --output output.mp3
 ```
 
 ### Response
 
-Binary audio data in the requested format. Default is `mp3`.
+Binary audio data in the requested format. Without `response_format` the body is raw `pcm`, which most players cannot open.
 
-### Example: High-Quality Audio
+### Example: Raw PCM
+
+For low-latency playback, or to write your own container:
 
 ```python
+import wave
+
 response = client.audio.speech.create(
-    model="gpt-4o-mini-tts-2025-12-15",
+    model="speech-2.8-hd",
     voice="nova",
-    input="This is lossless audio.",
-    response_format="flac"  # Lossless format
+    input="This is uncompressed audio.",
+    response_format="pcm"
 )
+
+with wave.open("output.wav", "wb") as f:
+    f.setnchannels(1)
+    f.setsampwidth(2)
+    f.setframerate(24000)
+    f.writeframes(response.content)
 ```
 
 ### Example: Adjusting Speed
@@ -345,17 +330,19 @@ response = client.audio.speech.create(
 ```python
 # Slower speech
 response = client.audio.speech.create(
-    model="gpt-4o-mini-tts-2025-12-15",
+    model="speech-2.8-hd",
     voice="onyx",
     input="Speaking slowly and clearly.",
+    response_format="mp3",
     speed=0.75
 )
 
 # Faster speech
 response = client.audio.speech.create(
-    model="gpt-4o-mini-tts-2025-12-15",
+    model="speech-2.8-hd",
     voice="echo",
     input="Speaking quickly!",
+    response_format="mp3",
     speed=1.5
 )
 ```
@@ -366,9 +353,10 @@ For real-time audio streaming:
 
 ```python
 with client.audio.speech.with_streaming_response.create(
-    model="gpt-4o-mini-tts-2025-12-15",
+    model="speech-2.8-hd",
     voice="alloy",
-    input="Streaming audio in real-time..."
+    input="Streaming audio in real-time...",
+    response_format="pcm"
 ) as response:
     for chunk in response.iter_bytes():
         # Process audio chunks as they arrive
@@ -377,7 +365,7 @@ with client.audio.speech.with_streaming_response.create(
 
 ## Audio in Chat Completions
 
-`gpt-4o-audio-preview` accepts audio input (and optionally produces audio output) through the standard `/v1/chat/completions` endpoint. This unlocks voice-agent use cases where the model reasons over the audio directly rather than passing through a transcription step.
+`perceptron-mk1.5` accepts audio input through the standard `/v1/chat/completions` endpoint and answers in text. The model reasons over the audio directly rather than passing through a transcription step.
 
 ### Endpoint
 
@@ -387,11 +375,10 @@ POST /v1/chat/completions
 
 ### Request
 
-Use the standard chat completions schema with three additional fields:
+Use the standard chat completions schema, with two requirements:
 
-- `modalities` — array of output modalities, e.g. `["text", "audio"]`
-- `audio` — output audio config: `{"voice": "alloy", "format": "wav"}`
-- A user message whose `content` array includes an `input_audio` block with `{data: <base64>, format: <"wav"|"mp3">}`
+- A user message whose `content` array includes an `input_audio` block with `{data: <base64>, format: "wav"}`
+- `max_tokens`, a positive number. Without it the request returns HTTP 400 `audio_output_unbounded`
 
 ### Example
 
@@ -406,9 +393,8 @@ with open("question.wav", "rb") as f:
     audio_b64 = base64.b64encode(f.read()).decode()
 
 response = client.chat.completions.create(
-    model="gpt-4o-audio-preview",
-    modalities=["text", "audio"],
-    audio={"voice": "alloy", "format": "wav"},
+    model="perceptron-mk1.5",
+    max_tokens=1000,
     messages=[
         {
             "role": "user",
@@ -421,7 +407,6 @@ response = client.chat.completions.create(
 )
 
 print(response.choices[0].message.content)
-# Spoken reply (base64-encoded wav) is on response.choices[0].message.audio
 ```
 
 **cURL:**
@@ -431,9 +416,8 @@ curl https://api.apertis.ai/v1/chat/completions \
   -H "Authorization: Bearer sk-your-payg-api-key" \
   -H "Content-Type: application/json" \
   -d "{
-    \"model\": \"gpt-4o-audio-preview\",
-    \"modalities\": [\"text\", \"audio\"],
-    \"audio\": {\"voice\": \"alloy\", \"format\": \"wav\"},
+    \"model\": \"perceptron-mk1.5\",
+    \"max_tokens\": 1000,
     \"messages\": [{
       \"role\": \"user\",
       \"content\": [
@@ -447,8 +431,9 @@ curl https://api.apertis.ai/v1/chat/completions \
 ### Notes
 
 - Subscription tokens are blocked at the gateway with HTTP 403 / `audio_requires_payg`. Use a PAYG token.
-- Streaming (`stream: true`) is not yet supported for audio output — request a non-streaming response.
-- Other adaptors that route through OpenAI-format channels inherit the same content-block shape.
+- Streaming (`stream: true`) works with audio input.
+- Audio output from chat (`modalities: ["text", "audio"]`) is not available. To speak the answer, send its text to [`/v1/audio/speech`](#text-to-speech-tts).
+- Other chat models return HTTP 400 for an `input_audio` block. Transcribe the audio first and send them the text.
 
 ## Supported Languages
 

@@ -90,11 +90,11 @@ Prefer `recommend_model` when the task fits one of the 5 canonical types — it 
 You:   What model should I use for coding right now?
 Agent: [calls recommend_model(task="coding", budget="medium")]
        → Apertis recommends claude-sonnet-4-6
-         Input: $2.40/1M, Output: $12.00/1M
+         Input: $3.00/1M, Output: $15.00/1M
          Why: Best coding ability per dollar. 200K context.
          Alternatives:
-         - deepseek-v3 ($0.30/1M) — 3x cheaper, good for simpler coding
-         - claude-opus-4-6 ($4.00/1M) — most capable, higher cost
+         - claude-opus-4-6 ($5.00/1M) — most capable, higher cost
+         - deepseek-v3.2 ($0.15/1M) — lowest cost, good for simpler coding
 ```
 
 Use the returned `model` value directly in subsequent API calls.

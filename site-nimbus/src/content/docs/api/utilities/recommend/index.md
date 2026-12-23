@@ -52,19 +52,19 @@ curl "https://api.apertis.ai/v1/recommend?task=coding&budget=medium" \
   "model": "claude-sonnet-4-6",
   "task": "coding",
   "budget": "medium",
-  "input_price_per_1m": 2.40,
-  "output_price_per_1m": 12.00,
+  "input_price_per_1m": 3,
+  "output_price_per_1m": 15,
   "reason": "Best coding ability per dollar. 200K context.",
   "alternatives": [
     {
-      "model": "deepseek-v3",
-      "input_price_per_1m": 0.30,
-      "note": "3x cheaper, good for simpler coding tasks"
+      "model": "claude-opus-4-6",
+      "input_price_per_1m": 5,
+      "note": "most capable, higher cost"
     },
     {
-      "model": "gpt-5.5",
-      "input_price_per_1m": 4.00,
-      "note": "stronger general reasoning, higher cost"
+      "model": "deepseek-v3.2",
+      "input_price_per_1m": 0.15,
+      "note": "lowest cost, good for simpler coding tasks"
     }
   ]
 }

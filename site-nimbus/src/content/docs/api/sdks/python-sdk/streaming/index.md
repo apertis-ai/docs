@@ -197,9 +197,9 @@ All chat models support streaming:
 |----------|--------|
 | OpenAI | `gpt-5.5`, `gpt-5.4-mini`, `gpt-5.4-nano` |
 | Anthropic | `claude-sonnet-4-6`, `claude-opus-5.5`, `claude-haiku-4.5` |
-| Google | `gemini-3.1-pro-preview`, `gemini-2.5-flash` |
+| Google | `gemini-3.1-pro-preview`, `gemini-3-flash-preview` |
 | DeepSeek | `deepseek-v3.2` |
-| xAI | `grok-4.3`, `grok-4-fast` |
+| xAI | `grok-4.7`, `grok-4.3` |
 
 [View all models →](/api/utilities/models)
 

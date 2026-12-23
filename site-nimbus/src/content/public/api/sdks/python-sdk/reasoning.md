@@ -73,7 +73,7 @@ def main():
     client = Apertis()
 
     response = client.chat.completions.create(
-        model="deepseek-r1",
+        model="deepseek-r1-0528",
         messages=[
             {"role": "user", "content": "Prove that the square root of 2 is irrational."}
         ]
@@ -147,7 +147,7 @@ def mystery(arr):
 '''
 
     response = client.chat.completions.create(
-        model="o4-mini-high",
+        model="gpt-5.4-mini",
         messages=[
             {
                 "role": "user",
@@ -241,7 +241,7 @@ def main():
     client = Apertis()
 
     stream = client.chat.completions.create(
-        model="deepseek-r1",
+        model="deepseek-r1-0528",
         messages=[
             {"role": "user", "content": "What is 25% of 80? Walk through your thinking."}
         ],
@@ -265,14 +265,13 @@ if __name__ == "__main__":
 | Model | Description |
 |-------|-------------|
 | `gpt-5.5` | Full reasoning capabilities |
-| `o4-mini-high` | Faster, more cost-effective |
-| `o3-mini-high` | Compact reasoning model |
+| `gpt-5.4-mini` | Faster, more cost-effective |
 
 ### DeepSeek Reasoning Models
 
 | Model | Description |
 |-------|-------------|
-| `deepseek-r1` | Chain-of-thought reasoning |
+| `deepseek-r1-0528` | Chain-of-thought reasoning |
 
 ### Claude Extended Thinking
 

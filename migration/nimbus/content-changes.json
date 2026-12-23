@@ -35,10 +35,10 @@
       "links": { "added": ["/models"] }
     },
     "api:audio-video/audio": {
-      "commit": "c36d372",
-      "decision": "https://github.com/apertis-ai/docs/issues/4 (retired model IDs and gateway request contract audit, operator 2026-10-06)",
+      "commit": "4593541",
+      "decision": "https://github.com/apertis-ai/docs/issues/4 (retired model IDs and gateway request contract audit, operator 2026-10-06) ; also https://github.com/theQuert/stima-api/issues/14796 (samples name models on sale; the audio pages say what the routes do)",
       "links": {},
-      "headings": { "removed": ["available-models"] }
+      "headings": { "removed": ["available-models", "available-voices", "response-2", "example-high-quality-audio", "endpoint-3", "request-3", "example-1"] }
     },
     "api:audio-video/video": {
       "commit": "e487619",
@@ -63,10 +63,10 @@
       "headings": { "removed": ["http-request", "authentication", "parameters", "required-parameters", "example-usage", "python", "javascript", "rag-pipeline-example", "response-format", "response-fields", "results-object", "supported-models", "error-responses", "use-cases", "best-practices", "related-topics"] }
     },
     "api:sdks/python-sdk/audio": {
-      "commit": "c36d372",
-      "decision": "https://github.com/apertis-ai/docs/issues/4 (retired model IDs and gateway request contract audit, operator 2026-10-06)",
-      "links": {},
-      "headings": { "removed": ["high-quality-text-to-speech"] }
+      "commit": "4593541",
+      "decision": "https://github.com/apertis-ai/docs/issues/4 (retired model IDs and gateway request contract audit, operator 2026-10-06) ; also https://github.com/theQuert/stima-api/issues/14796 (samples name models on sale; the audio pages say what the routes do)",
+      "links": { "added": ["/api/audio-video/audio#audio-translation", "/api/audio-video/audio#supported-tts-models"] },
+      "headings": { "removed": ["high-quality-text-to-speech", "transcriptiontranslation", "available-voices"] }
     },
     "api:sdks/python-sdk/rerank": {
       "commit": "e487619",

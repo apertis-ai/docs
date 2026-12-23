@@ -1,6 +1,6 @@
 # Audio
 
-Process audio input and generate audio output, enabling voice-based applications, transcription, and text-to-speech.
+Transcribe audio, generate speech from text, and send audio to a chat model.
 
 ## Prerequisites
 
@@ -62,20 +62,26 @@ if __name__ == "__main__":
 
 ## Translation (Audio to English)
 
+`client.audio.translations.create()` exists, but the endpoint is [not currently available](/api/audio-video/audio#audio-translation). Transcribe the audio, then ask a chat model for the English text:
+
 ```python
 from apertis import Apertis
 
 def main():
     client = Apertis()
 
-    # Translate non-English audio to English text
     with open("spanish_audio.mp3", "rb") as audio_file:
-        response = client.audio.translations.create(
-            model="whisper-1",
+        transcript = client.audio.transcriptions.create(
+            model="gpt-4o-transcribe",
             file=audio_file
         )
 
-    print(f"English translation: {response.text}")
+    response = client.chat.completions.create(
+        model="gpt-5.4-mini",
+        messages=[{"role": "user", "content": f"Translate into English:\n\n{transcript.text}"}]
+    )
+
+    print(f"English translation: {response.choices[0].message.content}")
 
 if __name__ == "__main__":
     main()
@@ -90,9 +96,10 @@ def main():
     client = Apertis()
 
     response = client.audio.speech.create(
-        model="gpt-4o-mini-tts-2025-12-15",
+        model="speech-2.8-hd",
         voice="alloy",
-        input="Hello! Welcome to Apertis AI. How can I help you today?"
+        input="Hello! Welcome to Apertis AI. How can I help you today?",
+        response_format="mp3"
     )
 
     response.write_to_file("output.mp3")
@@ -112,16 +119,16 @@ def main():
     client = Apertis()
 
     response = client.audio.speech.create(
-        model="gpt-4o-mini-tts-2025-12-15",
+        model="speech-2.8-hd",
         voice="nova",            # Different voice
         input="This is text-to-speech audio with a different voice.",
-        response_format="opus",  # Opus format for better quality
-        speed=1.0                # Normal speed (0.25 to 4.0)
+        response_format="mp3",   # "mp3" or "pcm"; without it the audio is raw PCM
+        speed=1.25               # 0.5 to 2.0, normal is 1.0
     )
 
-    response.write_to_file("output.opus")
+    response.write_to_file("output_nova.mp3")
 
-    print("Audio saved to output.opus")
+    print("Audio saved to output_nova.mp3")
 
 if __name__ == "__main__":
     main()
@@ -139,9 +146,10 @@ def main():
     client = OpenAI(api_key=os.environ["APERTIS_API_KEY"], base_url="https://api.apertis.ai/v1")
 
     with client.audio.speech.with_streaming_response.create(
-        model="gpt-4o-mini-tts-2025-12-15",
+        model="speech-2.8-hd",
         voice="shimmer",
         input="This audio is being streamed as it's generated.",
+        response_format="mp3",
     ) as response:
         response.stream_to_file("streamed_output.mp3")
 
@@ -161,11 +169,12 @@ def main():
     client = Apertis()
 
     # Read and encode audio file
-    with open("question.mp3", "rb") as f:
+    with open("question.wav", "rb") as f:
         audio_data = base64.standard_b64encode(f.read()).decode("utf-8")
 
     response = client.chat.completions.create(
-        model="gpt-4o-audio-preview",
+        model="perceptron-mk1.5",
+        max_tokens=1000,  # required with audio input
         messages=[
             {
                 "role": "user",
@@ -175,7 +184,7 @@ def main():
                         "type": "input_audio",
                         "input_audio": {
                             "data": audio_data,
-                            "format": "mp3"
+                            "format": "wav"
                         }
                     }
                 ]
@@ -225,31 +234,23 @@ if __name__ == "__main__":
 
 ## Supported Models
 
-### Transcription/Translation
+### Transcription
 
 | Model | Description |
 |-------|-------------|
-| `whisper-1` | OpenAI Whisper for speech recognition |
+| `whisper-1` | OpenAI Whisper for speech recognition, with timed segments |
+| `gpt-4o-transcribe` | Highest accuracy, especially Chinese and noisy audio |
+| `gpt-4o-mini-transcribe` | Lower-cost transcription |
 
 ### Text to Speech
 
 | Model | Description |
 |-------|-------------|
-| `gpt-4o-mini-tts-2025-12-15` | Steerable voice; accepts `instructions` for tone and pacing |
-| `gemini-3.1-flash-tts-preview` | Multilingual TTS |
+| `speech-2.8-hd` | Highest quality; voices `alloy`, `echo`, `fable`, `onyx`, `nova`, `shimmer` |
+| `speech-2.8-turbo` | Lower price and latency; the same voices |
+| `qwen-audio-3.0-tts-plus` | Chinese and English; voice `longanlingxin` |
 
-### Available Voices
-
-| Voice | Description |
-|-------|-------------|
-| `alloy` | Neutral, balanced |
-| `echo` | Warm, conversational |
-| `fable` | Expressive, narrative |
-| `onyx` | Deep, authoritative |
-| `nova` | Friendly, upbeat |
-| `shimmer` | Clear, professional |
-
-These voices apply to `gpt-4o-mini-tts-2025-12-15`. `gemini-3.1-flash-tts-preview` accepts only `Aoede`, `Charon`, `Fenrir`, `Kore` and `Puck`; any other voice returns HTTP 400 `voice_not_supported`.
+The [Audio API](/api/audio-video/audio#supported-tts-models) page lists the voices of the other speech models.
 
 ## API Reference
 
@@ -261,7 +262,7 @@ These voices apply to `gpt-4o-mini-tts-2025-12-15`. `gemini-3.1-flash-tts-previe
 | `model` | `str` | Model identifier (required) |
 | `language` | `str` | ISO language code |
 | `prompt` | `str` | Context hint for transcription |
-| `response_format` | `str` | `"json"`, `"text"`, `"verbose_json"`, `"srt"`, `"vtt"`. The text formats return a `str` |
+| `response_format` | `str` | `"json"` (default) or `"verbose_json"` with `whisper-1` |
 | `temperature` | `float` | Sampling temperature |
 | `timestamp_granularities` | `list` | `["word"]` and/or `["segment"]`, with `verbose_json` |
 
@@ -274,9 +275,8 @@ These voices apply to `gpt-4o-mini-tts-2025-12-15`. `gemini-3.1-flash-tts-previe
 | `model` | `str` | TTS model (required) |
 | `voice` | `str` | Voice selection (required) |
 | `input` | `str` | Text to convert (required) |
-| `response_format` | `str` | `"mp3"`, `"opus"`, `"aac"`, `"flac"` |
-| `speed` | `float` | Speed multiplier (0.25 to 4.0) |
-| `instructions` | `str` | Tone and pacing instructions, for models that accept them |
+| `response_format` | `str` | `"mp3"` or `"pcm"` (default: raw 24 kHz PCM) |
+| `speed` | `float` | Speed multiplier (0.5 to 2.0) |
 
 `speech.create()` returns an object with `.content` (the audio bytes) and `.write_to_file(path)`.
 
