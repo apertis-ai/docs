@@ -122,7 +122,7 @@ Download the file soon after the job completes. `expires_at` on the job, when pr
 
 ## Billing and access
 
-- The price is per second of video. The whole price is held when the job starts and charged when the job completes.
+- The price is per second of video, and the [model catalog](/models) shows it. The whole price is held when the job starts and charged when the job completes.
 - A job that fails is charged only for the work done before it failed, and nothing when that is zero. The rest of the held price is returned.
 - A job with no final status 24 hours after it started is charged the held price. So is a failed job whose cost cannot be confirmed for 24 hours.
 - A create call answered with HTTP 503 `video_submit_unconfirmed` or `video_record_failed` is charged, because a video may have been made. It carries `x-should-retry: false`: do not retry it automatically.

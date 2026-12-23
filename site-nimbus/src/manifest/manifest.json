@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "1a4174d11521487eb3f7b4890bf33eda76a78d90",
-  "buildId": "1a4174d11521487eb3f7b4890bf33eda76a78d90.f5994e809d18",
+  "sourceSha": "d95e6488bdb4d23dceeb6c1e8967e7a0cc522a03",
+  "buildId": "d95e6488bdb4d23dceeb6c1e8967e7a0cc522a03.f5994e809d18",
   "documents": [
     {
       "id": "page:index",
@@ -69,9 +69,9 @@
       },
       "markdown": {
         "path": "/api/audio-video/video.md",
-        "sha256": "4f25beaee92f13624f64d162d120a6b421a44a4f3d49b87a46a31f939ba71d5e"
+        "sha256": "dbc1c01b25b09b213be93f85c4dc546906321cc252c78c0b942e3403549fadb5"
       },
-      "contentSha256": "4f25beaee92f13624f64d162d120a6b421a44a4f3d49b87a46a31f939ba71d5e"
+      "contentSha256": "dbc1c01b25b09b213be93f85c4dc546906321cc252c78c0b942e3403549fadb5"
     },
     {
       "id": "api:embeddings/embeddings-api",
