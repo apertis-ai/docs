@@ -67,7 +67,7 @@ if __name__ == "__main__":
     ask_stream("Explain AI")
     
     # Switch Model
-    fast_response = ask("1+1=?", model="grok-4-fast")
+    fast_response = ask("1+1=?", model="gpt-5.4-mini")
     print(f"\nResponse: {fast_response}")
 
 ```

@@ -121,7 +121,7 @@ Access models from multiple providers through Apertis. Model availability change
 ### Chat Models
 - **OpenAI**: `gpt-5.2`, `gpt-5.4-mini`
 - **Anthropic**: `claude-sonnet-4-6`, `claude-haiku-4.5`
-- **Google**: `gemini-2.5-flash`
+- **Google**: `gemini-3-flash-preview`
 
 The examples above are illustrative. Query the model catalog before pinning an ID in production.
 

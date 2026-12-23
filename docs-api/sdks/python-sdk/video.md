@@ -292,7 +292,7 @@ Video analysis is available on:
 
 | Provider | Models |
 |----------|--------|
-| Google | `gemini-3.1-pro-preview`, `gemini-2.5-flash`, `gemini-2.0-flash-001` |
+| Google | `gemini-3.1-pro-preview`, `gemini-3-flash-preview` |
 | OpenAI | `gpt-5.5` (limited video support) |
 
 [View all models →](/api/utilities/models)

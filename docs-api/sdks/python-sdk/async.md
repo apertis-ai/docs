@@ -396,7 +396,7 @@ async with AsyncApertis() as client:
 | Embeddings | `await client.embeddings.create()` |
 | Messages | `await client.messages.create()` |
 | Responses | `await client.responses.create()` (0.4.0 or later) |
-| Audio | `await client.audio.speech.create()`, `await client.audio.transcriptions.create()`, `await client.audio.translations.create()` (0.4.0 or later) |
+| Audio | `await client.audio.speech.create()`, `await client.audio.transcriptions.create()`, `await client.audio.translations.create()` (0.4.0 or later; the translations endpoint is not currently available) |
 | Rerank | `await client.rerank.create()` (endpoint not currently available) |
 
 ## Best Practices
