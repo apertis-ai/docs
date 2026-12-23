@@ -1,5 +1,5 @@
 ---
-description: "Create a video from a prompt or an image with POST /v1/videos, follow the job, and download the file. Works with the OpenAI SDKs."
+description: "Create a video from a prompt and an optional reference image with POST /v1/videos, follow the job, and download the file. Works with the OpenAI SDKs."
 ---
 
 # Video API
@@ -20,7 +20,7 @@ curl https://api.apertis.ai/v1/videos \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
         "model": "muse-video-2",
-        "prompt": "A red kite over the sea at sunset.",
+        "prompt": "A red paper kite flies over the sea at sunset.",
         "seconds": "4",
         "size": "1280x720"
     }'
@@ -43,7 +43,7 @@ client = OpenAI(
 
 video = client.videos.create_and_poll(
     model="muse-video-2",
-    prompt="A red kite over the sea at sunset.",
+    prompt="A red paper kite flies over the sea at sunset.",
     seconds="4",
     size="1280x720",
 )
@@ -65,7 +65,7 @@ const client = new OpenAI({
 
 let video = await client.videos.create({
   model: 'muse-video-2',
-  prompt: 'A red kite over the sea at sunset.',
+  prompt: 'A red paper kite flies over the sea at sunset.',
   seconds: '4',
   size: '1280x720'
 });
@@ -93,7 +93,7 @@ Send JSON or a multipart form.
 | `prompt` | yes | What the video shows |
 | `seconds` | no | A whole number. Default `4`. `muse-video-2` takes 4 to 30. |
 | `size` | no | Default `720x1280`. `muse-video-2` takes `1280x720`, `720x1280`, `720x720`, `960x720`, `720x960` and `1680x720`. |
-| `input_reference` | no | One image to start from: `{"image_url": "https://..."}`, a `data:image/...;base64,` URL, or a JPEG, PNG or WebP file in a form, up to 20 MB |
+| `input_reference` | no | One reference image for the video to follow: `{"image_url": "https://..."}`, a `data:image/...;base64,` URL, or a JPEG, PNG or WebP file in a form, up to 20 MB |
 
 Any other field is answered with HTTP 400 and its name, so a setting is never ignored without telling you.
 

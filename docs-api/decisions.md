@@ -99,8 +99,8 @@ console.log(answers.team.choice);
 |---|---|---|
 | `model` | yes | A decision model. See [Models](/models/) for the current list. |
 | `questions` | yes | An object with one entry per question. You choose each key, and the answer comes back under the same key. |
-| `state` | unless `assets` is sent | What the questions are about: a string, an object, or an array of strings and content parts (`image_url`, `input_audio`, `video_url`). |
-| `assets` | no | An object of files, each `{"type": "image", "format": "png", "data_base64": "..."}`. Name a file by its key in `state` or in a question. |
+| `state` | yes | What the questions are about: a string, an object, or an array of strings and `image_url` parts. |
+| `assets` | no | Images named by key, each `{"type": "image", "format": "png", "data_base64": "..."}`. `jev-1.16` takes it. With the other models, send the image in `state`. |
 
 ### Question types
 
@@ -110,24 +110,46 @@ console.log(answers.team.choice);
 | `choice` | `choice`, one of your labels, with `probabilities` | an object, label to description |
 | `score` | `score`, a position on your scale, with `probabilities` | an array, lowest step first |
 
-Each model decides which types and which media it takes. A type it does not take is answered with HTTP 400.
+A type a model does not take is answered with HTTP 400.
+
+### Images
+
+`clef-2`, `gemini-decision-2` and `jev-1.16` read images. `nemotron-3.5-decision-8b` reads text only. Send an image as an `image_url` part of `state`, next to any text:
+
+```json
+{
+  "model": "clef-2",
+  "state": [
+    "A photo the customer sent with the ticket.",
+    { "type": "image_url", "image_url": { "url": "data:image/png;base64,..." } }
+  ],
+  "questions": {
+    "damaged": {
+      "type": "noul",
+      "instructions": "Is the parcel in the photo damaged?"
+    }
+  }
+}
+```
+
+A very small picture can be refused: `jev-1.16` answers 400 to one of 64x64 pixels and takes one of 512x512.
 
 ## Response
 
 ```json
 {
-  "id": "dec_...",
+  "id": "2026122315125597960065164860444",
   "model": "clef-2",
   "answers": {
-    "duplicate_charge": { "type": "noul", "noul": 0.98 },
+    "duplicate_charge": { "type": "noul", "noul": 0.9944 },
     "team": {
       "type": "choice",
       "choice": "billing",
-      "probabilities": { "billing": 0.99, "technical": 0.01 },
-      "confidence": 0.99
+      "probabilities": { "billing": 0.9972, "technical": 0.0028 },
+      "confidence": 0.9888
     }
   },
-  "usage": { "input_tokens": 128, "output_tokens": 0 }
+  "usage": { "input_tokens": 238, "output_tokens": 0 }
 }
 ```
 
