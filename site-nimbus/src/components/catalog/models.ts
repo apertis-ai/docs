@@ -70,7 +70,7 @@ export function visibleModels(rows: unknown[], hidden: Set<string>): CatalogMode
     const context = num(row.context_length);
     return [{
       id, name: clean(row.display_name || row.name) || id, provider: clean(row.provider || row.company) || 'Unknown',
-      category: clean(row.category) || 'chat', context: context > 0 ? context : null,
+      category: Array.isArray(row.tasks) && row.tasks.includes('decision') ? 'decision' : clean(row.category) || 'chat', context: context > 0 ? context : null,
       charge: clean(row.charge_type || row.charge) || 'Pay As You Go', price: priceOf(row),
     }];
   });

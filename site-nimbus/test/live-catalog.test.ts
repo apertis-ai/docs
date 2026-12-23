@@ -30,6 +30,7 @@ test('apertis.ai exclusions: hidden, disabled, deprecated, badged unavailable an
   assert.deepEqual(visibleModels(rows, new Set(['secret-model', 'padded'])).map((m) => m.id), ['kept', 'kept-new']);
   assert.deepEqual(visibleModels([row('x', { display_name: '', provider: '', category: '', charge_type: '', context_length: null })], new Set()),
     [{ id: 'x', name: 'x', provider: 'Unknown', category: 'chat', context: null, charge: 'Pay As You Go', price: { kind: 'token', input: '$2.00', output: '$10.00' } }]);
+  assert.equal(visibleModels([row('d', { tasks: ['decision'] })], new Set())[0].category, 'decision');
 });
 
 test('prices: the 1M-token unit, per request from the price table, free and usage-based as apertis.ai shows them', () => {
