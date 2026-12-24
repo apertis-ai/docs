@@ -43,7 +43,7 @@ Content-Type: multipart/form-data
 | `model` | string | Yes | Transcription model — see [Supported Transcription Models](#supported-transcription-models) |
 | `language` | string | No | Language code (ISO 639-1) |
 | `prompt` | string | No | Context or spelling hints |
-| `response_format` | string | No | `json` (default) or `verbose_json`, which adds timed segments and works with `whisper-1`, `nova-3` and `gemini-3.5-transcribe`. `text`, `srt` and `vtt` return HTTP 400 `unsupported_audio_parameter` |
+| `response_format` | string | No | `json` (default) or `verbose_json`, which adds timed segments and works with the models marked in the table below. `text`, `srt` and `vtt` return HTTP 400 `unsupported_audio_parameter` |
 | `temperature` | number | No | Sampling temperature (0-1, default 0) |
 
 #### Supported Transcription Models
@@ -56,6 +56,9 @@ Content-Type: multipart/form-data
 | `gpt-transcribe` | OpenAI transcription billed by audio length | Returns `json` only |
 | `nova-3` | Transcription with timed segments | Supports `verbose_json` |
 | `gemini-3.5-transcribe` | Transcription with timed segments | Supports `verbose_json` |
+| `inworld-stt-1.5` | Transcription with timed words | Supports `verbose_json`, with segments and words |
+| `voxtral-small-transcribe-3-1` | Transcription with timed segments | Supports `verbose_json` |
+| `voxtral-mini-transcribe-3-1` | The smaller Voxtral model, lower price | Supports `verbose_json` |
 
 The [Models page](https://apertis.ai/models) lists every transcription model on sale with its price.
 
@@ -255,6 +258,11 @@ Content-Type: application/json
 | `qwen-audio-3.0-tts-plus` | Chinese and English speech | `longanlingxin` |
 | `qwen-audio-3.0-tts-flash` | Chinese and English speech, lower price | `loongjohn` |
 | `aura-2` | English speech for voice agents | `aura-2-thalia-en` |
+| `inworld-tts-2` | Dialogue and narration | A preset name, for example `Ashley` |
+| `inworld-tts-2-flash` | Dialogue and narration, lower price | A preset name, for example `Ashley` |
+| `voxtral-mini-tts-3-1` | Speech in more than 35 languages | A preset name, for example `en_paul_neutral` |
+| `chatterbox-multilingual` | Speech in 23 languages, open weights | `default` |
+| `chatterbox-turbo` | English speech for voice agents, open weights | `default` |
 
 A voice belongs to its model: a request with a voice that the model does not have fails. The [Models page](https://apertis.ai/models) lists every speech model on sale, and each model's page has a working sample.
 
