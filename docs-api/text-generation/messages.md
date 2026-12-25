@@ -183,6 +183,10 @@ These additional parameters are supported for compatibility with upstream provid
 | `response_format` | object | Specify output format (e.g., JSON mode) |
 | `seed` | number | Seed for deterministic sampling |
 
+### Prompt Cache Billing
+
+On Claude models, cache prices apply only to a request that sets `cache_control`: at the top level, or on a tool, a system block or a message block. Without it, the whole prompt is billed at the input price, and `usage` reports it in `input_tokens` with `cache_creation_input_tokens` and `cache_read_input_tokens` at `0`.
+
 ### Pre-warming the Prompt Cache
 
 A `POST /v1/messages` request with `max_tokens: 0` writes the cacheable prefix of the request into the prompt cache without generating any output, so the first real request reads it from the cache. The response has an empty `content` array and `stop_reason` `max_tokens`. Mark the prefix with `cache_control` as usual.
