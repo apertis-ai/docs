@@ -602,6 +602,38 @@ Note: Some OpenAI models only support the [Responses API](/api/text-generation/r
 | Streaming | Full SSE support | Full SSE support |
 | Billing | Unified Apertis billing | Anthropic billing |
 
+## Count tokens
+
+```json
+POST /v1/messages/count_tokens
+```
+
+Estimates the input tokens of a Messages request without running a model. Authenticate as for `/v1/messages`.
+
+```bash
+curl https://api.apertis.ai/v1/messages/count_tokens \
+  -H "x-api-key: <APERTIS_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "claude-sonnet-4-6",
+    "system": "You are a helpful assistant.",
+    "messages": [{"role": "user", "content": "Hello!"}]
+  }'
+```
+
+```json
+{ "input_tokens": 17 }
+```
+
+| Field | Required | Description |
+|---|---|---|
+| `model` | Yes | Model name |
+| `messages` | Yes | At least one message |
+| `system` | No | System prompt, as a string or text blocks |
+| `tools` | No | Tool definitions |
+
+The number is an estimate and can differ from the usage a real request reports. Images, documents and tool result content are not counted. An invalid request returns `400` in the Anthropic error format, with `error.type` `invalid_request_error`.
+
 ## Context Compression
 
 The Messages API supports [context compression](./context-compression) to automatically summarize older conversation history and reduce token usage.

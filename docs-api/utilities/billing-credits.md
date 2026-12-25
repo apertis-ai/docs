@@ -220,3 +220,33 @@ if (credits.is_subscriber) {
   console.log(`${plan_type}: ${cycle_quota_used}/${cycle_quota_limit} allowance used`);
 }
 ```
+
+## Key information
+
+Two read-only endpoints describe the API key that makes the request. They never list your other keys.
+
+```bash
+curl https://api.apertis.ai/v1/token/info \
+  -H "Authorization: Bearer <APERTIS_API_KEY>"
+```
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 4211,
+    "name": "production",
+    "status": "active",
+    "created_at": 1764057600,
+    "last_used_at": 1764144000,
+    "expired_at": -1,
+    "unlimited_quota": false,
+    "remain_quota_usd": 12.5,
+    "used_quota_usd": 7.5
+  }
+}
+```
+
+`created_at`, `last_used_at` and `expired_at` are Unix seconds; `expired_at` is `-1` for a key that never expires. A key with a monthly limit also returns `monthly_limit_usd` and `monthly_used_usd`. A subscription key also returns `subscription` with `plan`, `status` and `expiry`.
+
+`GET /v1/token/keys` returns the same key as a list of one entry in `data`, with a masked `key` field and without `expired_at`, the monthly fields or `subscription`.

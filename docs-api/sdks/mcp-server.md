@@ -66,8 +66,8 @@ Restart your agent and the Apertis tools become available.
 | `get_model_info` | Get detailed info about a specific model (pricing, context, provider) |
 | `compare_models` | Side-by-side comparison of 2–5 models |
 | `check_quota` | Check account credits, subscription status and allowance |
-| `get_usage_stats` | Usage statistics by model and period (today/week/month) |
-| `list_api_keys` | List API keys with status and credit limit (masked) |
+| `get_usage_stats` | All-time usage totals (tokens, requests, spend) for the key in use |
+| `list_api_keys` | The key in use, masked, with its status and credit limit |
 | `suggest_model` | Freeform keyword-based model search over the full catalog |
 | `recommend_model` | Curated Apertis pick for a task type with live pricing |
 | `delegate` | Offload bulk grunt work (file reads, boilerplate, summarization) to a cheap coworker model — keeps your Claude usage limit intact |

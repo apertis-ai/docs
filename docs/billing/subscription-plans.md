@@ -275,7 +275,7 @@ Contact support for trial options and promotional offers.
 
 ### Can I get a refund?
 
-Refunds are handled on a case-by-case basis. Contact support for assistance.
+Subscription payments (initial purchases, renewals and upgrades) are non-refundable under the [Refund Policy](https://apertis.ai/refund), and there is no general refund window. Cancel any time in Settings to stop the next renewal; your plan stays active until the end of the period you paid for. Requests the policy still allows, such as a duplicate charge, an unauthorized payment or rights under local law, are reviewed: contact support at hi@apertis.ai.
 
 ## Related Topics
 
