@@ -142,11 +142,15 @@ async function indexDocs() {
     console.log('⚡ Force re-index mode: skipping content hash checks')
   }
 
-  const files = await glob(['docs/**/*.md', 'docs-api/**/*.md'], {
+  const files = await glob(['docs/**/*.{md,mdx}', 'docs-api/**/*.{md,mdx}'], {
     ignore: ['docs/plans/**']
   })
 
   console.log(`Found ${files.length} markdown files`)
+
+  if (files.length === 0) {
+    throw new Error('no documentation files found')
+  }
 
   let totalChunks = 0
   let skippedFiles = 0
@@ -162,7 +166,7 @@ async function indexDocs() {
       const urlPath = '/' + filePath
         .replace(/^docs-api\//, 'api/')
         .replace(/^docs\//, '')
-        .replace(/\.md$/, '')
+        .replace(/\.mdx?$/, '')
         .replace(/\/index$/, '')
 
       // Check if content has changed (#10: incremental indexing)
@@ -261,6 +265,17 @@ async function indexDocs() {
 
   if (failedFiles.length > 0) {
     throw new Error(`${failedFiles.length} files were not indexed: ${failedFiles.join(', ')}`)
+  }
+
+  const { data: rows, error: listError } = await supabase.from('documents').select('file_path')
+  if (listError) throw listError
+
+  const current = new Set(files)
+  const removed = rows.map((row) => row.file_path).filter((filePath) => !current.has(filePath))
+  if (removed.length > 0) {
+    const { error: removeError } = await supabase.from('documents').delete().in('file_path', removed)
+    if (removeError) throw removeError
+    console.log(`Removed ${removed.length} pages that no longer exist: ${removed.join(', ')}`)
   }
 }
 

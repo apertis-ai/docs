@@ -15,6 +15,7 @@ globalThis.fetch = async (input, init = {}) => {
   }
   if (url.pathname === '/rest/v1/documents') {
     if (method === 'GET') {
+      if (!url.searchParams.has('file_path')) return Response.json(state.documents)
       const row = state.documents.find((d) => d.file_path === eq(url, 'file_path'))
       return row ? Response.json(row) : Response.json({ code: 'PGRST116', message: 'no rows' }, { status: 406 })
     }
@@ -33,6 +34,14 @@ globalThis.fetch = async (input, init = {}) => {
       save()
       return new Response(null, { status: 204 })
     }
+  }
+  if (url.pathname === '/rest/v1/documents' && method === 'DELETE') {
+    const paths = url.searchParams.get('file_path').match(/^in\.\((.*)\)$/)[1].split(',')
+    const gone = state.documents.filter((d) => paths.includes(d.file_path)).map((d) => d.id)
+    state.documents = state.documents.filter((d) => !gone.includes(d.id))
+    state.chunks = state.chunks.filter((c) => !gone.includes(c.document_id))
+    save()
+    return new Response(null, { status: 204 })
   }
   if (url.pathname === '/rest/v1/document_chunks') {
     if (method === 'DELETE') {
