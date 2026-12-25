@@ -52,7 +52,7 @@ const res = await withGlobalFetch(p.fetch, async () => {
 | `JINA_API_KEY` | Query embedding with `jina-embeddings-v4`, 1024 dimensions, `retrieval.query` |
 | `APERTIS_API_KEY`, `APERTIS_BASE_URL`, `APERTIS_MODEL` | Streamed chat completion |
 | `ASK_RETRIEVAL_SOURCE` | **New.** Selects the retrieval source: `legacy` or `generation` (#11, see below). Any other value fails closed. |
-| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Required for both sources |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Required for both sources. The value is the project's publishable key (`sb_publishable_...`). The older `anon` key still works until Supabase retires that key type. |
 | `ASK_GENERATION_ENVIRONMENT`, `ASK_GENERATION_READER_TOKEN` | Required when `ASK_RETRIEVAL_SOURCE=generation` |
 
 If any required binding is missing, every POST answers `500 {"error":"Server configuration error"}`.
