@@ -5,14 +5,14 @@
     "readingMinutes": 3
   },
   "api:audio-video/audio": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "d9067fc0cd0284a930389ced8e29736fd2a0ba829487d652ea77425bf3583a6d",
+    "updated": "2026-12-24T11:30:23Z",
+    "sourceSha256": "2a73ede6940835b7e3fc7e0a532a148cdbfbc071d6ad444e0707a51062683eb8",
     "readingMinutes": 7
   },
   "api:audio-video/video": {
-    "updated": "2026-12-23T07:49:14Z",
-    "sourceSha256": "42f6d9cc932109e4602d1e3496878046b00290da7cbb5d6ebd34dfe680ff1a66",
-    "readingMinutes": 4
+    "updated": "2026-12-25T01:30:01Z",
+    "sourceSha256": "65dd541491d81dda9d60654a63629ae1796583ad3751bd4e30d24dbb0cb3d757",
+    "readingMinutes": 5
   },
   "api:embeddings/embeddings-api": {
     "updated": "2026-10-06T06:59:11Z",

@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "dd2edbe8babf0408d5eb3c616d6eae4c44d49bd2",
-  "buildId": "dd2edbe8babf0408d5eb3c616d6eae4c44d49bd2.e59afc00d01b",
+  "sourceSha": "007e89d1f34e4dc85868189dd431187b078c8960",
+  "buildId": "007e89d1f34e4dc85868189dd431187b078c8960.43ef55418953",
   "documents": [
     {
       "id": "page:index",
@@ -51,9 +51,9 @@
       },
       "markdown": {
         "path": "/api/audio-video/audio.md",
-        "sha256": "d33a67ada6e87495e06618724682186504dd05866fcdb60e89d29c134c75d04c"
+        "sha256": "45d263ac896916bcb15994a60a155b90b0826ddc4dc3e9bfbda7d8d010c37ba3"
       },
-      "contentSha256": "d33a67ada6e87495e06618724682186504dd05866fcdb60e89d29c134c75d04c"
+      "contentSha256": "45d263ac896916bcb15994a60a155b90b0826ddc4dc3e9bfbda7d8d010c37ba3"
     },
     {
       "id": "api:audio-video/video",
@@ -69,9 +69,9 @@
       },
       "markdown": {
         "path": "/api/audio-video/video.md",
-        "sha256": "dbc1c01b25b09b213be93f85c4dc546906321cc252c78c0b942e3403549fadb5"
+        "sha256": "bd7ec56f859d3436e7d7fc12fc4498c402e4cebeae7cbcb8869787690c30a350"
       },
-      "contentSha256": "dbc1c01b25b09b213be93f85c4dc546906321cc252c78c0b942e3403549fadb5"
+      "contentSha256": "bd7ec56f859d3436e7d7fc12fc4498c402e4cebeae7cbcb8869787690c30a350"
     },
     {
       "id": "api:embeddings/embeddings-api",
