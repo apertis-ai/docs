@@ -90,8 +90,8 @@
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/messages-api": {
-    "updated": "2026-12-22T03:56:50Z",
-    "sourceSha256": "4fd855862cdd9d527589904fc70cf565d11d7c07a02849c7e80d693ae8f3057b",
+    "updated": "2026-12-25T07:56:05Z",
+    "sourceSha256": "75b5dcea689a83b9a656db26391de8ea7e4dc79d7f4facd97e76a3d74ced5a21",
     "readingMinutes": 3
   },
   "api:sdks/python-sdk/reasoning": {
@@ -150,8 +150,8 @@
     "readingMinutes": 7
   },
   "api:text-generation/messages": {
-    "updated": "2026-12-25T00:33:52Z",
-    "sourceSha256": "e36d4bf514b30cd4e7f4417de0e11e246a44a6dd507f716d89463542da152605",
+    "updated": "2026-12-25T07:56:05Z",
+    "sourceSha256": "9787595f788417e5def661c12dc5234b984456e4e188587ad13812a9ae1ac72a",
     "readingMinutes": 6
   },
   "api:text-generation/prompt-cache": {
