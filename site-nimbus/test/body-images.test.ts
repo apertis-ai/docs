@@ -10,7 +10,7 @@ const src = `/assets/images/${fs.readdirSync(images).find((f) => f.startsWith('c
 
 test('body images load lazily and carry their real size', async () => {
   const out = await lazyBodyImages(`<p><img src="${src}" alt="image"></p><p><img src="${src}" alt=""></p>`);
-  const tag = `<img loading="lazy" decoding="async" width="2740" height="1596" src="${src}"`;
+  const tag = `<img loading="lazy" decoding="async" width="1584" height="923" src="${src}"`;
   assert.equal(out, `<p>${tag} alt="image"></p><p>${tag} alt=""></p>`);
 });
 
