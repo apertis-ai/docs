@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "007e89d1f34e4dc85868189dd431187b078c8960",
-  "buildId": "007e89d1f34e4dc85868189dd431187b078c8960.43ef55418953",
+  "sourceSha": "60f03e241a7edf1ab488d185d6bc061c69f0486e",
+  "buildId": "60f03e241a7edf1ab488d185d6bc061c69f0486e.43ef55418953",
   "documents": [
     {
       "id": "page:index",
@@ -357,9 +357,9 @@
       },
       "markdown": {
         "path": "/api/sdks/python-sdk/messages-api.md",
-        "sha256": "4fd855862cdd9d527589904fc70cf565d11d7c07a02849c7e80d693ae8f3057b"
+        "sha256": "75b5dcea689a83b9a656db26391de8ea7e4dc79d7f4facd97e76a3d74ced5a21"
       },
-      "contentSha256": "4fd855862cdd9d527589904fc70cf565d11d7c07a02849c7e80d693ae8f3057b"
+      "contentSha256": "75b5dcea689a83b9a656db26391de8ea7e4dc79d7f4facd97e76a3d74ced5a21"
     },
     {
       "id": "api:sdks/python-sdk/reasoning",
@@ -573,9 +573,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/messages.md",
-        "sha256": "8e53767c2829866c4d4dcec123906c9fe4b8aff33d7a86c1449d29675addc710"
+        "sha256": "2096a6ee43252c282765f860cb3001f1f1f4167a27b6f3379ab3acd7116924b3"
       },
-      "contentSha256": "8e53767c2829866c4d4dcec123906c9fe4b8aff33d7a86c1449d29675addc710"
+      "contentSha256": "2096a6ee43252c282765f860cb3001f1f1f4167a27b6f3379ab3acd7116924b3"
     },
     {
       "id": "api:text-generation/prompt-cache",
@@ -1311,9 +1311,9 @@
       },
       "markdown": {
         "path": "/installation/chatbox.md",
-        "sha256": "2b6df4731f396781cb1e3e5a1856bae3be320000a38265ee67ce68213df3ad29"
+        "sha256": "2dcc924e6dfc6e0a4e8ec08d27641fbc03c59bc84e54919661342c979e990afb"
       },
-      "contentSha256": "2b6df4731f396781cb1e3e5a1856bae3be320000a38265ee67ce68213df3ad29"
+      "contentSha256": "2dcc924e6dfc6e0a4e8ec08d27641fbc03c59bc84e54919661342c979e990afb"
     },
     {
       "id": "default:installation/claude-code",

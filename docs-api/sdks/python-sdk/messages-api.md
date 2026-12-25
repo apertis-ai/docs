@@ -336,7 +336,8 @@ The Messages API supports all Claude models:
 |-------|-------------|
 | `claude-opus-5.5` | Most capable, best for complex tasks |
 | `claude-sonnet-4-6` | Balanced performance and cost |
-| `claude-haiku-4.5` | Fastest, most cost-effective |
+| `claude-haiku-5.5` | Fast, most cost-effective |
+| `claude-haiku-4.5` | Fast, previous Haiku |
 
 [View all models →](/api/utilities/models)
 

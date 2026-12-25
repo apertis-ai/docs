@@ -581,7 +581,8 @@ The Messages API supports Claude models via Anthropic-type channels:
 |-------|-------------|
 | `claude-opus-5.5` | Claude Opus 5.5 - most capable |
 | `claude-sonnet-4-6` | Claude Sonnet 4.6 - balanced |
-| `claude-haiku-4.5` | Claude Haiku 4.5 - fast and efficient |
+| `claude-haiku-5.5` | Claude Haiku 5.5 - fast and efficient |
+| `claude-haiku-4.5` | Claude Haiku 4.5 - previous Haiku |
 
 > **Note: Claude and non-Claude models**
 >
