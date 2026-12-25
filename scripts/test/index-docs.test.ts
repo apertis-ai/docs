@@ -15,10 +15,12 @@ const HASH = createHash('sha256').update(PAGE).digest('hex')
 type Doc = { id: number; file_path: string; title: string; url_path: string; content_hash: string | null }
 type State = { documents: Doc[]; chunks: { document_id: number; content: string }[]; jina: 'ok' | 'fail' }
 
-function run(state: State) {
+function run(state: State, pages = ['docs/quick-start.md']) {
   const cwd = mkdtempSync(path.join(tmpdir(), 'index-docs-'))
-  mkdirSync(path.join(cwd, 'docs'))
-  writeFileSync(path.join(cwd, 'docs/quick-start.md'), PAGE)
+  for (const page of pages) {
+    mkdirSync(path.join(cwd, path.dirname(page)), { recursive: true })
+    writeFileSync(path.join(cwd, page), PAGE)
+  }
   const file = path.join(cwd, 'state.json')
   writeFileSync(file, JSON.stringify(state))
   const child = spawnSync(process.execPath, ['--import', SERVICES, SCRIPT], {
@@ -56,4 +58,20 @@ test('a page that could not be indexed fails the run, keeps its old text and is 
   const retried = run({ ...failed.state, jina: 'ok' })
   assert.equal(retried.code, 0, retried.log)
   assert.equal(retried.state.chunks.length, 2)
+})
+
+test('a page renamed to .mdx is indexed under the same address and its old row goes away', () => {
+  const { code, log, state } = run(indexed('ok'), ['docs/quick-start.mdx'])
+  assert.equal(code, 0, log)
+  assert.deepEqual(state.documents.map((d) => [d.file_path, d.url_path, d.content_hash]), [['docs/quick-start.mdx', '/quick-start', HASH]], log)
+  assert.equal(state.chunks.some((c) => c.content === 'Old text.'), false)
+})
+
+test('a run that finds no page, or fails on one, removes nothing', () => {
+  const empty = run(indexed('ok'), [])
+  assert.equal(empty.code, 1, empty.log)
+  assert.deepEqual(empty.state, indexed('ok'))
+  const failed = run(indexed('fail'), ['docs/quick-start.mdx'])
+  assert.equal(failed.code, 1, failed.log)
+  assert.deepEqual(failed.state.chunks.map((c) => c.content), ['Old text.'])
 })
