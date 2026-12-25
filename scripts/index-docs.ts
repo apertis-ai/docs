@@ -150,6 +150,7 @@ async function indexDocs() {
 
   let totalChunks = 0
   let skippedFiles = 0
+  const failedFiles: string[] = []
 
   for (const filePath of files) {
     try {
@@ -178,20 +179,20 @@ async function indexDocs() {
         }
       }
 
-      // Upsert document with content hash
       const { data: doc, error: docError } = await supabase
         .from('documents')
         .upsert({
           file_path: filePath,
           title: docTitle,
           url_path: urlPath,
-          content_hash: contentHash,
-        })
+          content_hash: null,
+        }, { onConflict: 'file_path' })
         .select()
         .single()
 
       if (docError) {
         console.error(`Error upserting document ${filePath}:`, docError)
+        failedFiles.push(filePath)
         continue
       }
 
@@ -213,6 +214,7 @@ async function indexDocs() {
 
       if (deleteError) {
         console.error(`Error deleting old chunks for ${filePath}:`, deleteError)
+        failedFiles.push(filePath)
         continue
       }
 
@@ -228,6 +230,18 @@ async function indexDocs() {
 
       if (chunkError) {
         console.error(`Error inserting chunks for ${filePath}:`, chunkError)
+        failedFiles.push(filePath)
+        continue
+      }
+
+      const { error: hashError } = await supabase
+        .from('documents')
+        .update({ content_hash: contentHash, updated_at: new Date().toISOString() })
+        .eq('id', doc.id)
+
+      if (hashError) {
+        console.error(`Error recording ${filePath} as indexed:`, hashError)
+        failedFiles.push(filePath)
         continue
       }
 
@@ -239,10 +253,18 @@ async function indexDocs() {
 
     } catch (error) {
       console.error(`Error processing ${filePath}:`, error)
+      failedFiles.push(filePath)
     }
   }
 
-  console.log(`\n✅ Indexing complete! ${files.length} files, ${totalChunks} chunks indexed, ${skippedFiles} unchanged files skipped`)
+  console.log(`\nIndexing finished: ${files.length} files, ${totalChunks} chunks indexed, ${skippedFiles} unchanged files skipped`)
+
+  if (failedFiles.length > 0) {
+    throw new Error(`${failedFiles.length} files were not indexed: ${failedFiles.join(', ')}`)
+  }
 }
 
-indexDocs().catch(console.error)
+indexDocs().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})
