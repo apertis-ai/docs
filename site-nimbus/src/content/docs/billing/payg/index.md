@@ -62,6 +62,8 @@ All payments are securely processed through **Stripe**.
 4. Choose payment method
 5. Complete payment
 
+To protect accounts from card fraud, repeated top-up attempts in a short time can be paused. New accounts also start with a lower limit on how much they can add in 24 hours. A paused attempt returns HTTP `429` with a `Retry-After` header, and the dashboard shows when you can try again. If you think it is a mistake, or need a higher limit, contact support.
+
 ### Minimum Top-Up
 
 | Method | Minimum |
@@ -156,6 +158,7 @@ Automatically add funds when your credits drop below a threshold.
 | **Threshold** | Credits level to trigger |
 | **Amount** | Amount to add each time |
 | **Payment Method** | Card to charge |
+| **Monthly limit** | Most that auto top-up may charge in one calendar month (UTC). When you first turn auto top-up on, an empty field means 10 times the amount to add; enter 0 for no limit. At 80% of the limit, counting completed charges, you get one email that month. At the limit, auto top-up stops until the 1st of the next month. |
 
 ### Example Setup
 

@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "60f03e241a7edf1ab488d185d6bc061c69f0486e",
-  "buildId": "60f03e241a7edf1ab488d185d6bc061c69f0486e.43ef55418953",
+  "sourceSha": "60e1db794f2e7b9822e5a0b40fb199f4ac9013ec",
+  "buildId": "60e1db794f2e7b9822e5a0b40fb199f4ac9013ec.43ef55418953",
   "documents": [
     {
       "id": "page:index",
@@ -69,9 +69,9 @@
       },
       "markdown": {
         "path": "/api/audio-video/video.md",
-        "sha256": "bd7ec56f859d3436e7d7fc12fc4498c402e4cebeae7cbcb8869787690c30a350"
+        "sha256": "36e2062f863aefaa2749f238b67e993666d9fa691c7cf978e5e561820ab7009c"
       },
-      "contentSha256": "bd7ec56f859d3436e7d7fc12fc4498c402e4cebeae7cbcb8869787690c30a350"
+      "contentSha256": "36e2062f863aefaa2749f238b67e993666d9fa691c7cf978e5e561820ab7009c"
     },
     {
       "id": "api:embeddings/embeddings-api",
@@ -249,9 +249,9 @@
       },
       "markdown": {
         "path": "/api/sdks/mcp-server.md",
-        "sha256": "c8e6615893c1144281932b84966c80b7b7c3c5f4fd503f56703452e96a6d2c03"
+        "sha256": "88516ccf38d4ca37e6d8892491a92281162097fb8f7395f2bcce051957f0874e"
       },
-      "contentSha256": "c8e6615893c1144281932b84966c80b7b7c3c5f4fd503f56703452e96a6d2c03"
+      "contentSha256": "88516ccf38d4ca37e6d8892491a92281162097fb8f7395f2bcce051957f0874e"
     },
     {
       "id": "api:sdks/python-sdk/index",
@@ -573,9 +573,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/messages.md",
-        "sha256": "2096a6ee43252c282765f860cb3001f1f1f4167a27b6f3379ab3acd7116924b3"
+        "sha256": "703e0a6f9d152a1a264d4d9b86f738867dabe575f3b60190b6ffec42545a9e62"
       },
-      "contentSha256": "2096a6ee43252c282765f860cb3001f1f1f4167a27b6f3379ab3acd7116924b3"
+      "contentSha256": "703e0a6f9d152a1a264d4d9b86f738867dabe575f3b60190b6ffec42545a9e62"
     },
     {
       "id": "api:text-generation/prompt-cache",
@@ -663,9 +663,9 @@
       },
       "markdown": {
         "path": "/api/utilities/billing-credits.md",
-        "sha256": "3c4dc565aee525b5d15a4c041c442439441d87fed1c3dc840436d1af4475353b"
+        "sha256": "3037d99350ec237f174699d4a094a4ae2691e8ba5683392990f5a7e1cd074e50"
       },
-      "contentSha256": "3c4dc565aee525b5d15a4c041c442439441d87fed1c3dc840436d1af4475353b"
+      "contentSha256": "3037d99350ec237f174699d4a094a4ae2691e8ba5683392990f5a7e1cd074e50"
     },
     {
       "id": "api:utilities/model-performance",
@@ -699,9 +699,9 @@
       },
       "markdown": {
         "path": "/api/utilities/request-lookup.md",
-        "sha256": "e931963b481192f8d8533a78b0ff178f86cd180f6e2e5e3d1f653ebed006caee"
+        "sha256": "87ac70783140946e199664ee870c981d5677723f9333a44eeb09fe610df46257"
       },
-      "contentSha256": "e931963b481192f8d8533a78b0ff178f86cd180f6e2e5e3d1f653ebed006caee"
+      "contentSha256": "87ac70783140946e199664ee870c981d5677723f9333a44eeb09fe610df46257"
     },
     {
       "id": "api:utilities/organization-usage-costs",
@@ -807,9 +807,9 @@
       },
       "markdown": {
         "path": "/api/utilities/recommend.md",
-        "sha256": "a32c96e4a8be74ef629e75874a0c1dbf6b75c1ae3f6d3ac66df3ed3fb47dee9d"
+        "sha256": "ec5fee7a86a922941d41c3d01a3293d89bbc25743a41df65545a56a31ad9007e"
       },
-      "contentSha256": "a32c96e4a8be74ef629e75874a0c1dbf6b75c1ae3f6d3ac66df3ed3fb47dee9d"
+      "contentSha256": "ec5fee7a86a922941d41c3d01a3293d89bbc25743a41df65545a56a31ad9007e"
     },
     {
       "id": "api:vision/dalle",
@@ -897,9 +897,9 @@
       },
       "markdown": {
         "path": "/authentication/api-keys.md",
-        "sha256": "9359fea6d84bbee790e58587939519fd6fead5d34fe7f44e31f3a59cc30c3dbd"
+        "sha256": "8ff4d160806950e561299f936eda7a33a8aaa9cc13948f70e73e34a7297d4125"
       },
-      "contentSha256": "9359fea6d84bbee790e58587939519fd6fead5d34fe7f44e31f3a59cc30c3dbd"
+      "contentSha256": "8ff4d160806950e561299f936eda7a33a8aaa9cc13948f70e73e34a7297d4125"
     },
     {
       "id": "default:authentication/organizations",
@@ -915,9 +915,9 @@
       },
       "markdown": {
         "path": "/authentication/organizations.md",
-        "sha256": "71d17d887a958fa2eb73494c554200ebbe9b74edba8e0d6639065200605579f4"
+        "sha256": "35ffcfe0bb8cfd4094d9222fdc01ed15b74742d7820f4c974e5a9fcb2fef5e7c"
       },
-      "contentSha256": "71d17d887a958fa2eb73494c554200ebbe9b74edba8e0d6639065200605579f4"
+      "contentSha256": "35ffcfe0bb8cfd4094d9222fdc01ed15b74742d7820f4c974e5a9fcb2fef5e7c"
     },
     {
       "id": "default:billing/payg",
@@ -933,9 +933,9 @@
       },
       "markdown": {
         "path": "/billing/payg.md",
-        "sha256": "edff526b19209da4c7a5458797bebce0cdd4e91a1ef3379bb181b2fd5da9c2bb"
+        "sha256": "1502ea0cbff4a4ed896b54ebb668795d772c57c0a94f3c3efbffba9f4d2862ff"
       },
-      "contentSha256": "edff526b19209da4c7a5458797bebce0cdd4e91a1ef3379bb181b2fd5da9c2bb"
+      "contentSha256": "1502ea0cbff4a4ed896b54ebb668795d772c57c0a94f3c3efbffba9f4d2862ff"
     },
     {
       "id": "default:billing/balance-alerts-and-webhooks",
@@ -951,9 +951,9 @@
       },
       "markdown": {
         "path": "/billing/balance-alerts-and-webhooks.md",
-        "sha256": "0e9101abbaa3bf396264112921cdec4b5e20dbd73ecbeb9fccc08230ebc777dd"
+        "sha256": "0026bdfe381a41cfe54b5c41b4efd06f30a4a4e62ed00e25ed956b81042eac8c"
       },
-      "contentSha256": "0e9101abbaa3bf396264112921cdec4b5e20dbd73ecbeb9fccc08230ebc777dd"
+      "contentSha256": "0026bdfe381a41cfe54b5c41b4efd06f30a4a4e62ed00e25ed956b81042eac8c"
     },
     {
       "id": "default:billing/payment-methods",
@@ -987,9 +987,9 @@
       },
       "markdown": {
         "path": "/billing/quota-management.md",
-        "sha256": "9712deab823c5645ddb16168d25334527613a1075b399134870a1a3099cc8023"
+        "sha256": "89034128da8da1c4c181ad60b34eba751aa0042fe261876abe6a451eba8eafa7"
       },
-      "contentSha256": "9712deab823c5645ddb16168d25334527613a1075b399134870a1a3099cc8023"
+      "contentSha256": "89034128da8da1c4c181ad60b34eba751aa0042fe261876abe6a451eba8eafa7"
     },
     {
       "id": "default:billing/rate-limits",
@@ -1023,9 +1023,9 @@
       },
       "markdown": {
         "path": "/billing/per-key-limits.md",
-        "sha256": "75cc7d8105e59836ef8d8fca1a6c74361d8d60ee0afef608f838908dcec28448"
+        "sha256": "6d4c1c886bfda5e0a824267131ac0c5c31b60dbbd74bca03fec60948771e06d8"
       },
-      "contentSha256": "75cc7d8105e59836ef8d8fca1a6c74361d8d60ee0afef608f838908dcec28448"
+      "contentSha256": "6d4c1c886bfda5e0a824267131ac0c5c31b60dbbd74bca03fec60948771e06d8"
     },
     {
       "id": "default:billing/subscription-plans",
@@ -1041,9 +1041,9 @@
       },
       "markdown": {
         "path": "/billing/subscription-plans.md",
-        "sha256": "ecc2d1a946bf46d43e0de20b8ef4b7f3716ebccde5a849e96f13df1b6b64115c"
+        "sha256": "68f05cdf6c40a4d95362ce4e80a13bc20d5030e8a2909301437a5e3f853c44ad"
       },
-      "contentSha256": "ecc2d1a946bf46d43e0de20b8ef4b7f3716ebccde5a849e96f13df1b6b64115c"
+      "contentSha256": "68f05cdf6c40a4d95362ce4e80a13bc20d5030e8a2909301437a5e3f853c44ad"
     },
     {
       "id": "default:frameworks/django",
@@ -1185,9 +1185,9 @@
       },
       "markdown": {
         "path": "/help/faq.md",
-        "sha256": "00279d8f87f8e8aa70dbc8e78b3011a1d6287dcd5066d2783c5caab021ca63b9"
+        "sha256": "e2d2a8e990dc625bffb16ae135a11136b17af79b13a2e371523509da24906d21"
       },
-      "contentSha256": "00279d8f87f8e8aa70dbc8e78b3011a1d6287dcd5066d2783c5caab021ca63b9"
+      "contentSha256": "e2d2a8e990dc625bffb16ae135a11136b17af79b13a2e371523509da24906d21"
     },
     {
       "id": "default:help/ideas",
@@ -1635,9 +1635,9 @@
       },
       "markdown": {
         "path": "/security/best-practices.md",
-        "sha256": "eeb82e56a3ce6399b405551c9d526b9df51b736a56467938248c1cf42fb3b437"
+        "sha256": "446430d62f7c83128fa211c773ebbc0c71ee70a19145e3456e385b046798da26"
       },
-      "contentSha256": "eeb82e56a3ce6399b405551c9d526b9df51b736a56467938248c1cf42fb3b437"
+      "contentSha256": "446430d62f7c83128fa211c773ebbc0c71ee70a19145e3456e385b046798da26"
     },
     {
       "id": "default:stimachat",

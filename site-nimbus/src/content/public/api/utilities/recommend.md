@@ -77,13 +77,15 @@ curl "https://api.apertis.ai/v1/recommend?task=coding&budget=medium" \
 | `reason` | Short rationale for the pick |
 | `alternatives[]` | Up to 2 other candidates for the same task, with price and a usage note |
 
+Only models your key can call are recommended. The key's allowed models, your plan and your region restrictions all apply.
+
 ### Error responses
 
 | Status | Condition |
 |--------|-----------|
 | `400` | Missing or invalid `task`, or invalid `budget` value |
 | `401` | Missing or invalid API key |
-| `503` | No candidate models available for this task (rare — indicates upstream pricing misconfiguration) |
+| `503` | Your key cannot call any candidate model for this task |
 
 ### Usage example (Python)
 
