@@ -87,13 +87,34 @@ Send JSON or a multipart form.
 
 | Field | Required | Description |
 |---|---|---|
-| `model` | yes | `muse-video-2` |
+| `model` | yes | `seedance-2.6`, `seedance-2.6-flash` or `muse-video-2`. See [Models and sizes](#models-and-sizes) |
 | `prompt` | yes | What the video shows |
-| `seconds` | no | A whole number. Default `4`. `muse-video-2` takes 4 to 30. |
-| `size` | no | Default `720x1280`. `muse-video-2` takes `1280x720`, `720x1280`, `720x720`, `960x720`, `720x960` and `1680x720`. |
-| `input_reference` | no | One JPEG, PNG or WebP image for the video to follow, up to 20 MB. In JSON it is `{"image_url": "..."}` with an `https://` URL or a base64 data URL. In a form it is the file. |
+| `seconds` | no | A whole number from 4 to 30. Default `4` |
+| `size` | no | Width x height, one of the sizes of the model. Default `720x1280` |
+| `input_reference` | no | One JPEG, PNG or WebP image, up to 20 MB. `muse-video-2` follows it as a reference; both Seedance models use it as the first frame. In JSON it is `{"image_url": "..."}` with an `https://` URL or a base64 data URL. In a form it is the file. |
 
 Any other field is answered with HTTP 400 and its name, so a setting is never ignored without telling you.
+
+### Models and sizes
+
+Every model makes the video with synchronized audio.
+
+| Model | Sizes |
+|---|---|
+| `seedance-2.6` | 720p, 1080p and 4K |
+| `seedance-2.6-flash` | 720p and 1080p |
+| `muse-video-2` | `1280x720`, `720x1280`, `720x720`, `960x720`, `720x960`, `1680x720` |
+
+The Seedance sizes:
+
+| Shape | 720p | 1080p | 4K (`seedance-2.6` only) |
+|---|---|---|---|
+| 16:9 | `1280x720` | `1920x1080` | `3840x2160` |
+| 9:16 | `720x1280` | `1080x1920` | `2160x3840` |
+| 1:1 | `960x960` | `1080x1080` | `2160x2160` |
+| 4:3 | `1112x834` | `1440x1080` | `2880x2160` |
+| 3:4 | `834x1112` | `1080x1440` | `2160x2880` |
+| 21:9 | `1470x630` | `2520x1080` | `5040x2160` |
 
 ## Read a job
 
@@ -122,7 +143,7 @@ Download the file soon after the job completes. `expires_at` on the job, when pr
 
 ## Billing and access
 
-- The price is per second of video, and the [model catalog](/models) shows it. The whole price is held when the job starts and charged when the job completes.
+- The price is per second of video, and the [model catalog](/models) shows it. For the Seedance models it depends on the size, and each model's page lists the price of every size. The whole price is held when the job starts and charged when the job completes.
 - A job that fails is charged only for the work done before it failed, and nothing when that is zero. The rest of the held price is returned.
 - A job with no final status 24 hours after it started is charged the held price. So is a failed job whose cost cannot be confirmed for 24 hours.
 - A create call answered with HTTP 503 `video_submit_unconfirmed` or `video_record_failed` is charged, because a video may have been made. It carries `x-should-retry: false`: do not retry it automatically.
