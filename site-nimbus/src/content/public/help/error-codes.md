@@ -616,6 +616,16 @@ For requests in the Anthropic format, the two capacity errors use the Anthropic 
 2. Enable fallback models
 3. Check provider status
 
+### Errors passed on from the model provider
+
+On the OpenAI-format routes (`/v1/chat/completions`, `/v1/responses` and the others), an error that comes from the model provider carries only fixed values:
+
+- `type` is one of `invalid_request_error`, `authentication_error`, `permission_error`, `not_found_error`, `rate_limit_error`, `server_error`, `api_error`, `insufficient_quota`, `overloaded_error`, `upstream_error` or `upstream_api_error`, or is empty. Any other provider value is returned as `upstream_error`.
+- `code` is one of the codes the API knows, such as `context_length_exceeded`, `rate_limit_exceeded` or `model_not_found`, or is `null`. Any other provider value, including a number, is returned as `bad_response`.
+- `param` is set only when it names a parameter the API can match to your request. Otherwise it is empty.
+
+Branch on the HTTP status first, and treat `upstream_error` and `bad_response` as the catch-all values.
+
 ---
 
 ## Model-Specific Errors

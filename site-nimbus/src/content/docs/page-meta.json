@@ -315,8 +315,8 @@
     "readingMinutes": 3
   },
   "default:help/error-codes": {
-    "updated": "2026-12-22T03:56:50Z",
-    "sourceSha256": "e7ad151bf91b96e14c88ffaaab1ee7f38214f2d255c08dbe3454b0b572fde594",
+    "updated": "2026-12-25T14:08:48Z",
+    "sourceSha256": "7e881bc87b99dd2013854bf1394a99b695ab685db45ce559ccb216000dcc843d",
     "readingMinutes": 7
   },
   "default:help/faq": {
