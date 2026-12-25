@@ -6,8 +6,8 @@ Chatbox AI is a graphical chat interface designed for **interacting with APIs vi
 
 Visit the **[Chatbox AI Official Website](https://chatboxai.app/zh-TW)** to download the appropriate version for your computer system. Chatbox AI also offers mobile versions for Android and iOS.
 
-![image](/assets/images/chatbox_0-f6502e91c9e9c01f.png)
-![image](/assets/images/chatbox_1-64f44e60e420f581.png)
+![image](/assets/images/chatbox_0-eb1ce8571121acaf.png)
+![image](/assets/images/chatbox_1-07aeae02d2a6569d.png)
 
 ### Setting Up API Key
 

@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "34d69f89d2235f384b012d402fee47803d448540",
-  "buildId": "34d69f89d2235f384b012d402fee47803d448540.43ef55418953",
+  "sourceSha": "60f03e241a7edf1ab488d185d6bc061c69f0486e",
+  "buildId": "60f03e241a7edf1ab488d185d6bc061c69f0486e.43ef55418953",
   "documents": [
     {
       "id": "page:index",
@@ -1311,9 +1311,9 @@
       },
       "markdown": {
         "path": "/installation/chatbox.md",
-        "sha256": "2b6df4731f396781cb1e3e5a1856bae3be320000a38265ee67ce68213df3ad29"
+        "sha256": "2dcc924e6dfc6e0a4e8ec08d27641fbc03c59bc84e54919661342c979e990afb"
       },
-      "contentSha256": "2b6df4731f396781cb1e3e5a1856bae3be320000a38265ee67ce68213df3ad29"
+      "contentSha256": "2dcc924e6dfc6e0a4e8ec08d27641fbc03c59bc84e54919661342c979e990afb"
     },
     {
       "id": "default:installation/claude-code",
