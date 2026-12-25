@@ -149,6 +149,87 @@ Use this sequence for predictable organization access:
 9. Create project keys or service accounts for shared services.
 10. Review API keys, admin keys, usage, and audit logs after access changes.
 
+## Audit log
+
+The organization audit log lists administrative actions, such as changes to members, roles, projects, keys and billing.
+
+You can search by actor, target or detail, and filter by action, category, result, project, actor type (user, admin API key or system) and date range. **Export audit log** downloads the matching events as CSV or JSON. One export holds at most 50,000 events. If more events match, the export is refused: narrow the filters and try again.
+
+## Admin API
+
+Organization admin keys (`sk-admin_...`) can manage admin keys, projects, project members, service accounts and project keys from scripts. The paths and shapes follow OpenAI's organization administration API. For usage and costs, see [Organization Usage and Costs](/api/utilities/organization-usage-costs).
+
+```bash
+curl https://api.apertis.ai/v1/organization/projects \
+  -H "Authorization: Bearer sk-admin_your_key"
+```
+
+The organization is always the key's own. A key with **All** permission can call every endpoint below. A **Read-only** key can call the `GET` ones. A **Restricted** key needs `<family>.read` or `<family>.write` in the families listed, or `organization_administration` for all of them. A write also requires that the member who created the key can still do that action in the dashboard. Errors use the OpenAI shape, `{"error": {"message", "type", "param", "code"}}`.
+
+### Admin keys
+
+Permission family: `admin_api_keys`.
+
+| Method and path | Action |
+|---|---|
+| `GET /v1/organization/admin_api_keys` | List |
+| `POST /v1/organization/admin_api_keys` | Create. Body: `name`, `permission_mode` (`all`, the default, `read_only` or `restricted`), `restricted_permissions` (required for `restricted`) |
+| `GET /v1/organization/admin_api_keys/{key_id}` | Read one |
+| `DELETE /v1/organization/admin_api_keys/{key_id}` | Revoke |
+
+A new key's secret is in `value`, and is returned only by the create call. A key cannot create a key with permissions it does not hold.
+
+### Projects
+
+Permission family: `projects`.
+
+| Method and path | Action |
+|---|---|
+| `GET /v1/organization/projects` | List projects that are not archived |
+| `POST /v1/organization/projects` | Create. Body: `name` (required), `external_key_id` |
+| `GET /v1/organization/projects/{project_id}` | Read one |
+| `POST /v1/organization/projects/{project_id}` | Update `name` or `external_key_id` |
+| `POST /v1/organization/projects/{project_id}/archive` | Archive and disable the project's keys. The default project cannot be archived |
+
+Projects cannot be created on a Personal organization.
+
+### Project members
+
+Permission family: `project_users`. The paths start with `/v1/organization/projects/{project_id}`.
+
+| Method and path | Action |
+|---|---|
+| `GET .../users` | List |
+| `POST .../users` | Add an organization member. Body: `user_id` or `email`, and `role` (`member`, the default, or `owner`) |
+| `GET .../users/{user_id}` | Read one |
+| `POST .../users/{user_id}` | Change `role` |
+| `DELETE .../users/{user_id}` | Remove from the project |
+
+### Service accounts
+
+Permission family: `service_accounts`.
+
+| Method and path | Action |
+|---|---|
+| `GET .../service_accounts` | List |
+| `POST .../service_accounts` | Create. Body: `name`. The response carries the new API key in `api_key.value`, once |
+| `GET .../service_accounts/{service_account_id}` | Read one |
+| `DELETE .../service_accounts/{service_account_id}` | Delete the account and disable its keys |
+
+Service accounts cannot be created on a Personal organization.
+
+### Project API keys
+
+Permission family: `project_api_keys`.
+
+| Method and path | Action |
+|---|---|
+| `GET .../api_keys` | List enabled, unexpired keys, newest first |
+| `GET .../api_keys/{api_key_id}` | Read one |
+| `DELETE .../api_keys/{api_key_id}` | Revoke permanently |
+
+The lists of admin keys, projects and project keys are paged: `limit` is 1 to 100 (default 20), and `after` takes the last ID of the previous page.
+
 ## API Keys and Member Removal
 
 Organization API keys are tied to an organization and, when applicable, to a project and owner.

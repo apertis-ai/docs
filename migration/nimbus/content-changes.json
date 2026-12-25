@@ -1,6 +1,16 @@
 {
   "note": "Content edits made after the cutover. dist.check compares each page with the frozen legacy link sets and heading ids in route-inventory.json; an edit that changes a page's links or removes a heading id is recorded here, against the commit that made it and the decision that allowed it. Every entry must still match the built page.",
   "documents": {
+    "default:billing/balance-alerts-and-webhooks": {
+      "commit": "9335b29",
+      "decision": "docs catch-up: the webhooks page gained the video job events, which link the Video API",
+      "links": { "added": ["/api/audio-video/video"] }
+    },
+    "default:authentication/organizations": {
+      "commit": "9335b29",
+      "decision": "docs catch-up: the organization page gained the admin API reference, which links the usage and costs page",
+      "links": { "added": ["/api/utilities/organization-usage-costs"] }
+    },
     "default:authentication/api-keys": {
       "commit": "0e7d15f",
       "decision": "https://github.com/theQuert/stima-api/issues/5221 (sk-apx_ API key format; the three key-type headings now name the new prefixes) ; also https://github.com/theQuert/stima-api/issues/11203 (credits and plan-allowance wording; headings that said quota were renamed)",
@@ -42,8 +52,8 @@
     },
     "api:audio-video/video": {
       "commit": "e487619",
-      "decision": "https://github.com/apertis-ai/docs/issues/4 (retired model IDs and gateway request contract audit, operator 2026-10-06)",
-      "links": { "added": ["/api/sdks/python-sdk/video", "/models"], "removed": ["/api/text-generation/chat-completions", "/api/utilities/models", "/api/vision/images-api"] },
+      "decision": "https://github.com/apertis-ai/docs/issues/4 (retired model IDs and gateway request contract audit, operator 2026-10-06) ; also the completion notification section added by commit 9335b29",
+      "links": { "added": ["/api/sdks/python-sdk/video", "/models", "/billing/balance-alerts-and-webhooks"], "removed": ["/api/text-generation/chat-completions", "/api/utilities/models", "/api/vision/images-api"] },
       "headings": { "removed": ["create-video", "http-request", "authentication", "parameters", "required-parameters", "optional-parameters", "image-reference-limits-by-model", "sora-2-specific-parameters", "response-format", "response-fields", "query-video-status", "http-request-1", "query-parameters", "response-format-1", "pendingprocessing", "completed", "response-fields-1", "example-usage", "python---complete-workflow", "javascript---complete-workflow", "with-frame-references-veo2-fast-frames", "sora-2-complete-workflow", "sora-2-with-character-creation", "alternative-api-v1videos", "create-video-with-reference-image", "http-request-2", "parameters-multipartform-data", "response-format-2", "get-video-status", "http-request-3", "response-format-3", "get-video-content", "http-request-4", "example-complete-workflow", "sora-2-extended-api", "create-video-sora", "http-request-5", "parameters-multipartform-data-1", "character-parameters", "response-format-4", "get-video-status-sora", "http-request-6", "response-format-5", "response-fields-2", "get-video-content-sora", "http-request-7", "response-format-6", "remix-video-sora", "http-request-8", "parameters-1", "response-format-7", "create-character", "http-request-9", "parameters-2", "response-format-8", "response-fields-3", "example-complete-sora-workflow-with-characters", "supported-models", "veo-models", "sora-models", "sora-2-chat-completions-api", "http-request-10", "parameters-3", "streaming-response", "python-example", "javascript-example", "error-responses", "related-topics"] }
     },
     "api:embeddings/embeddings-api": {

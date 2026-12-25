@@ -1,6 +1,6 @@
 # Low Credits Alerts and Webhooks
 
-Apertis can tell you when your credits run low, by email and by a signed webhook to your own application or a Slack channel. Both use the same alert threshold. Webhooks can also tell you when a key hits a limit, when a key's spend looks unusual, and when a model is deprecated or its price changes.
+Apertis can tell you when your credits run low, by email and by a signed webhook to your own application or a Slack channel. Both use the same alert threshold. Webhooks can also tell you when a key hits a limit, when a key's spend looks unusual, when a model is deprecated or its price changes, and when a [video job](/api/audio-video/video) ends.
 
 ## Set the alert threshold
 
@@ -44,6 +44,8 @@ Treat the Slack URL like a password: anyone who has it can post to your channel.
 | `key.spend_spike` | A key's spend looks unusual against its own history (at most once per key per UTC hour). |
 | `model.deprecated` | A listed model got a deprecation date. |
 | `model.price_changed` | A listed price of a model changed. A newly listed model sends nothing. |
+| `video.completed` | A video job you started finished. |
+| `video.failed` | A video job you started failed. |
 | `webhook.test` | You sent a test event from the dashboard. |
 
 Every event is a JSON `POST` with this shape:
@@ -81,7 +83,10 @@ That table describes `balance.low`. The other events carry these `data` fields:
 | `key.spend_spike` | `key_id`, `key_name`, `rule`, `window_spend_usd`, `baseline_peak_usd`, `contained` (whether the key was throttled for an hour) |
 | `model.deprecated` | `model_id`, `deprecated_at` |
 | `model.price_changed` | `model_id`, `component`, `unit`, `old_value`, `new_value`, `effective_at` (RFC 3339) |
+| `video.completed`, `video.failed` | The video job as [`GET /v1/videos/{id}`](/api/audio-video/video) returns it: `id`, `object`, `model`, `status`, `progress`, `created_at`, `size`, `seconds`. A completed job adds `completed_at`, and `expires_at` when known. A failed job adds `error` with `code` and `message`. |
 | `webhook.test` | `endpoint_id` |
+
+Video events go to the endpoints of the member who started the job. Each is sent once per job. For a job billed to an organization, nothing is sent once that member can no longer use its credits.
 
 ### Headers
 

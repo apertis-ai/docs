@@ -133,6 +133,10 @@ A failed job carries an `error` with a `code` and a `message`:
 
 A job can be read only by the account, organization and workspace that started it, for 30 days. After that, and for a key of anyone else, the answer is HTTP 404 `video_not_found`.
 
+## Completion notification
+
+You do not have to poll until the job ends. Subscribe a [webhook endpoint](/billing/balance-alerts-and-webhooks) to `video.completed` and `video.failed`. The event is sent to the endpoints of the member who started the job, and its `data` is the job as this API returns it.
+
 ## Download the file
 
 Download the file soon after the job completes. `expires_at` on the job, when present, says until when it is kept.

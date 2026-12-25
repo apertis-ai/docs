@@ -129,7 +129,7 @@ No, the subscription allowance resets at each billing cycle and doesn't roll ove
 
 From December 3, 2026, you can refund the unused credit from a card top-up yourself from the Billing page, within 7 days (168 hours) of paying. Bank transfer and other non-card payments, disputed payments and subscription payments are not covered. See the Pay As You Go billing guide and the [Refund Policy](https://apertis.ai/refund).
 
-For other refund requests, contact support at hi@apertis.ai. Refunds are handled case-by-case.
+For other refund requests, contact support at hi@apertis.ai. There is no general refund window; requests the [Refund Policy](https://apertis.ai/refund) still allows, such as a duplicate charge, an unauthorized payment or rights under local law, are reviewed.
 
 ---
 
@@ -349,7 +349,22 @@ Yes, you can set IP whitelists for each API key in the dashboard.
 
 ### How do I delete my account?
 
-Contact support at hi@apertis.ai to request account deletion.
+Go to **Settings > Security** and choose **Delete account**, then confirm in the dialog. You are asked to confirm your identity first. Deletion is permanent: your API keys stop working and your remaining credits are lost.
+
+The account cannot be deleted yet in these cases:
+
+- A subscription is active. Cancel it, and delete the account after it ends.
+- You paid for credits by card in the last 120 days, or a payment, refund or dispute is still open.
+- You are the last owner of a team organization.
+
+### Can I download my data before I delete my account?
+
+Yes. The **Delete account** dialog has a **Download your data first** section with two files:
+
+- **Usage history (CSV)**: your recent requests, in the same columns as the usage export.
+- **Account and API keys (CSV)**: your account details and one row per API key. Key values are never included.
+
+Download them before you confirm. The [Privacy Policy](https://apertis.ai/privacy) says what is kept after deletion.
 
 ### Can I have multiple accounts?
 
