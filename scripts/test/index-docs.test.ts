@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+const SCRIPT = fileURLToPath(new URL('../index-docs.ts', import.meta.url))
+const SERVICES = new URL('./index-docs-services.mjs', import.meta.url).href
+const PAGE = '# Quick start\n\nOpen the dashboard.\n\n## Create a key\n\nNew text.\n'
+const HASH = createHash('sha256').update(PAGE).digest('hex')
+
+type Doc = { id: number; file_path: string; title: string; url_path: string; content_hash: string | null }
+type State = { documents: Doc[]; chunks: { document_id: number; content: string }[]; jina: 'ok' | 'fail' }
+
+function run(state: State) {
+  const cwd = mkdtempSync(path.join(tmpdir(), 'index-docs-'))
+  mkdirSync(path.join(cwd, 'docs'))
+  writeFileSync(path.join(cwd, 'docs/quick-start.md'), PAGE)
+  const file = path.join(cwd, 'state.json')
+  writeFileSync(file, JSON.stringify(state))
+  const child = spawnSync(process.execPath, ['--import', SERVICES, SCRIPT], {
+    cwd,
+    encoding: 'utf8',
+    env: { PATH: process.env.PATH, SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_KEY: 'service-key', JINA_API_KEY: 'jina-key', STATE_FILE: file },
+  })
+  return { code: child.status, log: child.stdout + child.stderr, state: JSON.parse(readFileSync(file, 'utf8')) as State }
+}
+
+const indexed = (jina: State['jina']): State => ({
+  documents: [{ id: 7, file_path: 'docs/quick-start.md', title: 'Quick start', url_path: '/quick-start', content_hash: 'old' }],
+  chunks: [{ document_id: 7, content: 'Old text.' }],
+  jina,
+})
+
+test('a page that changed after its first indexing gets its new text', () => {
+  const { code, log, state } = run(indexed('ok'))
+  assert.equal(code, 0, log)
+  assert.deepEqual(state.documents.map((d) => [d.id, d.content_hash]), [[7, HASH]], log)
+  assert.deepEqual(state.chunks.map((c) => c.content), ['Quick start\n\n# Quick start\n\nOpen the dashboard.', 'Quick start > Create a key\n\nNew text.'])
+})
+
+test('a new page gets indexed', () => {
+  const { code, log, state } = run({ documents: [], chunks: [], jina: 'ok' })
+  assert.equal(code, 0, log)
+  assert.deepEqual(state.documents.map((d) => [d.file_path, d.content_hash]), [['docs/quick-start.md', HASH]], log)
+  assert.equal(state.chunks.length, 2)
+})
+
+test('a page that could not be indexed fails the run, keeps its old text and is tried again', () => {
+  const failed = run(indexed('fail'))
+  assert.equal(failed.code, 1, failed.log)
+  assert.deepEqual(failed.state.chunks.map((c) => c.content), ['Old text.'])
+  const retried = run({ ...failed.state, jina: 'ok' })
+  assert.equal(retried.code, 0, retried.log)
+  assert.equal(retried.state.chunks.length, 2)
+})
