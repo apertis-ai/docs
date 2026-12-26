@@ -205,8 +205,8 @@
     "readingMinutes": 6
   },
   "api:utilities/fallback-models": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "a674f265fb79a7a23bae165b034879a83bfcfeb60ae9d0c38fae8d5cc6f4228b",
+    "updated": "2026-12-26T02:48:37Z",
+    "sourceSha256": "cfd3994ced0c7fc64de2d54f4513ae9b22872de78248f027aadbe3c336df5adc",
     "readingMinutes": 6
   },
   "api:utilities/models": {
