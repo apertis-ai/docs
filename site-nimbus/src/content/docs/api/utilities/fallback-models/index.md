@@ -77,6 +77,22 @@ Save one list of up to 5 models for your whole account under **Fallback models**
 - **Off for one request**: send `"fallback_enabled": false`.
 - **Not used by**: a key that bills an organization's shared balance, or a key that belongs to a service account.
 
+### Default Model
+
+Choose one model for your account under **Default model** in [Preferences](https://apertis.ai/setting?tab=preferences). A request that names no model is handled as if it had named this one, at that model's price and limits.
+
+```json
+{
+  "messages": [{"role": "user", "content": "Hello, how are you?"}]
+}
+```
+
+- **Endpoints**: Chat Completions, Completions and Responses.
+- **When it is used**: `model` is missing, `null` or empty, and the request has no `models`. A request that names a model never uses it.
+- **With `fallback_models`**: the default model is tried first, then the list.
+- **When it is not used**: a default that the key or your plan does not allow is not used. The request then gets the same error as without a default.
+- **Not used by**: a key that bills an organization's shared balance, or a key that belongs to a service account.
+
 ## Parameter Reference
 
 ### `fallback_models`
