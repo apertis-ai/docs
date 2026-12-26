@@ -64,6 +64,16 @@ Rules:
 
 You can also pre-configure fallback models in your API Token settings, which will automatically apply to all requests using that token.
 
+### Account-Level Configuration
+
+Save one list of up to 5 models for your whole account under **Fallback models** in [Preferences](https://apertis.ai/setting?tab=preferences). It is used when neither the request nor its key has fallback models.
+
+- **Endpoints**: Chat Completions, Completions and Responses.
+- **Timeout**: 30,000 milliseconds for each model.
+- **Models**: a model that the key or your plan does not allow is skipped, and the next one is tried.
+- **Off for one request**: send `"fallback_enabled": false`.
+- **Not used by**: a key that bills an organization's shared balance, or a key that belongs to a service account.
+
 ## Parameter Reference
 
 ### `fallback_models`
@@ -272,7 +282,8 @@ This sets the per-model fallback timeout (5–300 seconds) at the token level, a
 
 1. **Request Level** - `fallback_*` parameters in API request (highest priority)
 2. **Token Level** - Fallback model configuration in API Token settings (configurable at **Settings → API Keys**)
-3. **System Default** - 15 second per-attempt timeout, fallback disabled
+3. **Account Level** - **Fallback models** in **Settings → Preferences**, when neither of the above names a model
+4. **System Default** - 15 second per-attempt timeout, fallback disabled
 
 ## Best Practices
 

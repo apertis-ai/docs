@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "60e1db794f2e7b9822e5a0b40fb199f4ac9013ec",
-  "buildId": "60e1db794f2e7b9822e5a0b40fb199f4ac9013ec.43ef55418953",
+  "sourceSha": "35fe87f6658ffaa4ff2beea9dac15bd5268d7633",
+  "buildId": "35fe87f6658ffaa4ff2beea9dac15bd5268d7633.43ef55418953",
   "documents": [
     {
       "id": "page:index",
@@ -771,9 +771,9 @@
       },
       "markdown": {
         "path": "/api/utilities/fallback-models.md",
-        "sha256": "36e9f1f44edb0da50fd0fce55ae5c521a36b8f5c2a80620d453d9d432801fea2"
+        "sha256": "3235280f62dd550acdf5262b4706a5ca021d76b8da85f1021d85317c2e031c0c"
       },
-      "contentSha256": "36e9f1f44edb0da50fd0fce55ae5c521a36b8f5c2a80620d453d9d432801fea2"
+      "contentSha256": "3235280f62dd550acdf5262b4706a5ca021d76b8da85f1021d85317c2e031c0c"
     },
     {
       "id": "api:utilities/models",
