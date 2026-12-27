@@ -1,7 +1,7 @@
 {
   "api:index": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "8b7bcbe764ec194479749dea367fa7811405ae22da882e0904b0ec74e128b20a",
+    "updated": "2026-12-27T08:23:13Z",
+    "sourceSha256": "2b0d4b39ee9443f5cdd8472e090b92247b3aa137b5040d45bcfee90888bdbf99",
     "readingMinutes": 3
   },
   "api:audio-video/audio": {
@@ -10,8 +10,8 @@
     "readingMinutes": 7
   },
   "api:audio-video/video": {
-    "updated": "2026-12-25T14:58:33Z",
-    "sourceSha256": "4a33c33ab8d6b18b7d75491b843f55a3598196c39837afe98d1bba95d49f7008",
+    "updated": "2026-12-27T01:20:54Z",
+    "sourceSha256": "f8947ebdbcaf801734baadc53f723cbb373a882813b77d69b64b0aa02db01f34",
     "readingMinutes": 5
   },
   "api:embeddings/embeddings-api": {
@@ -140,8 +140,8 @@
     "readingMinutes": 3
   },
   "api:text-generation/chat-completions": {
-    "updated": "2026-12-22T10:36:24Z",
-    "sourceSha256": "47ed3165dffa7f94ebd0ac3fd1a5ab2b8e8cc90ef8877b67138b7dff9e30bc0c",
+    "updated": "2026-12-27T08:23:13Z",
+    "sourceSha256": "ff72a62425e1b81f3e817e92ca2000d66cd0c0d1314ba11313375336f548a2e3",
     "readingMinutes": 2
   },
   "api:text-generation/context-compression": {
@@ -150,8 +150,8 @@
     "readingMinutes": 7
   },
   "api:text-generation/messages": {
-    "updated": "2026-12-25T14:58:33Z",
-    "sourceSha256": "397bb3750c9c0aa38940ac470210317c82007e30be0ca073c0b63be7d3497804",
+    "updated": "2026-12-27T04:23:11Z",
+    "sourceSha256": "55c7ba1e984f08baba7a0b3c241833238c216c7116761f50ec08b1cc47bd6d3c",
     "readingMinutes": 7
   },
   "api:text-generation/prompt-cache": {
@@ -255,8 +255,8 @@
     "readingMinutes": 8
   },
   "default:billing/balance-alerts-and-webhooks": {
-    "updated": "2026-12-25T14:58:33Z",
-    "sourceSha256": "0026bdfe381a41cfe54b5c41b4efd06f30a4a4e62ed00e25ed956b81042eac8c",
+    "updated": "2026-12-27T04:49:51Z",
+    "sourceSha256": "8a29d8be4906e18052f05263d1d6844c4dcdb12dc526afedd1a375f44e7e66a4",
     "readingMinutes": 6
   },
   "default:billing/payment-methods": {

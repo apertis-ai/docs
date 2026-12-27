@@ -129,7 +129,7 @@ A failed job carries an `error` with a `code` and a `message`:
 | `video_generation_cancelled` | The job was cancelled before it was finished. |
 | `video_generation_expired` | The job was not finished in time. |
 
-A job can be read only by the account, organization and workspace that started it, for 30 days. After that, and for a key of anyone else, the answer is HTTP 404 `video_not_found`.
+A job can be read only by the account, organization and workspace that started it, for 30 days. After that, and for a key of anyone else, the answer is HTTP 404 `video_not_found`. The `X-Apertis-Workspace` header does not change which jobs a key can read: it only selects the workspace a request is billed to.
 
 ## Completion notification
 
