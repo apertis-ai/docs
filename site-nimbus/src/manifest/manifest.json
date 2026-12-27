@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "2d116eb28423ad7ce546e973652951b8e8501a39",
-  "buildId": "2d116eb28423ad7ce546e973652951b8e8501a39.43ef55418953",
+  "sourceSha": "14cf108493bf92d4e02a0d02b57e93783209c413",
+  "buildId": "14cf108493bf92d4e02a0d02b57e93783209c413.43ef55418953",
   "documents": [
     {
       "id": "page:index",
@@ -33,9 +33,9 @@
       },
       "markdown": {
         "path": "/api/index.md",
-        "sha256": "5fd0195f48cc4c439d71632e07d89fead22eb5fb808b6c0a2277e7175d7d5218"
+        "sha256": "ebfb59b3d3631c7e177828e0331928941963652c70a586e8b3e5b783325a92a0"
       },
-      "contentSha256": "5fd0195f48cc4c439d71632e07d89fead22eb5fb808b6c0a2277e7175d7d5218"
+      "contentSha256": "ebfb59b3d3631c7e177828e0331928941963652c70a586e8b3e5b783325a92a0"
     },
     {
       "id": "api:audio-video/audio",
@@ -537,9 +537,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/chat-completions.md",
-        "sha256": "a9853b4b7d6001456455c19c4d131069f506431627c8d2fe1b4a5c08297f15b7"
+        "sha256": "7426be9f1aa6cc6e4d347db3f4030bdff56cf6e22770b2443974abcb56c55e38"
       },
-      "contentSha256": "a9853b4b7d6001456455c19c4d131069f506431627c8d2fe1b4a5c08297f15b7"
+      "contentSha256": "7426be9f1aa6cc6e4d347db3f4030bdff56cf6e22770b2443974abcb56c55e38"
     },
     {
       "id": "api:text-generation/context-compression",
@@ -951,9 +951,9 @@
       },
       "markdown": {
         "path": "/billing/balance-alerts-and-webhooks.md",
-        "sha256": "8a29d8be4906e18052f05263d1d6844c4dcdb12dc526afedd1a375f44e7e66a4"
+        "sha256": "0026bdfe381a41cfe54b5c41b4efd06f30a4a4e62ed00e25ed956b81042eac8c"
       },
-      "contentSha256": "8a29d8be4906e18052f05263d1d6844c4dcdb12dc526afedd1a375f44e7e66a4"
+      "contentSha256": "0026bdfe381a41cfe54b5c41b4efd06f30a4a4e62ed00e25ed956b81042eac8c"
     },
     {
       "id": "default:billing/payment-methods",

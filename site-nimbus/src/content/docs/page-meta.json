@@ -1,7 +1,7 @@
 {
   "api:index": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "8b7bcbe764ec194479749dea367fa7811405ae22da882e0904b0ec74e128b20a",
+    "updated": "2026-12-27T08:23:13Z",
+    "sourceSha256": "2b0d4b39ee9443f5cdd8472e090b92247b3aa137b5040d45bcfee90888bdbf99",
     "readingMinutes": 3
   },
   "api:audio-video/audio": {
@@ -140,8 +140,8 @@
     "readingMinutes": 3
   },
   "api:text-generation/chat-completions": {
-    "updated": "2026-12-22T10:36:24Z",
-    "sourceSha256": "47ed3165dffa7f94ebd0ac3fd1a5ab2b8e8cc90ef8877b67138b7dff9e30bc0c",
+    "updated": "2026-12-27T08:23:13Z",
+    "sourceSha256": "ff72a62425e1b81f3e817e92ca2000d66cd0c0d1314ba11313375336f548a2e3",
     "readingMinutes": 2
   },
   "api:text-generation/context-compression": {

@@ -104,6 +104,7 @@ console.log(response.choices[0].message.content);
 | `max_tokens` | integer | Maximum tokens in the response |
 | `top_p` | number | Nucleus sampling threshold (0-1) |
 | `stream` | boolean | Enable streaming. Default: false |
+| `tools` | array | Tools/functions the model can call. The field order and the numbers in `parameters` reach the model as you send them; an integer above 2^53 keeps every digit |
 | `compression` | object | [Context compression](/api/text-generation/context-compression) configuration |
 
 ### Context Compression
