@@ -364,7 +364,7 @@ test('the desktop TOC follows the legacy rule: h3s show only under the active h2
   await page.goto(base + '/api/', { waitUntil: 'load' });
   // "Choosing an API format" (docs-reader-features) is now the first h2, so it is active at the top and the
   // Quick Links h3s stay hidden.
-  assert.deepEqual(await visible(), ['Choosing an API format', 'Quick Links', 'Base URL', 'Authentication']);
+  assert.deepEqual(await visible(), ['Choosing an API format', 'Quick Links', 'Base URL', 'Authentication', 'Request body']);
   await context.close();
 });
 
