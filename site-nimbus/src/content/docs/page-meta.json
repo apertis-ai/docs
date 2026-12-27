@@ -155,8 +155,8 @@
     "readingMinutes": 7
   },
   "api:text-generation/prompt-cache": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "9da4f8b0561a420ab697826cc894baaecccaa016466634de9e096bdfe29e2a74",
+    "updated": "2026-12-27T00:38:28Z",
+    "sourceSha256": "b85f3b393e19e6e2067084d7be03958ff6757f1c353f93a6057f7b1e60e58d94",
     "readingMinutes": 2
   },
   "api:text-generation/responses": {
