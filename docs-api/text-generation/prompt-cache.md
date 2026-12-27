@@ -1,53 +1,45 @@
 ---
-description: "How Apertis Prompt Cache works: cache keys, hit conditions and invalidation. Cache hits do not consume credits."
+description: "How prompt caching works on Apertis: which requests read a cached prompt, what cached tokens cost, and where usage reports them."
 ---
 
 # Prompt Cache
 
 ## Overview
 
-Apertis includes a powerful Prompt Cache feature that significantly improves system performance, reduces processing time for repeated requests, and lowers API costs. When the same prompt is requested multiple times, the system returns results directly from the cache without calling the upstream AI model again.
+When requests start with the same long prefix, the model provider can keep that prefix in its prompt cache. Later requests read it from the cache instead of processing it again. Cached input tokens usually cost less than new ones.
 
-:::tip Free Feature
-Prompt Cache is completely **free** for all Apertis users. Cache hits do not consume any credits from your account.
-:::
+The model still generates a new answer for every request. Apertis does not return a stored response for a repeated prompt.
 
-## Key Features
+## Using the Cache
 
-### Core Benefits
-- **Performance Boost**: Cache hits reduce response time from seconds to milliseconds
-- **Zero Cost**: Cache hits are completely free — no credits consumed
-- **Exact Matching**: Supports exact-match cache responses
-- **Automatic Management**: Built-in TTL (Time To Live) mechanism automatically cleans expired cache
+- **Claude models:** mark the end of the prefix with `cache_control`. Without it, the whole prompt is billed at the input price. See [Messages](/api/text-generation/messages#prompt-cache-billing).
+- **Other models with prompt caching:** send the same prefix again. No parameter is needed.
 
-### Technical Architecture
-- **Cache Strategy**: LRU (Least Recently Used) eviction policy
-- **Concurrency Safe**: Supports cache operations in high-concurrency environments
-- **Fault Tolerance**: Automatically falls back to normal request flow when cache fails
+A request reads the cache only when its prefix is the same as an earlier one:
 
-## Cache Strategy
+- Put the fixed parts first: tools, system message, documents, examples.
+- Put the parts that change last: the user's question, dates, ids.
+- Use the same model.
 
-### Cache Key Generation
+A cached prefix expires after a time the provider sets, and short prompts are not cached. A cache read is never guaranteed.
 
-The system generates unique cache keys using:
-- Model name
-- Prompt content
-- System message
-- Temperature parameter
-- Other relevant parameters
+## Prices
 
-### Cache Hit Conditions
+Each [model's page](https://apertis.ai/models) lists its cache prices, and they are the same on every route that serves the model:
 
-A cache hit requires:
-1. Exact same prompt content
-2. Same model and parameter settings
-3. Cache item not expired
-4. Cache size within limits
+| Price | Applies to |
+|---|---|
+| Cache Read | Input tokens read from the cache |
+| Cache Write (5m) | Input tokens written to the 5-minute cache |
+| Cache Write (1h) | Input tokens written to the 1-hour cache |
 
-### Cache Invalidation
+These prices are for pay-as-you-go. A subscription request uses its plan's fixed rate, whether or not it reads the cache.
 
-Cache invalidates when:
-- Exceeds TTL setting
-- Redis storage space insufficient
-- Manual cache clearing
-- System restart (if not persisted)
+## Checking Cache Use
+
+| Endpoint | Field |
+|---|---|
+| Chat Completions | `usage.prompt_tokens_details.cached_tokens` |
+| Messages | `usage.cache_read_input_tokens` and `usage.cache_creation_input_tokens` |
+
+[Request lookup](/api/utilities/request-lookup) returns the cache reads and writes of one request, with the amount charged.
