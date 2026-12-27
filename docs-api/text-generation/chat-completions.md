@@ -84,7 +84,7 @@ console.log(response.choices[0].message.content);
 | `max_tokens` | integer | Maximum tokens in the response |
 | `top_p` | number | Nucleus sampling threshold (0-1) |
 | `stream` | boolean | Enable streaming. Default: false |
-| `tools` | array | Tools/functions the model can call. The field order and the numbers in `parameters` reach the model as you send them; an integer above 2^53 keeps every digit |
+| `tools` | array | Tools/functions the model can call. The field order and the numbers in `parameters` reach the model as you send them; an integer above 2^53 keeps every digit. The `arguments` of a tool call in the answer, whole or streamed, reach you with the field order and the digits the model's provider sent |
 | `compression` | object | [Context compression](./context-compression) configuration |
 
 ### Context Compression
