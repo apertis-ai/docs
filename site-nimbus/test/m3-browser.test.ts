@@ -346,7 +346,7 @@ test('the desktop TOC follows the legacy rule: h3s show only under the active h2
   const { context, page } = await open(CHAT);
   const visible = () => page.$$eval('.doc-page__toc a', (as: HTMLElement[]) => as.filter((a) => a.offsetParent !== null).map((a) => a.textContent!.trim()));
   const active = () => page.$$eval('.doc-page__toc a.active', (as: HTMLElement[]) => as.map((a) => a.textContent!.trim()));
-  assert.deepEqual(await visible(), ['HTTP Request', 'Optional Headers', 'Optional Parameters']);
+  assert.deepEqual(await visible(), ['HTTP Request', 'Optional Headers', 'Optional Parameters', 'Why an answer ended']);
   assert.deepEqual(await active(), ['HTTP Request']);
   // Next heading below the navbar but in the lower half of the viewport: the heading before it is active.
   const expected = await page.evaluate(() => {
@@ -360,7 +360,7 @@ test('the desktop TOC follows the legacy rule: h3s show only under the active h2
   await page.waitForFunction((id: string) => (document.querySelector('.doc-page__toc a.active') as HTMLAnchorElement | null)?.hash === `#${id}`, expected);
   await page.evaluate(() => document.getElementById('request-timeout')!.scrollIntoView());
   await page.waitForFunction(() => document.querySelector('.doc-page__toc a.active')?.textContent?.trim() === 'Request Timeout');
-  assert.deepEqual(await visible(), ['HTTP Request', 'Optional Headers', 'Optional Parameters', 'Context Compression', 'Request Timeout']);
+  assert.deepEqual(await visible(), ['HTTP Request', 'Optional Headers', 'Optional Parameters', 'Context Compression', 'Request Timeout', 'Why an answer ended']);
   await page.goto(base + '/api/', { waitUntil: 'load' });
   // "Choosing an API format" (docs-reader-features) is now the first h2, so it is active at the top and the
   // Quick Links h3s stay hidden.
