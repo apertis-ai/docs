@@ -140,8 +140,8 @@
     "readingMinutes": 3
   },
   "api:text-generation/chat-completions": {
-    "updated": "2026-12-27T16:38:18Z",
-    "sourceSha256": "02c66eb5316f68fc4366711cdf1fcb0d05cc31dce5c3af8276683fcca4dc67cb",
+    "updated": "2026-12-27T19:40:25Z",
+    "sourceSha256": "d78e0c099ed72f4c1869872d2f357be064ec38195e6d17d83299fffd6fdbf718",
     "readingMinutes": 3
   },
   "api:text-generation/context-compression": {

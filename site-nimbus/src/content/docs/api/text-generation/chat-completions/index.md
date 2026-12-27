@@ -269,4 +269,19 @@ For streaming requests, the timeout only applies to the initial connection phase
 
 </aside>
 
+## Why an answer ended
+
+`choices[0].finish_reason` says why the model stopped. In a stream it is in the last chunk that has a choice.
+
+| Value | Meaning |
+|-------|---------|
+| `stop` | The model finished its answer. |
+| `length` | The answer was cut at `max_tokens` or at the model's own output limit. The text may be incomplete. |
+| `tool_calls` | The model asks you to call one or more of your tools. |
+| `content_filter` | The provider's content filter stopped the answer. |
+
+A reasoning model counts its reasoning against `max_tokens`. With a small limit the answer can end with `length` and no text at all; raise `max_tokens` to get one.
+
+When a model declines a request with a refusal message, a whole answer has that message in `choices[0].message.refusal`, not in `content`.
+
 See also: [Fallback Models](/api/utilities/fallback-models) for per-model fallback timeout configuration.
