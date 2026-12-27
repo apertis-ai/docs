@@ -140,8 +140,8 @@
     "readingMinutes": 3
   },
   "api:text-generation/chat-completions": {
-    "updated": "2026-12-27T19:40:25Z",
-    "sourceSha256": "d78e0c099ed72f4c1869872d2f357be064ec38195e6d17d83299fffd6fdbf718",
+    "updated": "2026-12-27T20:40:06Z",
+    "sourceSha256": "978ddb309f66e5f96f0ea62dd33199c6615e8500758ae00d1926411bdb8c1a7c",
     "readingMinutes": 3
   },
   "api:text-generation/context-compression": {
@@ -150,9 +150,9 @@
     "readingMinutes": 7
   },
   "api:text-generation/messages": {
-    "updated": "2026-12-27T16:38:18Z",
-    "sourceSha256": "6d34d364a2e432c99447ab7db3e6752d6577278d3712d3efff55c56cea165bfe",
-    "readingMinutes": 7
+    "updated": "2026-12-27T20:40:06Z",
+    "sourceSha256": "7e0b615f36f11510bb8ea4f357a00ca97784261acb03c8470f8d2d37580dc756",
+    "readingMinutes": 8
   },
   "api:text-generation/prompt-cache": {
     "updated": "2026-12-27T00:38:28Z",
