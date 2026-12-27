@@ -282,6 +282,6 @@ For streaming requests, the timeout only applies to the initial connection phase
 
 A reasoning model counts its reasoning against `max_tokens`. With a small limit the answer can end with `length` and no text at all; raise `max_tokens` to get one.
 
-When a model declines a request with a refusal message, a whole answer has that message in `choices[0].message.refusal`, not in `content`.
+When a model declines a request with a refusal message, that message is in `choices[0].message.refusal`, not in `content`. In a stream it comes in pieces in `choices[0].delta.refusal`.
 
 See also: [Fallback Models](/api/utilities/fallback-models) for per-model fallback timeout configuration.

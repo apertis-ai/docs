@@ -366,6 +366,7 @@ SSE events returned:
 - `content_block_stop` - End of content block
 - `message_delta` - Final usage and stop reason
 - `message_stop` - Stream complete
+- `error` - The answer failed after the stream began; no `message_stop` follows
 
 ### Vision (Image Input)
 
@@ -572,6 +573,24 @@ const message = await client.messages.create({
   }
 }
 ```
+
+## Why an answer ended
+
+`stop_reason` says why the model stopped. In a stream it is in the `message_delta` event.
+
+| Value | Meaning |
+|-------|---------|
+| `end_turn` | The model finished its answer. |
+| `max_tokens` | The answer was cut at `max_tokens` or at the model's own output limit. The text may be incomplete. |
+| `stop_sequence` | One of your `stop_sequences` was generated. Claude models only; other models report `end_turn`. |
+| `tool_use` | The model asks you to call one or more of your tools. |
+| `refusal` | The model declined the request. With a non-Claude model, the text of the answer is its refusal message. |
+
+### When an answer fails
+
+An answer that fails before any of it is sent gets an HTTP error, never an empty message. If the request itself caused the failure, such as a prompt over the model's context length, the error is a `400` with `type` `invalid_request_error`; change the request before you send it again.
+
+A stream that fails after its first text ends with an `error` event and has no `message_stop`. The text you received is incomplete.
 
 ## Supported Models
 
