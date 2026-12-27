@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "d373651ec71ba30fdfbaac81f457ba9afbdf56f4",
-  "buildId": "d373651ec71ba30fdfbaac81f457ba9afbdf56f4.a6a487ce9df0",
+  "sourceSha": "d38c65d3599db459985521de4e4c8c9176bf7ce6",
+  "buildId": "d38c65d3599db459985521de4e4c8c9176bf7ce6.a6a487ce9df0",
   "documents": [
     {
       "id": "page:index",
@@ -537,9 +537,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/chat-completions.md",
-        "sha256": "575cfe244bad81835a76d6225e7d3cb06059ef834561c2c416f9084ca234f5de"
+        "sha256": "b94b728b0d260a3dd730fe3788349d2d63cca0b78f20e4f3f2ddf7aae9d76d63"
       },
-      "contentSha256": "575cfe244bad81835a76d6225e7d3cb06059ef834561c2c416f9084ca234f5de"
+      "contentSha256": "b94b728b0d260a3dd730fe3788349d2d63cca0b78f20e4f3f2ddf7aae9d76d63"
     },
     {
       "id": "api:text-generation/context-compression",
