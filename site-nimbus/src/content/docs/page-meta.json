@@ -10,8 +10,8 @@
     "readingMinutes": 7
   },
   "api:audio-video/video": {
-    "updated": "2026-12-25T14:58:33Z",
-    "sourceSha256": "4a33c33ab8d6b18b7d75491b843f55a3598196c39837afe98d1bba95d49f7008",
+    "updated": "2026-12-27T01:20:54Z",
+    "sourceSha256": "f8947ebdbcaf801734baadc53f723cbb373a882813b77d69b64b0aa02db01f34",
     "readingMinutes": 5
   },
   "api:embeddings/embeddings-api": {
