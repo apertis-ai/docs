@@ -97,7 +97,7 @@ Video events go to the endpoints of the member who started the job. Each is sent
 | Header | Value |
 |--------|-------|
 | `Apertis-Event-Id` | The event `id`. |
-| `Apertis-Signature` | `t=<unix seconds>,v1=<hex signature>` |
+| `Apertis-Signature` | `t=<unix seconds>,v1=<hex signature>`, with a second `v1` when two secrets sign. |
 | `Content-Type` | `application/json` |
 | `User-Agent` | `Apertis-Webhooks/1` |
 
@@ -108,6 +108,8 @@ Video events go to the endpoints of the member who started the job. Each is sent
 ```
 v1 = hex(HMAC_SHA256(secret, t + "." + raw_body))
 ```
+
+The header can carry more than one `v1`. That happens while an endpoint has two signing secrets, each of which signs the request. Accept the request when **any** `v1` matches, and ignore names you do not know.
 
 Verify against the raw bytes you received, before you parse the JSON. Reject a timestamp older than a few minutes, to stop replays.
 
@@ -122,15 +124,19 @@ const secret = process.env.APERTIS_WEBHOOK_SECRET;
 
 app.post("/apertis/webhook", express.raw({ type: "application/json" }), (req, res) => {
   const header = req.get("Apertis-Signature") ?? "";
-  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
+  const parts = header.split(",").map((p) => p.split("="));
+  const t = parts.find(([name]) => name === "t")?.[1];
+  const signatures = parts.filter(([name]) => name === "v1").map(([, value]) => value ?? "");
   const expected = crypto
     .createHmac("sha256", secret)
-    .update(Buffer.concat([Buffer.from(`${parts.t}.`), req.body]))
+    .update(Buffer.concat([Buffer.from(`${t}.`), req.body]))
     .digest("hex");
-  const fresh = Math.abs(Date.now() / 1000 - Number(parts.t)) < 300;
-  const valid =
-    parts.v1?.length === expected.length &&
-    crypto.timingSafeEqual(Buffer.from(parts.v1), Buffer.from(expected));
+  const fresh = Math.abs(Date.now() / 1000 - Number(t)) < 300;
+  const valid = signatures.some(
+    (value) =>
+      value.length === expected.length &&
+      crypto.timingSafeEqual(Buffer.from(value), Buffer.from(expected)),
+  );
   if (!fresh || !valid) return res.sendStatus(400);
 
   const event = JSON.parse(req.body);
@@ -150,10 +156,14 @@ secret = os.environ["APERTIS_WEBHOOK_SECRET"].encode()
 
 @app.post("/apertis/webhook")
 def apertis_webhook():
-    parts = dict(p.split("=", 1) for p in request.headers.get("Apertis-Signature", "").split(","))
+    header = request.headers.get("Apertis-Signature", "")
+    parts = [p.split("=", 1) for p in header.split(",") if "=" in p]
+    t = next((value for name, value in parts if name == "t"), "0")
+    signatures = [value for name, value in parts if name == "v1"]
     body = request.get_data()  # raw bytes
-    expected = hmac.new(secret, parts.get("t", "").encode() + b"." + body, hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(expected, parts.get("v1", "")) or abs(time.time() - int(parts.get("t", 0))) > 300:
+    expected = hmac.new(secret, t.encode() + b"." + body, hashlib.sha256).hexdigest()
+    valid = any(hmac.compare_digest(expected, value) for value in signatures)
+    if not valid or abs(time.time() - int(t)) > 300:
         abort(400)
     event = json.loads(body)
     # Ignore an event id you have already handled, then act on it.
