@@ -99,7 +99,7 @@ The Messages API supports both authentication methods:
 | `top_k` | integer | Top-k sampling (Anthropic specific) |
 | `stream` | boolean | Enable streaming. Default: false |
 | `stop_sequences` | array | Custom stop sequences |
-| `tools` | array | Tools/functions the model can call |
+| `tools` | array | Tools/functions the model can call. The field order and the numbers in `input_schema`, and in the `input` of earlier `tool_use` blocks, reach the model as you send them; an integer above 2^53 keeps every digit |
 | `tool_choice` | object | Controls tool selection behavior |
 | `metadata` | object | Request metadata (e.g., user_id) |
 | `thinking` | object | Extended thinking configuration (see below) |
