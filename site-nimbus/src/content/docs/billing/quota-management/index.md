@@ -65,6 +65,8 @@ PAYG (Pay-As-You-Go) uses a **per-token** billing model. Each request is charged
 Cost = (Input Tokens × Input Rate) + (Output Tokens × Output Rate)
 ```
 
+Input tokens read from or written to a prompt cache are charged at the model's cache prices instead of the input rate. The prices are **Cache Read**, **Cache Write (5m)** and **Cache Write (1h)** on the [model's page](https://apertis.ai/models), and they are the same on every route that serves the model.
+
 ### Model Pricing
 
 For current model rates and pricing, visit the [Subscribe page](https://apertis.ai/subscribe).
