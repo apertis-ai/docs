@@ -67,3 +67,7 @@ Authorization: Bearer YOUR_API_KEY
 ```
 
 See [API Keys](/authentication/api-keys) for details on obtaining and managing your API keys.
+
+## Request body
+
+Write each field name exactly as the reference shows it. On `/v1/chat/completions`, `/v1/responses` and `/v1/messages`, a request with the same field in two letter cases in one object, such as `content` and `Content`, can be refused with a 400 `invalid_request_error` that names the field. Names inside your own data are not checked: a tool's `parameters` or `input_schema`, the `input` of a `tool_use` block, a JSON Schema and `metadata`.
