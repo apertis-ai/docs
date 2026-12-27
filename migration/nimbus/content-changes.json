@@ -129,6 +129,12 @@
       "decision": "https://github.com/theQuert/stima-api/issues/11417 (user-facing balance is called credits; headings that said balance were renamed)",
       "links": {},
       "headings": { "removed": ["low-balance-handling", "when-balance-exhausted", "shared-balance", "what-happens-to-unused-payg-balance", "is-there-a-minimum-balance-required"] }
+    },
+    "api:text-generation/prompt-cache": {
+      "commit": "fd419b2",
+      "decision": "https://github.com/apertis-ai/docs/pull/142 (the page described a stored-response cache that production does not run; it now describes provider prompt caching)",
+      "links": { "added": ["/api/text-generation/messages#prompt-cache-billing", "/api/utilities/request-lookup"] },
+      "headings": { "removed": ["key-features", "core-benefits", "technical-architecture", "cache-strategy", "cache-key-generation", "cache-hit-conditions", "cache-invalidation"] }
     }
   }
 }
