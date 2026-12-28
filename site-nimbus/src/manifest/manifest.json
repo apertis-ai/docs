@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "e4469dd67079c4585f5635a53fa76ea5a7b99d7c",
-  "buildId": "e4469dd67079c4585f5635a53fa76ea5a7b99d7c.a6a487ce9df0",
+  "sourceSha": "777d371770b355fe60fd3e8cf5e6db1dcedbaca3",
+  "buildId": "777d371770b355fe60fd3e8cf5e6db1dcedbaca3.a6a487ce9df0",
   "documents": [
     {
       "id": "page:index",
@@ -573,9 +573,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/messages.md",
-        "sha256": "01a320c265e241ece018eeb61e4448f88837797d97e8ab6fc81d1d3923cdfe53"
+        "sha256": "db865a153be4cede4f595d11384641b5849d5f4d0f5ade971be8e1584430db19"
       },
-      "contentSha256": "01a320c265e241ece018eeb61e4448f88837797d97e8ab6fc81d1d3923cdfe53"
+      "contentSha256": "db865a153be4cede4f595d11384641b5849d5f4d0f5ade971be8e1584430db19"
     },
     {
       "id": "api:text-generation/prompt-cache",
