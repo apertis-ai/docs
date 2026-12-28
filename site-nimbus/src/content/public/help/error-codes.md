@@ -581,6 +581,28 @@ See [Per-Key Limits and Budget Blocks](/billing/per-key-limits) for every limit 
 1. Retry after the `Retry-After` header's number of seconds, which can be longer than for a `429`
 2. Use a fallback model in the meantime
 
+### `server_overloaded` (503)
+
+```json
+{
+  "error": {
+    "message": "server is at capacity, retry after 3 s (reason: inflight) (request id: <request-id>)",
+    "type": "overloaded_error",
+    "code": "server_overloaded",
+    "reason": "inflight"
+  }
+}
+```
+
+**Causes:**
+- The server that took the request was at its limit for a moment. The request was refused before any model was called and is not billed
+
+**Solutions:**
+1. Retry after the `Retry-After` header's number of seconds, from 1 to 5
+2. If it keeps happening, contact support with the request id
+
+This answer has the same shape on every model endpoint, including the Messages API.
+
 ### Capacity errors in the Anthropic format
 
 For requests in the Anthropic format, the two capacity errors use the Anthropic error envelope: `upstream_capacity_limited` is a 429 with `type` `rate_limit_error`, and `model_capacity_exhausted` is a 503 with `type` `overloaded_error`. Both carry the `Retry-After` header and name their code in `error.details.error_code`, so a client can tell them apart from an overload reported by the model itself.
