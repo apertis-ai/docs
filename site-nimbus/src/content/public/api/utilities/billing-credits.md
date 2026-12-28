@@ -21,7 +21,7 @@ curl https://api.apertis.ai/v1/dashboard/billing/credits \
     -H "Authorization: Bearer <APERTIS_API_KEY>"
 ```
 
-- `<APERTIS_API_KEY>`: Any valid API key (`sk-` or `sk-sub-`)
+- `<APERTIS_API_KEY>`: Any valid API key (`sk-...` or `sk-sub_...`)
 
 ### Response (PAYG Only)
 

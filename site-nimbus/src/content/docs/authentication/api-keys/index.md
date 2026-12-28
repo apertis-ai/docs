@@ -12,21 +12,21 @@ API keys are used to authenticate requests to the Apertis API. This guide explai
 
 1. **Sign up or log in** to your account at [Apertis](https://apertis.ai/login)
 2. Navigate to [**API Keys**](https://apertis.ai/setting?tab=keys)
-3. Click **Create New Key** to generate a new API key
-4. Copy and securely store your API key - it will only be shown once
+3. Click **Create API key**, then give the key a name and choose when it expires
+4. Click **Create key**, then copy the key and store it somewhere safe. It is shown only once
 
 ### Subscription API Key
 
 If you have an active subscription, a dedicated API key is automatically created for you:
 
-1. Click **My Plan** in the navbar (or go to [**Settings**](https://apertis.ai/setting?tab=keys))
-2. Switch to the **API Keys** tab
-3. Your subscription key (`sk-sub_apx_...`, or `sk-sub_...` for older keys) is listed with integration guides and ready to use
+1. Go to [**API Keys**](https://apertis.ai/setting?tab=keys)
+2. Your subscription key (`sk-sub_apx_...`, or `sk-sub_...` for older keys) is listed at the top of the page
+3. Click **Copy plan key** to copy it
 
 <aside class="admonition admonition-warning">
 <p class="admonition-title">Important</p>
 
-Your API key is displayed only once upon creation. Store it securely immediately. If you lose your key, you'll need to create a new one.
+A key you create is shown only once. Store it right away. If you lose it, rotate the key or create a new one.
 
 </aside>
 
@@ -139,49 +139,54 @@ console.log(response.choices[0].message.content);
 
 ## API Key Settings
 
-### Credit Limits
+You choose these when you create a key, and can change them later with **Edit**.
 
-Each API key has its own credit allocation, in US dollars:
+| Setting | What it does |
+| --- | --- |
+| **Name** | Up to 30 characters, so you can tell your keys apart |
+| **Expires** | A period from 1 hour to 1 year, a date of your own, or **Never** |
+| **Permissions** | **All**, **Restricted** to the permissions you select, or **Read only** |
 
-| Setting               | Description                     |
-| --------------------- | ------------------------------- |
-| **Remaining credits** | Available credits for API calls |
-| **Used credits**      | Total amount consumed           |
-| **Unlimited**         | Option to set unlimited credits |
+### Spend and Rate Limits
 
-In API fields such as `remain_quota` and `used_quota`, the same amounts are in internal units where 1,000,000 = US$1.
+These are under **Limits & routing**. An empty field means no limit.
 
-### Model Restrictions
+| Limit | How it counts |
+| --- | --- |
+| **Credit limit** | Everything the key spends, from its first request |
+| **Monthly limit** | The key's part of your account's monthly limit, and it resets with it. Shown only when your account has one |
+| **Spend limit per hour (USD)** | Spend in the last hour |
+| **Spend limit per day (USD)** | Spend since 00:00 UTC |
+| **Spend limit per week (USD)** | Spend since Monday 00:00 UTC |
+| **Requests per minute** | Requests started, up to 10,000 |
+| **Tokens per minute** | Tokens used, up to 100,000,000 |
 
-You can restrict which models an API key can access:
+New keys start with a limit of US$100 a day. Raise it, or clear the field for no limit.
 
-- **All Models**: Access to all available models (default)
-- **Specific Models**: Whitelist only certain models
+In API fields such as `remain_quota` and `used_quota`, amounts are in internal units where 1,000,000 = US$1.
 
-Example: Restrict a key to only use `gpt-5.5` and `claude-sonnet-4-6`:
+### Allowed Models
+
+A key can use every model unless you choose some under **Allowed models**. For example, choose `gpt-5.5` and `claude-sonnet-4-6` to refuse requests for any other model.
+
+### IP Allowlist
+
+Under **IP allowlist**, add the ranges that may use the key. Write a single address with `/32`:
 
 ```
-Model Whitelist: gpt-5.5, claude-sonnet-4-6
+203.0.113.0/24
+198.51.100.7/32
 ```
 
-### IP Whitelisting (Subnet Restrictions)
+Requests from any other address are refused. Use the address your server has on the internet, not a private one such as `192.168.1.10`.
 
-For enhanced security, you can restrict API key usage to specific IP addresses or subnets:
+### Fallback Models
 
-```
-Allowed IPs: 192.168.1.0/24, 10.0.0.1
-```
-
-This ensures your API key can only be used from authorized networks.
+Turn on **Fall back to other models when a request is slow or fails** to try up to five other models, in the order you set. You also choose how long a request waits before the next model is tried, from 5 to 300 seconds.
 
 ### Expiration Date
 
-Set an expiration date for temporary or project-specific keys:
-
-- **Never Expire**: Key remains valid indefinitely
-- **Custom Date**: Key expires on a specific date
-
-After a key expires, requests made with it are refused. For a personal key with a custom date, we email you a reminder in the 24 hours before it expires. It shows the key's name, its masked value (`sk-...` and the last four characters) and the expiry time in UTC, so you can create a new key or extend the date. No reminder is sent for organization or subscription keys, or if email notifications are turned off.
+After a key expires, requests made with it are refused. For a personal key with an expiry date, we email you a reminder in the 24 hours before it expires. It shows the key's name, its masked value (`sk-...` and the last four characters) and the expiry time in UTC, so you can create a new key or extend the date. No reminder is sent for organization or subscription keys, or if email notifications are turned off.
 
 ## Types of API Keys
 
@@ -325,13 +330,13 @@ For organization access rules, see [Organizations, Members, Projects, Groups, an
    api_key = os.environ.get("APERTIS_API_KEY")
    ```
 
-3. **Rotate keys regularly** - Create new keys periodically and deprecate old ones
+3. **Rotate keys regularly** - Use [**Rotate key**](#rotating-api-keys), which keeps the old key working while you switch
 
 4. **Use separate keys for different environments**
    - Development key with a limited credit limit
    - Production key with appropriate restrictions
 
-5. **Enable IP whitelisting** for production keys when possible
+5. **Set an IP allowlist** for production keys when possible
 
 ### Credit Management Tips
 
@@ -347,24 +352,36 @@ You can create multiple API keys for different purposes:
 | Use Case                | Recommended Settings                        |
 | ----------------------- | ------------------------------------------- |
 | Development             | Low credit limit, all models, no IP restriction |
-| Production              | Higher credit limit, specific models, IP whitelist |
+| Production              | Higher credit limit, specific models, IP allowlist |
 | Testing                 | Limited credit limit, expiration date set   |
 | Third-party Integration | Minimal credit limit, specific models only  |
 
-## Revoking API Keys
+## Rotating API Keys
 
-To revoke an API key:
+Rotating makes a new key with the same models, limits and permissions, and lets the old one stop later:
 
-1. Go to **API Keys** in your dashboard
-2. Find the key you want to revoke
-3. Click **Delete** or **Disable**
+1. Go to [**API Keys**](https://apertis.ai/setting?tab=keys) and open the menu of the key
+2. Choose **Rotate key**
+3. Choose how long the old key keeps working: **Now** (it stops at once), **1 hour**, **1 day** or **7 days**
+4. Click **Rotate key**, copy the new key and switch your clients to it
+
+## Disabling and Revoking API Keys
+
+The menu of each key also has:
+
+- **Disable** stops the key until you choose **Enable** again
+- **Revoke** stops the key for good. After that you can **Delete** it from the list
 
 <aside class="admonition admonition-caution">
 <p class="admonition-title">Caution</p>
 
-Revoking a key is immediate and cannot be undone. Any applications using that key will stop working immediately.
+Revoking a key takes effect at once and cannot be undone. Any application that uses the key stops working.
 
 </aside>
+
+### A Key May Have Leaked
+
+Paste the whole key into the search box on [**API Keys**](https://apertis.ai/setting?tab=keys) to find which key it is, then revoke or rotate it. The search does not put the key in the page address.
 
 Organization API key rows also provide quick actions:
 

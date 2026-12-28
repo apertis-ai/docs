@@ -112,11 +112,9 @@ Request → Check Subscription Allowance
 
 ### Enabling PAYG Fallback
 
-1. Go to **Billing** → **Subscription**
-2. Find **PAYG Fallback** section
-3. Toggle **Enable PAYG Fallback**
-4. Set **Spending Limit** (optional)
-5. Save changes
+1. Open [**Usage & Limits**](https://apertis.ai/setting?tab=usage)
+2. Turn on **On-demand usage**
+3. Enter a limit in US dollars, up to your credit balance, and save. It is not on before you save a limit
 
 ### Spending Limits
 
@@ -124,9 +122,8 @@ Set a maximum PAYG spending per billing cycle:
 
 | Setting | Effect |
 |---------|--------|
-| No limit | Use credits until exhausted |
 | $50/cycle | Max $50 PAYG per month |
-| $0 | PAYG disabled (same as off) |
+| Off | Requests are refused once the allowance is used up |
 
 ### Billing Mode Switch
 

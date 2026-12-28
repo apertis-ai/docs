@@ -117,23 +117,22 @@ Production Key:
   ✗ experimental models
 ```
 
-### IP Whitelisting
+### IP Allowlist
 
 Restrict API key usage to known IP addresses:
 
 ```
 Allowed IPs:
   - 203.0.113.0/24    (Office network)
-  - 198.51.100.50     (Production server)
-  - 192.0.2.100       (CI/CD runner)
+  - 198.51.100.50/32  (Production server)
+  - 192.0.2.100/32    (CI/CD runner)
 ```
 
-**Setting up IP whitelist:**
+**Setting up the allowlist:**
 
-1. Go to **API Keys** in dashboard
-2. Edit the key
-3. Add allowed IPs/subnets to **Subnet Whitelist**
-4. Save changes
+1. Open [**API Keys**](https://apertis.ai/setting?tab=keys) and choose **Edit** in the menu of the key
+2. Open **Limits & routing** and add each range to **IP allowlist**. A single address ends in `/32`
+3. Save the changes
 
 ### Key Rotation
 
@@ -147,11 +146,10 @@ Regularly rotate API keys:
 
 **Rotation process:**
 
-1. Create new key with same permissions
-2. Update applications to use new key
-3. Verify new key works in production
-4. Disable old key
-5. Delete old key after grace period
+1. Choose **Rotate key** in the menu of the key. The new key has the same models, limits and permissions
+2. Choose how long the old key keeps working: **Now**, **1 hour**, **1 day** or **7 days**
+3. Update your applications to use the new key and check that it works in production
+4. The old key stops by itself at the time you chose
 
 ## Secure Architecture
 
@@ -488,7 +486,7 @@ Define clear data retention policies:
 - [ ] API keys stored in environment variables
 - [ ] Keys not committed to version control
 - [ ] Backend proxy implemented (no client-side API calls)
-- [ ] IP whitelisting configured
+- [ ] IP allowlist configured
 - [ ] Model restrictions set
 - [ ] Rate limiting implemented
 - [ ] Input validation in place
