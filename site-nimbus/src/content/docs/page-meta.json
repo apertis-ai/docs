@@ -150,8 +150,8 @@
     "readingMinutes": 7
   },
   "api:text-generation/messages": {
-    "updated": "2026-12-27T20:40:06Z",
-    "sourceSha256": "7e0b615f36f11510bb8ea4f357a00ca97784261acb03c8470f8d2d37580dc756",
+    "updated": "2026-12-28T10:11:38Z",
+    "sourceSha256": "f47c9b22da27b8fa5a665f03344f921c3a5e62fe72a727f313a343a6b2f1dffe",
     "readingMinutes": 8
   },
   "api:text-generation/prompt-cache": {

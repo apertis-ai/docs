@@ -370,6 +370,10 @@ SSE events returned:
 
 ### Vision (Image Input)
 
+Send a picture as an `image` block, with `base64` data or with a public address: `"source": {"type": "url", "url": "<IMAGE_URL>"}`. This works for Claude models and for every other model with image input; the [model list](https://apertis.ai/models) shows which models have it. A `tool_result` can hold pictures too.
+
+A model without image input does not see the picture. It gets a short text note in its place and answers the rest of the request.
+
 ```bash tab="cURL"
 curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
