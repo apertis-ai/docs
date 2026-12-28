@@ -189,7 +189,7 @@ Renew your subscription or switch to PAYG.
 **Causes:**
 - Account suspended
 - Resource access restricted
-- IP not in whitelist
+- IP address not in the key's allowlist
 
 ### `model_access_denied`
 
@@ -221,7 +221,7 @@ Renew your subscription or switch to PAYG.
 ```
 
 **Solution:**
-Add your IP address to the API key's whitelist.
+Edit the key and add your address to **IP allowlist** under **Limits & routing**. Write a single address as a range, for example `198.51.100.50/32`.
 
 ### `account_suspended`
 
