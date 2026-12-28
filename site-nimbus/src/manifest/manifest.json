@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "ad1dbb9553ecadd2fe2ffeab9c8445f367d1969b",
-  "buildId": "ad1dbb9553ecadd2fe2ffeab9c8445f367d1969b.cdc735033974",
+  "sourceSha": "7d8443098cf1142bb2a6058718abb69596c90eff",
+  "buildId": "7d8443098cf1142bb2a6058718abb69596c90eff.cdc735033974",
   "documents": [
     {
       "id": "page:index",
@@ -699,9 +699,9 @@
       },
       "markdown": {
         "path": "/api/utilities/request-lookup.md",
-        "sha256": "87ac70783140946e199664ee870c981d5677723f9333a44eeb09fe610df46257"
+        "sha256": "8017c39d8d9e7f86fc01be8bcede5492c351adb5a03d55aa805d70351f1eecea"
       },
-      "contentSha256": "87ac70783140946e199664ee870c981d5677723f9333a44eeb09fe610df46257"
+      "contentSha256": "8017c39d8d9e7f86fc01be8bcede5492c351adb5a03d55aa805d70351f1eecea"
     },
     {
       "id": "api:utilities/organization-usage-costs",
