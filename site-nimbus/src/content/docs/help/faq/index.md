@@ -55,15 +55,15 @@ Apertis provides access to a changing multi-provider catalog that includes:
 1. [Create an Apertis account](https://apertis.ai/register) or log in.
 2. Choose a [Coding Plan](https://apertis.ai/subscribe) or add [PAYG credits](https://apertis.ai/setting?tab=credits).
 3. Open [**Settings → API Keys**](https://apertis.ai/setting?tab=keys).
-4. Click **Create New Key** and securely store the key.
+4. Click **Create API key**, name it and choose when it expires, then store the key securely.
 
 ### I lost my API key. Can I recover it?
 
 No, API keys are only displayed once when created. If you lose your key:
 
-1. Create a new API key
+1. Open [**API Keys**](https://apertis.ai/setting?tab=keys) and choose **Rotate key** in the menu of the lost key. The new key has the same models, limits and permissions
 2. Update your applications
-3. Delete the old key for security
+3. The old key stops at the time you chose. Choose **Now** if someone else may have it
 
 ### How many API keys can I create?
 
@@ -309,7 +309,7 @@ Contact support for compliance documentation and enterprise security features.
 
 ### Can I restrict API key by IP?
 
-Yes, you can set IP whitelists for each API key in the dashboard.
+Yes. Create or edit a key, open **Limits & routing**, and add the ranges that may use it to **IP allowlist**. See [API key settings](/authentication/api-keys#api-key-settings).
 
 ---
 

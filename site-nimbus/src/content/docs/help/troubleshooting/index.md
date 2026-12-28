@@ -90,8 +90,8 @@ Visit our status page: [status.apertis.ai](https://status.apertis.ai)
 
 | Cause | Solution |
 |-------|----------|
-| Model not in whitelist | Check key's model restrictions |
-| IP not whitelisted | Add your IP to allowed list |
+| Model not allowed for this key | Edit the key and check **Allowed models** |
+| IP address not allowed for this key | Edit the key and add the address to **IP allowlist** |
 | Account suspended | Contact support |
 
 ### Credits & Billing Errors
@@ -113,13 +113,13 @@ Visit our status page: [status.apertis.ai](https://status.apertis.ai)
 
 1. **Check your credits** in the dashboard
 2. **Add credits** if using PAYG
-3. **Enable PAYG fallback** for subscription users:
-   - Dashboard → Billing → Enable PAYG Fallback
+3. **Turn on on-demand usage** (PAYG fallback) if you have a subscription:
+   - Open [**Usage & Limits**](https://apertis.ai/setting?tab=usage), turn on **On-demand usage**, enter a limit and save
 4. **Upgrade your plan** for a larger monthly allowance
 
 #### Subscription Token Not Working
 
-If your subscription token (`sk-sub-xxx`) isn't working:
+If your subscription token (`sk-sub_apx_...`) isn't working:
 
 1. **Check subscription status:**
    - Active? Suspended? Expired?

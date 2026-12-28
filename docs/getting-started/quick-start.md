@@ -20,11 +20,11 @@ Creating an account does not require a card. A plan or PAYG credits are still re
 ## Step 2: Create Your API Key
 
 1. Open [**Settings → API Keys**](https://apertis.ai/setting?tab=keys).
-2. Click **Create New Key**.
-3. Copy your key (format: `sk-xxxxxxxx`).
+2. Click **Create API key**, give the key a name and choose when it expires, then click **Create key**.
+3. Copy your key. It starts with `sk-apx_`.
 
 :::tip Subscription users
-If you have an active subscription, a dedicated key (`sk-sub-...`) is already created for you. Find it in **Settings** → **API Keys** tab (click **My Plan** in the navbar).
+If you have an active subscription, a dedicated key (`sk-sub_apx_...`) is already created for you. It is at the top of the [**API Keys**](https://apertis.ai/setting?tab=keys) page.
 :::
 
 :::warning

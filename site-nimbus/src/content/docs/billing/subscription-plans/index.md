@@ -93,13 +93,15 @@ In practice, most users mix models — using cheaper models for simple tasks and
 
 ### What is PAYG Fallback?
 
-When your subscription allowance is exhausted, PAYG fallback allows you to continue using the API by charging your account's credits:
+When your subscription allowance is exhausted, PAYG fallback (**On-demand usage** in the dashboard) allows you to continue using the API by charging your account's credits:
 
 ```
 Subscription Allowance Exhausted → PAYG Kicks In → Continue Using API
 ```
 
 ### Configuring PAYG
+
+Open [**Usage & Limits**](https://apertis.ai/setting?tab=usage) and turn on **On-demand usage**. It starts once you enter a limit and save it.
 
 | Setting | Description |
 |---------|-------------|
@@ -143,27 +145,20 @@ At the start of each billing cycle:
 
 If a payment fails:
 
-1. **Grace Period**: 3-7 days to resolve payment issue
-2. **Suspension**: Subscription suspended if not resolved
-3. **Recovery**: Automatic reactivation upon successful payment
+1. **Suspension**: Requests on the plan are paused right away
+2. **Retry**: The charge is tried again. Update your payment method under [**Subscription**](https://apertis.ai/setting?tab=plan) so the next try goes through
+3. **Recovery**: The plan works again as soon as a payment succeeds
 
 ## Managing Your Subscription
 
 ### Viewing Subscription Status
 
-Access your subscription details via **Settings** → **Subscription** tab ([direct link](https://apertis.ai/setting?tab=subscription)):
+Access your subscription details via **Billing** → **Subscription** ([direct link](https://apertis.ai/setting?tab=plan)):
 
 - Current plan and billing cycle
 - Allowance usage (used / limit)
 - Next billing date
 - Payment history
-
-<aside class="admonition admonition-tip">
-<p class="admonition-title">Tip</p>
-
-After subscribing, the navbar **Subscribe** button changes to **My Plan** — click it to jump directly to your subscription settings. You can also find **My Plan** in the user dropdown menu.
-
-</aside>
 
 ### Changing Plans
 
@@ -182,11 +177,10 @@ You can upgrade or downgrade your plan at any time:
 
 To cancel your subscription:
 
-1. Go to **Settings** → **Subscription** tab (or click **My Plan** in the navbar)
-2. Click **Cancel Subscription**
-3. Choose cancellation timing:
-   - **Immediate**: Ends now (no refund for remaining period)
-   - **End of Period**: Continues until current cycle ends
+1. Open [**Subscription**](https://apertis.ai/setting?tab=plan)
+2. Click **Cancel plan** and confirm
+
+The plan stops renewing and stays active until the end of the period you paid for.
 
 <aside class="admonition admonition-note">
 <p class="admonition-title">Note</p>
@@ -234,18 +228,14 @@ When credits drop below $10 → Automatically charge $50 to your card
 
 Each subscription comes with a dedicated API token:
 
-- **Format**: `sk-sub-xxxxxxxxxxxx`
+- **Format**: `sk-sub_apx_` and 46 characters
 - **Auto-sync**: Allowance automatically synced with subscription
 - **Cycle Reset**: Token allowance resets with billing cycle
 - **Separate from Regular Tokens**: Managed independently
 
 ### Finding Your Subscription Token
 
-After subscribing, find your dedicated API key in **Settings** → **API Keys** tab ([direct link](https://apertis.ai/setting?tab=keys)):
-
-1. Click **My Plan** in the navbar (or go to **Settings**)
-2. Switch to the **API Keys** tab
-3. Your subscription key (`sk-sub-...`) is listed with integration guides
+After subscribing, open [**API Keys**](https://apertis.ai/setting?tab=keys). Your subscription key (`sk-sub_apx_...`) is at the top of the page. Click **Copy plan key** to copy it.
 
 ### Using Your Subscription Token
 
@@ -253,7 +243,7 @@ After subscribing, find your dedicated API key in **Settings** → **API Keys** 
 from openai import OpenAI
 
 client = OpenAI(
-    api_key="sk-sub-your-subscription-key",
+    api_key="sk-sub_apx_your-subscription-key",
     base_url="https://api.apertis.ai/v1"
 )
 

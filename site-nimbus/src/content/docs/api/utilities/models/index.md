@@ -13,7 +13,7 @@ description: "List and retrieve models with GET /v1/models: catalogue fields, pl
 Returns available models in OpenAI-compatible format. The response depends on your API key type:
 
 - **Standard API key** (`sk-`): Returns all publicly available models
-- **Subscription API key** (`sk-sub-`): Returns only models included in your subscription plan
+- **Subscription API key** (`sk-sub_...`): Returns only models included in your subscription plan
 
 ### HTTP Request
 
@@ -242,7 +242,7 @@ Returns the model object if found. For a standard key, the object carries the sa
 from openai import OpenAI
 
 client = OpenAI(
-    api_key="sk-sub-your-subscription-key",
+    api_key="sk-sub_apx_your-subscription-key",
     base_url="https://api.apertis.ai/v1"
 )
 
@@ -262,7 +262,7 @@ print(model.id, model.owned_by)
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: 'sk-sub-your-subscription-key',
+  apiKey: 'sk-sub_apx_your-subscription-key',
   baseURL: 'https://api.apertis.ai/v1'
 });
 
