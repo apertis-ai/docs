@@ -128,6 +128,42 @@ Fields marked "when measured", "when recorded" or "when the model reports them" 
 
 Entries with no recorded reason leave the field out.
 
+## Export traces with OpenTelemetry
+
+Instead of looking requests up one at a time, you can have Apertis send one OpenTelemetry span per request to your own collector. In the dashboard, open **Settings → Preferences → Observability** and select **Add destination**.
+
+A destination has:
+
+- **Collector URL**: the full traces URL, such as `https://collector.example.com:4318/v1/traces`. It must use `https` on port 443 or 4318 and resolve to a public address. Redirects are not followed.
+- **Headers** (optional): up to 10, for example `Authorization`. Saved values are stored encrypted and never shown again.
+- **Default sample rate**: from `0` to `1`, the share of requests exported. **Sampling** sets a different rate for one API key; `0` exports nothing for that key.
+
+You can have up to 3 destinations. **Send test span** checks that your collector accepts data.
+
+Spans are sent as OTLP over HTTP, protobuf encoded and gzip compressed. A span is named after the operation and the model you asked for. If your request carries a valid W3C `traceparent` header, the span joins that trace.
+
+| Attribute | Value |
+|-----------|-------|
+| `gen_ai.operation.name` | The kind of call, such as `chat` or `embeddings` |
+| `gen_ai.request.model` | The model you asked for |
+| `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens` | Token counts |
+| `apertis.usage.cache_read_tokens`, `apertis.usage.cache_write_tokens` | Prompt-cache token counts |
+| `apertis.cost.usd` | The price of the request, in USD |
+| `apertis.billing.mode` | Whether the request was billed to your plan or as pay-as-you-go |
+| `apertis.request_id` | The request ID, as in `X-Apertis-Request-Id` |
+| `apertis.api_key.id`, `apertis.api_key.name` | The API key that made the request |
+| `apertis.stream` | Whether the request was streamed |
+| `apertis.ttft_ms` | Time to first token in milliseconds, when measured |
+| `apertis.response_cache_hit` | Present when the answer came from the response cache |
+| `http.response.status_code` | The status returned to you |
+| `error.type`, `apertis.failure.verdict` | On failed requests, why the request failed |
+
+Token, cost and billing attributes are present on successful requests. Spans never contain prompts, responses or tool arguments.
+
+Export does not change how your requests are answered or billed. It is best effort: spans can be dropped, for example when your collector is slow or a daily limit is reached, so do not use them as a billing record. After 20 failed deliveries in a row over at least 10 minutes, the destination is paused; fix the collector and select **Resume**.
+
+Destinations added in the dashboard receive requests made with your personal API keys, not with organization keys.
+
 ## Timing
 
 A request is billed after its response has been sent. A lookup made immediately after the response can therefore return `404`; repeat it after a short wait.
