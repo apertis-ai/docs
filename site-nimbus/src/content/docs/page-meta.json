@@ -280,8 +280,8 @@
     "readingMinutes": 9
   },
   "default:billing/subscription-plans": {
-    "updated": "2026-12-29T10:18:11Z",
-    "sourceSha256": "68ee5617ffde0883ef5f74a1ecab9155ce08612ac33c5b9bbf1b5d94d91472c7",
+    "updated": "2026-12-29T14:06:07Z",
+    "sourceSha256": "e3d690a3e709e595e27f4023ac7c1216d203c7bdfa834dc4ffc4b7462bc43828",
     "readingMinutes": 7
   },
   "default:frameworks/django": {
