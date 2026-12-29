@@ -44,7 +44,7 @@ Treat the Slack URL like a password: anyone who has it can post to your channel.
 | Type | Sent when |
 |------|-----------|
 | `balance.low` | Your credits crossed your alert threshold. |
-| `key.limit_reached` | A key was refused because it has no credits left (at most once per key per UTC day) or reached its hourly spend cap (at most once per key per UTC hour). |
+| `key.limit_reached` | A key was refused because it has no credits left (at most once per key per UTC day), reached its hourly, daily or weekly spend cap (at most once per key per UTC hour, UTC day or ISO week), or reached its requests-per-minute limit (at most once per key per UTC hour). |
 | `key.spend_spike` | A key's spend looks unusual against its own history (at most once per key per UTC hour). |
 | `model.deprecated` | A listed model got a deprecation date. |
 | `model.price_changed` | A listed price of a model changed. A newly listed model sends nothing. |
@@ -83,7 +83,7 @@ That table describes `balance.low`. The other events carry these `data` fields:
 
 | Type | `data` fields |
 |------|---------------|
-| `key.limit_reached` | `key_id`, `key_name`, `limit` (`remain_quota`, the key's remaining credits, or `hourly_spend`); for `hourly_spend` also `limit_usd` and `window_end` (RFC 3339, when the key can spend again) |
+| `key.limit_reached` | `key_id`, `key_name`, `limit` (`remain_quota`, the key's remaining credits, `hourly_spend`, `daily_spend`, `weekly_spend` or `rpm`); for the three spend caps also `limit_usd`, for `rpm` also `limit_rpm`; for all but `remain_quota` also `window_end` (RFC 3339, when the key can be used again) |
 | `key.spend_spike` | `key_id`, `key_name`, `rule`, `window_spend_usd`, `baseline_peak_usd`, `contained` (whether the key was throttled for an hour) |
 | `model.deprecated` | `model_id`, `deprecated_at` |
 | `model.price_changed` | `model_id`, `component`, `unit`, `old_value`, `new_value`, `effective_at` (RFC 3339) |
