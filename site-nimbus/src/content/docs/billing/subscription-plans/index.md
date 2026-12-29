@@ -141,6 +141,8 @@ At the start of each billing cycle:
 2. PAYG spending counter resets to zero
 3. Usage history is preserved for reporting
 
+If your cycle resets while a request is still running, that request still settles at its actual cost, and is not charged if it fails. It does not count against the new cycle.
+
 ### Payment Failure Handling
 
 If a payment fails:
