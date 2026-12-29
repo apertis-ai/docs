@@ -280,8 +280,8 @@
     "readingMinutes": 9
   },
   "default:billing/subscription-plans": {
-    "updated": "2026-12-29T05:01:27Z",
-    "sourceSha256": "b8dc567e0bbebd60da37104c1c84d491abf445829aab3327eef7a917a44ae6c7",
+    "updated": "2026-12-29T09:47:46Z",
+    "sourceSha256": "6f4575a52f71f4537bcde05de29d0e1df7cb434412a61bf5b60d0942d89785e1",
     "readingMinutes": 7
   },
   "default:frameworks/django": {
@@ -315,8 +315,8 @@
     "readingMinutes": 4
   },
   "default:help/error-codes": {
-    "updated": "2026-12-28T18:45:52Z",
-    "sourceSha256": "11dca045a061356b7a859b8cc2fb7f6b64edde1f832de4426f1c2f60cc9ad91d",
+    "updated": "2026-12-29T09:47:46Z",
+    "sourceSha256": "b42fc97d61803e9cb713f636dc6597943e10ccbfaab54a91470c90a0d1c9df0f",
     "readingMinutes": 7
   },
   "default:help/faq": {

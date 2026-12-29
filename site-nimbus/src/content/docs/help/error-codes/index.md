@@ -124,6 +124,31 @@ Create a new API key or extend the expiration date.
 3. Upgrade subscription plan
 4. Wait for the allowance reset (subscription)
 
+### `PAYG_INSUFFICIENT_BALANCE`
+
+Returned to a subscription key with PAYG fallback on when the plan allowance left in this cycle does not cover the request and your account credits cannot pay the rest. It is not a rate limit.
+
+```json
+{
+  "error": {
+    "code": "PAYG_INSUFFICIENT_BALANCE",
+    "message": "Plan allowance for this cycle does not cover this request: model gpt-6-sol requires 0.80 and 0.60 is remaining; it resets at 2026-12-27T19:36:39Z. The rest is paid from account credits. Insufficient account credits for the PAYG portion (current: < $0.0001, need: $0.0003)",
+    "details": {
+      "cycle_resets_at": "2026-12-27T19:36:39Z",
+      "multiplier": 0.8,
+      "quota_required": 0.8,
+      "quota_remaining": 0.6
+    }
+  }
+}
+```
+
+`details` also carries members about the PAYG portion. The numbers in `details` are not rounded.
+
+**Solutions:**
+1. Add credits to the account
+2. Wait for the allowance reset at `cycle_resets_at`
+
 ### `insufficient_balance`
 
 Returned with HTTP 403 when the account has no pay-as-you-go credits left. The response carries the code `insufficient_user_quota`.
