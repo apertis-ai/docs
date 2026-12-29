@@ -226,7 +226,7 @@ Configure alerts to be notified when credits are low:
 When credits or the subscription allowance are used up:
 
 1. **API Key Credits**: Requests return `402 Payment Required`
-2. **Subscription Allowance**: Falls back to PAYG per-token billing (if enabled), otherwise returns `402`
+2. **Subscription Allowance**: Falls back to PAYG per-token billing (if enabled), otherwise returns `429` with the code `SUBSCRIPTION_QUOTA_EXHAUSTED`
 3. **Account Credits**: All requests fail with `402`
 
 ### Error Response

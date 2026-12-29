@@ -113,9 +113,9 @@
       "headings": { "removed": ["quota-overview", "types-of-quota", "1-api-key-quota", "2-subscription-quota", "quota-calculation", "subscription-quota--per-request-billing", "monitoring-quota-usage", "managing-quota-effectively", "5-set-quota-limits", "quota-alerts", "quota-exhaustion", "quota-reset", "subscription-quota-reset", "manual-quota-reset-admin", "3-account-balance"] }
     },
     "default:billing/subscription-plans": {
-      "commit": "4fad9a3",
-      "decision": "https://github.com/theQuert/stima-api/issues/11203 (credits and plan-allowance wording; headings that said quota were renamed) ; also docs catch-up: the page names the controls as the dashboard does (the Subscription page of the dashboard is ?tab=plan)",
-      "links": { "removed": ["https://apertis.ai/setting?tab=subscription"] },
+      "commit": "524edc7",
+      "decision": "https://github.com/theQuert/stima-api/issues/11203 (credits and plan-allowance wording; headings that said quota were renamed) ; also docs catch-up: the page names the controls as the dashboard does (the Subscription page of the dashboard is ?tab=plan) ; also https://github.com/theQuert/stima-api/issues/15926 (a request the plan allowance does not cover: the two refusal codes and what each answer says)",
+      "links": { "added": ["/help/error-codes#payg_insufficient_balance", "/help/error-codes#subscription_quota_exhausted"], "removed": ["https://apertis.ai/setting?tab=subscription"] },
       "headings": { "removed": ["quota-system", "how-quota-works", "what-happens-when-my-quota-runs-out"] }
     },
     "default:help/troubleshooting": {
@@ -141,6 +141,11 @@
       "decision": "docs catch-up: the page names the controls as the dashboard does (IP Allowlist)",
       "links": {},
       "headings": { "removed": ["ip-whitelisting"] }
+    },
+    "default:help/error-codes": {
+      "commit": "524edc7",
+      "decision": "https://github.com/theQuert/stima-api/issues/15926 (a request the plan allowance does not cover: the two refusal codes and what each answer says)",
+      "links": { "added": ["/billing/payg#payg-fallback-for-subscriptions"] }
     }
   }
 }

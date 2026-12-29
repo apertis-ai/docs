@@ -107,7 +107,7 @@ Request → Check Subscription Allowance
               ↓ No
          PAYG Enabled? → Yes → Charge Entire Request per Token (from credits)
               ↓ No
-         Return 402 Error
+         Return 429 Error
 ```
 
 <aside class="admonition admonition-note">
