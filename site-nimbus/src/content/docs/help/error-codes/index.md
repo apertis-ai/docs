@@ -116,13 +116,35 @@ Create a new API key or extend the expiration date.
 **Causes:**
 - API key credits exhausted
 - Account credits used up
-- Subscription allowance used up
+
+**Solution:**
+Add credits to the account.
+
+### `PAYG_INSUFFICIENT_BALANCE`
+
+The plan allowance left in this cycle does not cover the request, PAYG fallback is on, and the account credits cannot pay the rest. It is not a rate limit.
+
+```json
+{
+  "error": {
+    "code": "PAYG_INSUFFICIENT_BALANCE",
+    "message": "Plan allowance for this cycle does not cover this request: model gpt-5.4 requires 0.80 and 0.60 is remaining; it resets at 2027-01-15T09:00:00Z. The rest is paid from account credits. Insufficient account credits for the PAYG portion (current: $0.0000, need: $0.0010)",
+    "details": {
+      "cycle_resets_at": "2027-01-15T09:00:00Z",
+      "multiplier": 0.8,
+      "quota_required": 0.8,
+      "quota_remaining": 0.6
+    }
+  }
+}
+```
+
+`details` holds further fields about the credits.
 
 **Solutions:**
 1. Add credits to the account
-2. Enable PAYG fallback (for subscriptions)
-3. Upgrade subscription plan
-4. Wait for the allowance reset (subscription)
+2. Use a model with a lower rate that still fits the allowance left
+3. Wait for the allowance reset, or upgrade the plan
 
 ### `insufficient_balance`
 
@@ -450,6 +472,32 @@ Retry-After: 45
 4. Upgrade plan for higher limits
 
 ---
+
+### `SUBSCRIPTION_QUOTA_EXHAUSTED`
+
+The plan allowance left in this cycle does not cover the request, and PAYG fallback is off. Retrying does not help before the allowance resets.
+
+```json
+{
+  "error": {
+    "code": "SUBSCRIPTION_QUOTA_EXHAUSTED",
+    "message": "Plan allowance used up for this cycle. Model gpt-5.4 requires 0.80 of plan allowance, but only 0.60 remaining; it resets at 2027-01-15T09:00:00Z",
+    "details": {
+      "cycle_resets_at": "2027-01-15T09:00:00Z",
+      "multiplier": 0.8,
+      "quota_required": 0.8,
+      "quota_remaining": 0.6,
+      "payg_fallback": false,
+      "action": "Wait for cycle reset, enable PAYG fallback, or upgrade your plan"
+    }
+  }
+}
+```
+
+**Solutions:**
+1. Enable [PAYG fallback](/billing/payg#payg-fallback-for-subscriptions)
+2. Upgrade the plan
+3. Wait for the allowance reset
 
 ### `api_key_rpm_limit_exceeded`
 
