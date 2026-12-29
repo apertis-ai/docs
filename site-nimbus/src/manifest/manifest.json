@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "55c9a89d8aea56eb0d2c414ecb920747108befd4",
-  "buildId": "55c9a89d8aea56eb0d2c414ecb920747108befd4.18308427f0f7",
+  "sourceSha": "ff0fba7b3d60cebfd7226236b1edce89ca049280",
+  "buildId": "ff0fba7b3d60cebfd7226236b1edce89ca049280.18308427f0f7",
   "documents": [
     {
       "id": "page:index",
@@ -933,9 +933,9 @@
       },
       "markdown": {
         "path": "/billing/payg.md",
-        "sha256": "7671dbeb52f7f6aad2725ea7c3979864a54ffe5fa04c2b74cd8b85c61d26f707"
+        "sha256": "64d9f0d4eab84abd9d0b2bb3ea92d82955122750cbd05eda84009ac973f84131"
       },
-      "contentSha256": "7671dbeb52f7f6aad2725ea7c3979864a54ffe5fa04c2b74cd8b85c61d26f707"
+      "contentSha256": "64d9f0d4eab84abd9d0b2bb3ea92d82955122750cbd05eda84009ac973f84131"
     },
     {
       "id": "default:billing/balance-alerts-and-webhooks",
@@ -987,9 +987,9 @@
       },
       "markdown": {
         "path": "/billing/quota-management.md",
-        "sha256": "b533cab8c5dd5de88cab88773675007477243034b8f53b702591b86d335270d7"
+        "sha256": "de223582f8c96a65c4ca406c776b34872ee730ffadc4917f01a56a21a37f7258"
       },
-      "contentSha256": "b533cab8c5dd5de88cab88773675007477243034b8f53b702591b86d335270d7"
+      "contentSha256": "de223582f8c96a65c4ca406c776b34872ee730ffadc4917f01a56a21a37f7258"
     },
     {
       "id": "default:billing/rate-limits",
@@ -1041,9 +1041,9 @@
       },
       "markdown": {
         "path": "/billing/subscription-plans.md",
-        "sha256": "139bdc169b981f1b0719af22b3cc478c66e520503d1afa30eac29bc32f5dfe2e"
+        "sha256": "ed09c95c34a98fcbb51bb38315f884ce9afd72019b2c6ed582b4af0da3d3c1b7"
       },
-      "contentSha256": "139bdc169b981f1b0719af22b3cc478c66e520503d1afa30eac29bc32f5dfe2e"
+      "contentSha256": "ed09c95c34a98fcbb51bb38315f884ce9afd72019b2c6ed582b4af0da3d3c1b7"
     },
     {
       "id": "default:frameworks/django",
@@ -1167,9 +1167,9 @@
       },
       "markdown": {
         "path": "/help/error-codes.md",
-        "sha256": "a11a4f814830b839bb9af08c566fe788b3cfcab489f40d299d80cfd4d25b2520"
+        "sha256": "c89fcf8fb61604d632d4e7a87cb7d5a33112b103ea7eaa47903c2db99001af41"
       },
-      "contentSha256": "a11a4f814830b839bb9af08c566fe788b3cfcab489f40d299d80cfd4d25b2520"
+      "contentSha256": "c89fcf8fb61604d632d4e7a87cb7d5a33112b103ea7eaa47903c2db99001af41"
     },
     {
       "id": "default:help/faq",

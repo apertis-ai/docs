@@ -271,8 +271,8 @@ The `/v1/models` endpoint returns only models included in your current plan, alo
 
 ### What happens when my allowance runs out?
 
-- **With PAYG enabled**: API continues working, charged to your credits
-- **Without PAYG**: API returns `402 Payment Required` error
+- **With PAYG enabled**: API continues working, charged to your credits. If the credits cannot pay for the request, the API returns `402` with the code [`PAYG_INSUFFICIENT_BALANCE`](/help/error-codes#payg_insufficient_balance)
+- **Without PAYG**: API returns `429` with the code [`SUBSCRIPTION_QUOTA_EXHAUSTED`](/help/error-codes#subscription_quota_exhausted) until the allowance resets
 
 ### Can I change my billing cycle?
 
