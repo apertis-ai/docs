@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "228486a33099f414bb0cac1e7119c14563c20de1",
-  "buildId": "228486a33099f414bb0cac1e7119c14563c20de1.18308427f0f7",
+  "sourceSha": "4ddbfc88a8812255972ddd23de1421a8faee6742",
+  "buildId": "4ddbfc88a8812255972ddd23de1421a8faee6742.18308427f0f7",
   "documents": [
     {
       "id": "page:index",
@@ -1167,9 +1167,9 @@
       },
       "markdown": {
         "path": "/help/error-codes.md",
-        "sha256": "a3cec10cc862a3ebea6bd306a0bc7f4ca0f05a265712dfdd7709eb249bb13d66"
+        "sha256": "92f71b83309fd3a32aa10abc644a525a108313a73be7492415aed9b2b3135349"
       },
-      "contentSha256": "a3cec10cc862a3ebea6bd306a0bc7f4ca0f05a265712dfdd7709eb249bb13d66"
+      "contentSha256": "92f71b83309fd3a32aa10abc644a525a108313a73be7492415aed9b2b3135349"
     },
     {
       "id": "default:help/faq",

@@ -396,6 +396,25 @@ Include all required parameters in your request.
 2. Reduce image size (max 20MB)
 3. Check base64 encoding
 
+### `invalid_image_url`
+
+```json
+{
+  "error": {
+    "message": "Unable to download the image from the provided URL: it does not exist. Verify the URL is publicly reachable and try again. (request id: <request-id>)",
+    "type": "invalid_request_error",
+    "code": "invalid_image_url"
+  }
+}
+```
+
+An image URL in your request answers 404 or 410, or its host name does not exist. The answer is the same with and without `stream`. A request in the Anthropic format gets the same `type` and `message` in the Anthropic error envelope, which has no `code`.
+
+**Solutions:**
+1. Open the URL without signing in, and check that it returns the image
+2. Send the image as base64 instead
+3. Do not retry with the same URL. The same request gets the same answer
+
 ### Model parameter errors
 
 When a model rejects a parameter or a value in your request, the 400 response carries the model's own sentence as the `message`, followed by ` (request id: <id>)`. The `type` and `code` are the ones the model returned. Any model name in the message is the model id you sent.
