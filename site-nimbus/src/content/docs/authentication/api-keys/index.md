@@ -146,6 +146,20 @@ You choose these when you create a key, and can change them later with **Edit**.
 | **Name** | Up to 30 characters, so you can tell your keys apart |
 | **Expires** | A period from 1 hour to 1 year, a date of your own, or **Never** |
 | **Permissions** | **All**, **Restricted** to the permissions you select, or **Read only** |
+| **Tags** | Up to five labels of your own, such as `env:prod`, to find keys and split your usage by |
+
+### Tags
+
+Tags group keys by whatever you track: an environment, a customer, a team. In **Tags**, type a name, or a name and a value such as `env:prod`, and press Enter.
+
+- A key carries up to five tags. A name is 1 to 32 characters without a colon or a comma, and a value is up to 64.
+- `Env` and `env` are the same name, and one key cannot carry both.
+- In the list of keys, click a tag or use **Filter by tag** to show only the keys that carry it.
+- In [**Activity**](https://apertis.ai/setting?tab=activity) and on the usage page of an organization you can filter usage by a tag, or split it by the values of one tag name. Usage of keys without that name is in one row, **Untagged**, so the rows add up to your total.
+- Usage follows the tags a key has now. Change a tag, and the key's past usage moves with it.
+- A rotated key passes its tags on to the new key.
+
+Every member of an organization can see the tags of its keys, so do not put anything private in them.
 
 ### Spend and Rate Limits
 
