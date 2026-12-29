@@ -260,6 +260,8 @@ The `/v1/models` endpoint returns only models included in your current plan, alo
 - **With PAYG enabled**: API continues working, charged to your credits. If the credits cannot pay for the request, the API returns `402` with the code [`PAYG_INSUFFICIENT_BALANCE`](/help/error-codes#payg_insufficient_balance)
 - **Without PAYG**: API returns `429` with the code [`SUBSCRIPTION_QUOTA_EXHAUSTED`](/help/error-codes#subscription_quota_exhausted) until the allowance resets
 
+A request that needs exactly the allowance you have left is still served. The first time in a billing cycle that a request is refused with one of these codes while some allowance is left, we email you what is left and what the request needs. No email is sent when auto top-up has already started, or when email notifications are off.
+
 ### Can I change my billing cycle?
 
 Yes, you can switch between monthly, quarterly, and yearly at renewal time.
