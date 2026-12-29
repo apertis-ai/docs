@@ -437,6 +437,26 @@ The same rule applies to requests in the Anthropic format: when a Claude model r
 1. Use one of the supported values the message lists
 2. Or remove the parameter from the request
 
+### Streamed requests that are refused
+
+A chat completion with `stream: true` can be refused after the provider has accepted it but before it writes any output, for example because the prompt is not valid for the model. The answer is then an HTTP 400 with a JSON body, the same as for a request without `stream`. It is not a 200 stream that ends with an error.
+
+```json
+{
+  "error": {
+    "message": "the upstream provider rejected the request (request id: <request-id>)",
+    "type": "invalid_request_error",
+    "code": "invalid_prompt"
+  }
+}
+```
+
+The `code` is present when the provider named a known reason. Check the HTTP status before you read the body as a stream; the OpenAI SDKs do this and raise `BadRequestError`.
+
+**Solutions:**
+1. Change the request. The same request gets the same answer, so a retry does not help
+2. If the request looks right to you, contact support with the request id
+
 ---
 
 ## Rate Limit Errors (429)
