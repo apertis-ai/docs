@@ -255,8 +255,8 @@
     "readingMinutes": 8
   },
   "default:billing/balance-alerts-and-webhooks": {
-    "updated": "2026-12-27T04:49:51Z",
-    "sourceSha256": "8a29d8be4906e18052f05263d1d6844c4dcdb12dc526afedd1a375f44e7e66a4",
+    "updated": "2026-12-29T12:49:30Z",
+    "sourceSha256": "4aef5ff4b217768bffcfe5aa4a9a65ec2d99005e2ec3f0b43ab339eb0c413e18",
     "readingMinutes": 6
   },
   "default:billing/payment-methods": {
@@ -315,8 +315,8 @@
     "readingMinutes": 4
   },
   "default:help/error-codes": {
-    "updated": "2026-12-29T13:25:42Z",
-    "sourceSha256": "aaa9d79c80ac65a8ce640fe0ef5c7b3481cdb0b8a3485a3868453a5711b835f9",
+    "updated": "2026-12-29T10:18:11Z",
+    "sourceSha256": "19961b3a9d28f803486df439461b802c622afdf040ad5351e363718d3fdeea3d",
     "readingMinutes": 8
   },
   "default:help/faq": {
