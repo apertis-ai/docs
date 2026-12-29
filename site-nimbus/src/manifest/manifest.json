@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "67345eadc3e855224c3e86a09534e939ae12f582",
-  "buildId": "67345eadc3e855224c3e86a09534e939ae12f582.cdc735033974",
+  "sourceSha": "55c9a89d8aea56eb0d2c414ecb920747108befd4",
+  "buildId": "55c9a89d8aea56eb0d2c414ecb920747108befd4.cdc735033974",
   "documents": [
     {
       "id": "page:index",
@@ -789,9 +789,9 @@
       },
       "markdown": {
         "path": "/api/utilities/models.md",
-        "sha256": "487df731ff42ad6807b4714b808f8a89da5def0b29ffde6c47f4fe4dee28b15c"
+        "sha256": "2af384cabcebf5518cb6f8de4e6e7a72e21518f6c4249f22fbed3c87a085d55b"
       },
-      "contentSha256": "487df731ff42ad6807b4714b808f8a89da5def0b29ffde6c47f4fe4dee28b15c"
+      "contentSha256": "2af384cabcebf5518cb6f8de4e6e7a72e21518f6c4249f22fbed3c87a085d55b"
     },
     {
       "id": "api:utilities/recommend",
@@ -1041,9 +1041,9 @@
       },
       "markdown": {
         "path": "/billing/subscription-plans.md",
-        "sha256": "e3eeb0501a61b2ca74bdb4453374f9443bddbbe939fc4ea0cdef93bb369093a5"
+        "sha256": "139bdc169b981f1b0719af22b3cc478c66e520503d1afa30eac29bc32f5dfe2e"
       },
-      "contentSha256": "e3eeb0501a61b2ca74bdb4453374f9443bddbbe939fc4ea0cdef93bb369093a5"
+      "contentSha256": "139bdc169b981f1b0719af22b3cc478c66e520503d1afa30eac29bc32f5dfe2e"
     },
     {
       "id": "default:frameworks/django",
