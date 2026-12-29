@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "7d8443098cf1142bb2a6058718abb69596c90eff",
-  "buildId": "7d8443098cf1142bb2a6058718abb69596c90eff.cdc735033974",
+  "sourceSha": "67345eadc3e855224c3e86a09534e939ae12f582",
+  "buildId": "67345eadc3e855224c3e86a09534e939ae12f582.cdc735033974",
   "documents": [
     {
       "id": "page:index",
@@ -897,9 +897,9 @@
       },
       "markdown": {
         "path": "/authentication/api-keys.md",
-        "sha256": "398ceca63b5b228c6f1106a75ac9b75ad6349abee438f14746d10f87e904d764"
+        "sha256": "cec1d2209157c40d3734340d73f1664b550205e743b7e541ce1a830a558a6129"
       },
-      "contentSha256": "398ceca63b5b228c6f1106a75ac9b75ad6349abee438f14746d10f87e904d764"
+      "contentSha256": "cec1d2209157c40d3734340d73f1664b550205e743b7e541ce1a830a558a6129"
     },
     {
       "id": "default:authentication/organizations",
