@@ -252,7 +252,7 @@ for model in models:
     print(model.id)
 
 # Retrieve a specific model
-model = client.models.retrieve("claude-sonnet-4-6")
+model = client.models.retrieve("claude-sonnet-5.5")
 print(model.id, model.owned_by)
 ```
 

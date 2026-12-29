@@ -233,7 +233,7 @@ client = OpenAI(
 
 # Allowance is tracked against your subscription
 response = client.chat.completions.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5.5",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
