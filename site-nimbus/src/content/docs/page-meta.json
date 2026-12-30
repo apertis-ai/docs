@@ -270,8 +270,8 @@
     "readingMinutes": 10
   },
   "default:billing/rate-limits": {
-    "updated": "2026-12-01T11:24:46Z",
-    "sourceSha256": "4faa6f4f4065fe4bebfa8cbae0b4c68cbabeb35c7412bcd917af3ff9f886d96c",
+    "updated": "2026-12-30T07:42:16Z",
+    "sourceSha256": "f6c662f6c5df657daa94ebb924c6e149d5e831cef26ac8f47334e6ac857822fd",
     "readingMinutes": 5
   },
   "default:billing/per-key-limits": {
@@ -280,8 +280,8 @@
     "readingMinutes": 9
   },
   "default:billing/subscription-plans": {
-    "updated": "2026-12-29T15:17:28Z",
-    "sourceSha256": "ed83dee640b1d4151e1bdfd412875d6f438e3b06d9cbd12202fc223009f05b7b",
+    "updated": "2026-12-30T07:42:16Z",
+    "sourceSha256": "a7b6eb05fdd3826acab4b4c44ff55ae6948cb015cdb25e3fc24e1bb7f616119d",
     "readingMinutes": 7
   },
   "default:frameworks/django": {
@@ -360,8 +360,8 @@
     "readingMinutes": 2
   },
   "default:installation/claude-code": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "418c54dc3bfe1b291183d3a970704ff8cbc9bd364513b58b557c0eb0a4b0b614",
+    "updated": "2026-12-30T07:42:16Z",
+    "sourceSha256": "e4163b0064cf6e0010a40110c7dd441d8ae61915b1a9a9730e33c27ea54a69dc",
     "readingMinutes": 6
   },
   "default:installation/cline": {
@@ -385,8 +385,8 @@
     "readingMinutes": 2
   },
   "default:installation/cursor": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "927ebecf2743a47dcd9a0434af535a34ea02be57dec6df4ad4977091ef2da9fc",
+    "updated": "2026-12-30T07:42:16Z",
+    "sourceSha256": "96f499d5335bd413ee8d269ba8d5c6d2da4ebc0ac756b2cf6f6f3752795394bd",
     "readingMinutes": 3
   },
   "default:installation/goose": {
@@ -395,8 +395,8 @@
     "readingMinutes": 3
   },
   "default:installation/kilo-cli": {
-    "updated": "2026-12-06T07:49:59Z",
-    "sourceSha256": "a357453287c432b6a048e29fd395a1a77c088ebfb37cc62d80a28e2b543ad9ed",
+    "updated": "2026-12-30T07:42:16Z",
+    "sourceSha256": "1153930aa16ad123be8beefc1e0af6f8a1ee7031f56cfaac5e981802aee36b70",
     "readingMinutes": 3
   },
   "default:installation/kilo-code": {
@@ -410,8 +410,8 @@
     "readingMinutes": 1
   },
   "default:installation/opencode": {
-    "updated": "2026-11-25T04:14:32Z",
-    "sourceSha256": "ab3b49348d9ebe88dd4d72d072b8a59a033b5266cfab0a8f1d3118555695486c",
+    "updated": "2026-12-30T07:42:16Z",
+    "sourceSha256": "8a90bd3c7f7c5853c6148eb836d74171c62992a569c03c9389570fb9b32e11ec",
     "readingMinutes": 4
   },
   "default:installation/roocode": {

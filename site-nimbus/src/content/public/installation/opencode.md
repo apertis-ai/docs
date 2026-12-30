@@ -41,28 +41,22 @@ Create or edit the configuration file at `~/.config/opencode/opencode.json`:
         "apiKey": "your_apertis_api_key"
       },
       "models": {
-        "claude-opus-4-8-thinking": {
-          "name": "Claude Opus 4.8 (Thinking)"
+        "claude-opus-5.5": {
+          "name": "Claude Opus 5.5"
         },
-        "claude-opus-4-8": {
-          "name": "Claude Opus 4.8"
+        "claude-sonnet-5.5": {
+          "name": "Claude Sonnet 5.5"
         },
-        "claude-sonnet-4-6": {
-          "name": "Claude Sonnet 4.6"
-        },
-        "claude-haiku-4-5": {
+        "claude-haiku-4.5": {
           "name": "Claude Haiku 4.5"
         },
         "gemini-3.1-pro-preview": {
           "name": "Gemini 3.1 Pro Preview"
-        },
-        "gemini-3.1-flash-lite-preview": {
-          "name": "Gemini 3.1 Flash Lite Preview"
         }
       }
     }
   },
-  "model": "apertis/claude-opus-4-8"
+  "model": "apertis/claude-opus-5.5"
 }
 ```
 
@@ -81,24 +75,24 @@ If you prefer not to use the Apertis SDK, you can use the built-in OpenAI-compat
         "apiKey": "your_apertis_api_key"
       },
       "models": {
-        "claude-opus-4-8": {
-          "name": "Claude Opus 4.8"
+        "claude-opus-5.5": {
+          "name": "Claude Opus 5.5"
         },
-        "claude-sonnet-4-6": {
-          "name": "Claude Sonnet 4.6"
+        "claude-sonnet-5.5": {
+          "name": "Claude Sonnet 5.5"
         }
       }
     }
   },
-  "model": "apertis/claude-opus-4-8"
+  "model": "apertis/claude-opus-5.5"
 }
 ```
 
 Replace `your_apertis_api_key` with your actual API key from [Apertis Dashboard](https://apertis.ai/setting?tab=keys).
 
-> **Tip: No `code:` prefix needed**
+> **Warning: Retired model IDs**
 >
-> Unlike Claude Code, OpenCode does **not** require the `code:` prefix for Claude model IDs. Use the standard model ID directly (e.g., `claude-opus-4-8` instead of `code:claude-opus-4-8`).
+> Claude model IDs with the `code:` prefix or the `-thinking` suffix no longer work. Use the ID without them, for example `claude-opus-5.5`.
 
 ### Configuration Fields
 
@@ -114,12 +108,10 @@ Replace `your_apertis_api_key` with your actual API key from [Apertis Dashboard]
 
 | Model ID | Description |
 |----------|-------------|
-| `claude-opus-4-8-thinking` | Claude Opus 4.8 with extended thinking |
-| `claude-opus-4-8` | Claude Opus 4.8 — most capable |
-| `claude-sonnet-4-6` | Claude Sonnet 4.6 — balanced speed and capability |
-| `claude-haiku-4-5` | Claude Haiku 4.5 — fastest |
+| `claude-opus-5.5` | Claude Opus 5.5 — for the hardest tasks |
+| `claude-sonnet-5.5` | Claude Sonnet 5.5 — balanced speed and capability |
+| `claude-haiku-4.5` | Claude Haiku 4.5 — fastest |
 | `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview |
-| `gemini-3.1-flash-lite-preview` | Gemini 3.1 Flash Lite Preview |
 
 For the full list of available models, check the [Model List](https://apertis.ai/models).
 

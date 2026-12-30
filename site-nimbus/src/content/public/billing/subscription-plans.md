@@ -62,7 +62,7 @@ You can also query the current rates programmatically using the [Models API](/ap
 
 > **Tip: Coding Tools**
 >
-> When using coding tools such as Claude Code, Roo Code, Cline, Kilo Code, OpenCode, Crush, or Goose, add the `code:` prefix to Claude model IDs (e.g., `code:claude-opus-4-8`). This routes requests through optimized coding channels. The same plan allowance and rates apply. See the [Claude Code guide](/installation/claude-code#coding-model-ids) for details.
+> When using coding tools such as Claude Code, Roo Code, Cline, Kilo Code, OpenCode, Crush, or Goose, use the same model IDs as in the API (e.g., `claude-opus-5.5`). The same plan allowance and rates apply. Claude model IDs with the `code:` prefix no longer work. See the [Claude Code guide](/installation/claude-code#coding-model-ids) for details.
 
 ### Estimated Uses per Month
 
