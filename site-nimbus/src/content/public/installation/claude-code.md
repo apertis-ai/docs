@@ -1,6 +1,6 @@
 # Claude Code
 
-Connect Claude Code to Apertis: install it, set the configuration variables, pick coding model IDs and verify the connection.
+Connect Claude Code to Apertis: install it, set the configuration variables, pick model IDs and verify the connection.
 
 Claude Code is an agentic terminal tool that understands codebases and accelerates development by automating routine tasks, analyzing complex code, and managing git workflows through natural language commands.
 
@@ -49,7 +49,7 @@ Create a file named `ccswitch.sh` in your home directory (or any location you pr
 
 APERTIS_BASE_URL="https://api.apertis.ai"
 APERTIS_AUTH_TOKEN="your_apertis_api_key"      # ← Your API key from https://apertis.ai/setting?tab=keys
-DEFAULT_MODEL="code:claude-opus-4-8"            # ← Default model when using --apertis
+DEFAULT_MODEL="claude-opus-5.5"                # ← Default model when using --apertis
 
 # ─── Script Logic (no changes needed below) ────────────────────
 
@@ -142,26 +142,23 @@ Edit the top of `ccswitch.sh` to match your credentials:
 |----------|-------------|---------|
 | `APERTIS_BASE_URL` | Apertis API endpoint. Typically no change needed. | `https://api.apertis.ai` |
 | `APERTIS_AUTH_TOKEN` | Your personal API key from [Apertis Dashboard](https://apertis.ai/setting?tab=keys). | `sk-xxxx...` |
-| `DEFAULT_MODEL` | The model used when running `ccs --apertis` without specifying a model. Use the `code:` prefix for coding tools. | `code:claude-opus-4-8` |
+| `DEFAULT_MODEL` | The model used when running `ccs --apertis` without specifying a model. | `claude-opus-5.5` |
 
 ### Available Model IDs
 
-When using `ccs --model`, pass the model ID directly. **Only Claude models require the `code:` prefix**; all other models use their standard ID as-is.
+When using `ccs --model`, pass the model ID as the [Model List](https://apertis.ai/models) shows it, for Claude models and for all others.
 
-**Claude Models** (require `code:` prefix, except Haiku):
+**Claude Models:**
 
 | Model ID | Description |
 |----------|-------------|
-| `code:claude-fable-5` | Claude Fable 5 — newest generation |
-| `code:claude-sonnet-4-6` | Claude Sonnet 4.6 — balanced speed and capability |
-| `code:claude-opus-4-8-thinking` | Claude Opus 4.8 with extended thinking |
-| `code:claude-opus-4-8` | Claude Opus 4.8 — most capable |
-| `claude-haiku-4-5-thinking` | Claude Haiku 4.5 with extended thinking |
-| `claude-haiku-4-5` | Claude Haiku 4.5 — fastest, ideal for simple tasks |
+| `claude-opus-5.5` | Claude Opus 5.5 — for the hardest tasks |
+| `claude-sonnet-5.5` | Claude Sonnet 5.5 — balanced speed and capability |
+| `claude-haiku-4.5` | Claude Haiku 4.5 — fastest, ideal for simple tasks |
 
 For more Claude models, see the [Claude Models page](https://apertis.ai/models).
 
-**Other Models** (no prefix needed):
+**Other Models:**
 
 ```bash
 ccs --model gpt-5.4
@@ -177,12 +174,12 @@ For the full list of available model IDs, check the [Model List](https://apertis
 # Switch to Apertis with the default model
 ccs --apertis
 # ✅ Apertis enabled
-#    MODEL=code:claude-opus-4-8
+#    MODEL=claude-opus-5.5
 
 # Switch to a specific model
-ccs --model code:claude-sonnet-4-6
+ccs --model claude-sonnet-5.5
 # ✅ Apertis enabled
-#    MODEL=code:claude-sonnet-4-6
+#    MODEL=claude-sonnet-5.5
 
 # Revert to default Anthropic endpoint
 ccs --cc
@@ -219,16 +216,11 @@ Anthropic base URL: https://api.apertis.ai
 
 ### Coding Model IDs
 
-When using Claude Code (or any coding tool) with Apertis, use the `code:` prefix for Claude model IDs. This routes requests through optimized coding channels:
+Claude Code and other coding tools use the same model IDs as the API, for example `claude-opus-5.5`.
 
-| Standard Model ID | Coding Model ID |
-|-------------------|-----------------|
-| `claude-opus-4-8` | `code:claude-opus-4-8` |
-| `claude-sonnet-4-6` | `code:claude-sonnet-4-6` |
-
-> **Tip: Why `code:` prefix?**
+> **Warning: Retired model IDs**
 >
-> The `code:` prefix routes requests through dedicated coding channels optimized for tool use, extended thinking, and streaming — features essential for coding assistants. Always use `code:` prefixed model IDs with Claude Code and other coding tools.
+> Claude model IDs with the `code:` prefix or the `-thinking` suffix no longer work. A request with one of them returns a 404 error, or a 403 error with a subscription key. Remove the prefix and the suffix from your configuration. A tool turns on thinking with the `thinking` parameter of the request, not with the model ID.
 
 ### Selecting Models in Claude Code
 

@@ -19,8 +19,8 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
 ```json
 {
   "$schema": "https://kilo.ai/config.json",
-  "model": "apertis/claude-sonnet-4-6",
-  "small_model": "apertis/claude-haiku-4-5",
+  "model": "apertis/claude-sonnet-5.5",
+  "small_model": "apertis/claude-haiku-4.5",
   "theme": "catppuccin",
   "autoupdate": true,
   "share": "manual",
@@ -33,20 +33,16 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
         "baseURL": "https://api.apertis.ai/v1"
       },
       "models": {
-        "claude-opus-4-8-thinking": {
-          "id": "claude-opus-4-8-thinking",
-          "name": "Claude Opus 4.8 Thinking (via Apertis)"
+        "claude-opus-5.5": {
+          "id": "claude-opus-5.5",
+          "name": "Claude Opus 5.5 (via Apertis)"
         },
-        "claude-opus-4-8": {
-          "id": "claude-opus-4-8",
-          "name": "Claude Opus 4.8 (via Apertis)"
+        "claude-sonnet-5.5": {
+          "id": "claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5 (via Apertis)"
         },
-        "claude-sonnet-4-6": {
-          "id": "claude-sonnet-4-6",
-          "name": "Claude Sonnet 4.6 (via Apertis)"
-        },
-        "claude-haiku-4-5": {
-          "id": "claude-haiku-4-5",
+        "claude-haiku-4.5": {
+          "id": "claude-haiku-4.5",
           "name": "Claude Haiku 4.5 (via Apertis)"
         },
         "gemini-3.1-pro-preview": {
@@ -58,8 +54,7 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
   },
   "agent": {
     "build": {
-      "model": "apertis/claude-sonnet-4-6",
-      "temperature": 0.7,
+      "model": "apertis/claude-sonnet-5.5",
       "maxSteps": 50,
       "permission": {
         "edit": "allow",
@@ -74,7 +69,7 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
       }
     },
     "plan": {
-      "model": "apertis/claude-opus-4-8-thinking",
+      "model": "apertis/claude-opus-5.5",
       "permission": {
         "edit": "deny",
         "bash": "ask"
@@ -115,7 +110,7 @@ Replace `your_apertis_api_key` with your actual API key from [Apertis Dashboard]
 | `provider.apertis.options.baseURL` | Apertis API endpoint. Typically no change needed. |
 | `provider.apertis.models` | Available models to register. Add or remove as needed. |
 | `agent.build` | Agent config for implementation tasks (model, permissions, max steps). |
-| `agent.plan` | Agent config for planning tasks (typically a thinking model). |
+| `agent.plan` | Agent config for planning tasks (typically an Opus model). |
 | `mcp` | MCP server integrations (e.g., Context7, Supabase, Cloudflare). |
 | `instructions` | Instruction files to load (e.g., `AGENTS.md`, `CLAUDE.md`). |
 | `keybinds` | Custom keyboard shortcuts. |
@@ -125,10 +120,9 @@ Replace `your_apertis_api_key` with your actual API key from [Apertis Dashboard]
 
 | Model ID | Description |
 |----------|-------------|
-| `claude-opus-4-8-thinking` | Claude Opus 4.8 with extended thinking |
-| `claude-opus-4-8` | Claude Opus 4.8 — most capable |
-| `claude-sonnet-4-6` | Claude Sonnet 4.6 — balanced speed and capability |
-| `claude-haiku-4-5` | Claude Haiku 4.5 — fastest |
+| `claude-opus-5.5` | Claude Opus 5.5 — for the hardest tasks |
+| `claude-sonnet-5.5` | Claude Sonnet 5.5 — balanced speed and capability |
+| `claude-haiku-4.5` | Claude Haiku 4.5 — fastest |
 | `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview |
 
 For the full list of available models, check the [Model List](https://apertis.ai/models).
@@ -139,8 +133,8 @@ Kilo CLI supports multiple agent modes with different model and permission confi
 
 | Agent | Purpose | Recommended Model |
 |-------|---------|-------------------|
-| `build` | Implementation, coding, file editing | `apertis/claude-sonnet-4-6` |
-| `plan` | Architecture planning, read-only analysis | `apertis/claude-opus-4-8-thinking` |
+| `build` | Implementation, coding, file editing | `apertis/claude-sonnet-5.5` |
+| `plan` | Architecture planning, read-only analysis | `apertis/claude-opus-5.5` |
 
 ### MCP Server Examples
 

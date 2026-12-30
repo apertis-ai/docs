@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "9050dde2e18022b2063516c31e37bcc13ecb93dd",
-  "buildId": "9050dde2e18022b2063516c31e37bcc13ecb93dd.18308427f0f7",
+  "sourceSha": "2daabc3cb3618d715f74de506f9b262e170031bf",
+  "buildId": "2daabc3cb3618d715f74de506f9b262e170031bf.18308427f0f7",
   "documents": [
     {
       "id": "page:index",
@@ -1005,9 +1005,9 @@
       },
       "markdown": {
         "path": "/billing/rate-limits.md",
-        "sha256": "71d2e2897c8ad0a3a588f276ae34822cef0d2653e4189384387680de6b3284ed"
+        "sha256": "8ea7bd38e4966732f92f1b6a351deb9f5c908a260d26222fb205566041df59d5"
       },
-      "contentSha256": "71d2e2897c8ad0a3a588f276ae34822cef0d2653e4189384387680de6b3284ed"
+      "contentSha256": "8ea7bd38e4966732f92f1b6a351deb9f5c908a260d26222fb205566041df59d5"
     },
     {
       "id": "default:billing/per-key-limits",
@@ -1041,9 +1041,9 @@
       },
       "markdown": {
         "path": "/billing/subscription-plans.md",
-        "sha256": "cf8bc298c62f7777aeb8ed335522b548034960cd4d8de40f5c0550b583051c74"
+        "sha256": "ba5662cc3bb65870991c2b72199d8be9323ad2fb53027ab923739e333ac480bc"
       },
-      "contentSha256": "cf8bc298c62f7777aeb8ed335522b548034960cd4d8de40f5c0550b583051c74"
+      "contentSha256": "ba5662cc3bb65870991c2b72199d8be9323ad2fb53027ab923739e333ac480bc"
     },
     {
       "id": "default:frameworks/django",
@@ -1329,9 +1329,9 @@
       },
       "markdown": {
         "path": "/installation/claude-code.md",
-        "sha256": "7af68536216115d46e606495c297713cd6af1efa425e451d5cfeca1df1de0a01"
+        "sha256": "a8decd1003036c3ad63e5e8182a66c8b8ee6f7c599a54431ba797446b25c425b"
       },
-      "contentSha256": "7af68536216115d46e606495c297713cd6af1efa425e451d5cfeca1df1de0a01"
+      "contentSha256": "a8decd1003036c3ad63e5e8182a66c8b8ee6f7c599a54431ba797446b25c425b"
     },
     {
       "id": "default:installation/cline",
@@ -1419,9 +1419,9 @@
       },
       "markdown": {
         "path": "/installation/cursor.md",
-        "sha256": "aaf0e1f0d546b6bc7011be09557ffa1f25f7028268bacc30a5c5e03a65de8973"
+        "sha256": "a18d55c683e295e7a683ea81cc950b0a64f200d80ed82613e9b3e208ac65a566"
       },
-      "contentSha256": "aaf0e1f0d546b6bc7011be09557ffa1f25f7028268bacc30a5c5e03a65de8973"
+      "contentSha256": "a18d55c683e295e7a683ea81cc950b0a64f200d80ed82613e9b3e208ac65a566"
     },
     {
       "id": "default:installation/goose",
@@ -1455,9 +1455,9 @@
       },
       "markdown": {
         "path": "/installation/kilo-cli.md",
-        "sha256": "de6473ba8646899587f82167629603dd7f18ec17cdc9fb3248f848d69d0c7a49"
+        "sha256": "88c4c6bd46f9726a0f03343daf7b1754f2883cd0fc307c0d5cc2a112590b58f0"
       },
-      "contentSha256": "de6473ba8646899587f82167629603dd7f18ec17cdc9fb3248f848d69d0c7a49"
+      "contentSha256": "88c4c6bd46f9726a0f03343daf7b1754f2883cd0fc307c0d5cc2a112590b58f0"
     },
     {
       "id": "default:installation/kilo-code",
@@ -1509,9 +1509,9 @@
       },
       "markdown": {
         "path": "/installation/opencode.md",
-        "sha256": "efdd24f227c8712d8a6381b074d9e81b083ea5234b9bc066ba1b2a822b1c3af2"
+        "sha256": "23606bf166300945d1a3fa58e7ee8c8e63785edf32bbe488ed0d18c5f08f7c24"
       },
-      "contentSha256": "efdd24f227c8712d8a6381b074d9e81b083ea5234b9bc066ba1b2a822b1c3af2"
+      "contentSha256": "23606bf166300945d1a3fa58e7ee8c8e63785edf32bbe488ed0d18c5f08f7c24"
     },
     {
       "id": "default:installation/roocode",
