@@ -49,7 +49,7 @@ Create a file named `ccswitch.sh` in your home directory (or any location you pr
 
 APERTIS_BASE_URL="https://api.apertis.ai"
 APERTIS_AUTH_TOKEN="your_apertis_api_key"      # ← Your API key from https://apertis.ai/setting?tab=keys
-DEFAULT_MODEL="claude-opus-5.5"                # ← Default model when using --apertis
+DEFAULT_MODEL="claude-opus-5.6"                # ← Default model when using --apertis
 
 # ─── Script Logic (no changes needed below) ────────────────────
 
@@ -142,7 +142,7 @@ Edit the top of `ccswitch.sh` to match your credentials:
 |----------|-------------|---------|
 | `APERTIS_BASE_URL` | Apertis API endpoint. Typically no change needed. | `https://api.apertis.ai` |
 | `APERTIS_AUTH_TOKEN` | Your personal API key from [Apertis Dashboard](https://apertis.ai/setting?tab=keys). | `sk-xxxx...` |
-| `DEFAULT_MODEL` | The model used when running `ccs --apertis` without specifying a model. | `claude-opus-5.5` |
+| `DEFAULT_MODEL` | The model used when running `ccs --apertis` without specifying a model. | `claude-opus-5.6` |
 
 ### Available Model IDs
 
@@ -152,8 +152,8 @@ When using `ccs --model`, pass the model ID as the [Model List](https://apertis.
 
 | Model ID | Description |
 |----------|-------------|
-| `claude-opus-5.5` | Claude Opus 5.5 — for the hardest tasks |
-| `claude-sonnet-5.5` | Claude Sonnet 5.5 — balanced speed and capability |
+| `claude-opus-5.6` | Claude Opus 5.6 — for the hardest tasks |
+| `claude-sonnet-5.6` | Claude Sonnet 5.6 — balanced speed and capability |
 | `claude-haiku-4.5` | Claude Haiku 4.5 — fastest, ideal for simple tasks |
 
 For more Claude models, see the [Claude Models page](https://apertis.ai/models).
@@ -174,12 +174,12 @@ For the full list of available model IDs, check the [Model List](https://apertis
 # Switch to Apertis with the default model
 ccs --apertis
 # ✅ Apertis enabled
-#    MODEL=claude-opus-5.5
+#    MODEL=claude-opus-5.6
 
 # Switch to a specific model
-ccs --model claude-sonnet-5.5
+ccs --model claude-sonnet-5.6
 # ✅ Apertis enabled
-#    MODEL=claude-sonnet-5.5
+#    MODEL=claude-sonnet-5.6
 
 # Revert to default Anthropic endpoint
 ccs --cc
@@ -216,7 +216,7 @@ Anthropic base URL: https://api.apertis.ai
 
 ### Coding Model IDs
 
-Claude Code and other coding tools use the same model IDs as the API, for example `claude-opus-5.5`.
+Claude Code and other coding tools use the same model IDs as the API, for example `claude-opus-5.6`.
 
 > **Warning: Retired model IDs**
 >

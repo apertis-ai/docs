@@ -68,7 +68,7 @@ import { apertis } from '@apertis/ai-sdk-provider';
 import { streamText } from 'ai';
 
 const { textStream } = await streamText({
-  model: apertis('claude-sonnet-5.5'),
+  model: apertis('claude-sonnet-5.6'),
   prompt: 'Write a poem about programming.',
 });
 
@@ -124,7 +124,7 @@ Access models from multiple providers through Apertis. Model availability change
 
 ### Chat Models
 - **OpenAI**: `gpt-6-sol`, `gpt-5.4-mini`
-- **Anthropic**: `claude-sonnet-5.5`, `claude-haiku-4.5`
+- **Anthropic**: `claude-sonnet-5.6`, `claude-haiku-4.5`
 - **Google**: `gemini-3.1-pro-preview`
 
 The examples above are illustrative. Query the model catalog before pinning an ID in production.

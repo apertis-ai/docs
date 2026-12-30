@@ -40,7 +40,7 @@ client = OpenAI(
 Apertis provides access to a changing multi-provider catalog that includes:
 
 - **OpenAI**: GPT-6 Sol, GPT-5.4 Mini
-- **Anthropic**: Claude Opus 5.5, Claude Sonnet 5.5
+- **Anthropic**: Claude Opus 5.6, Claude Sonnet 5.6
 - **Google**: Gemini 3.1 Pro Preview, Gemini 3.8 Flash
 - **Open Source**: Llama, Mistral, and more
 
@@ -255,9 +255,9 @@ Yes, just change the base URL and API key. No other code changes needed.
 |----------|-------------------|
 | General chat | GPT-6 Sol |
 | Fast & cheap | GPT-5.4 Mini |
-| Complex reasoning | Claude Opus 5.5 |
-| Long documents | Claude Sonnet 5.5 |
-| Code generation | GPT-6 Sol or Claude Sonnet 5.5 |
+| Complex reasoning | Claude Opus 5.6 |
+| Long documents | Claude Sonnet 5.6 |
+| Code generation | GPT-6 Sol or Claude Sonnet 5.6 |
 
 ### Are model responses the same as direct providers?
 
@@ -272,7 +272,7 @@ response = client.chat.completions.create(
     model="gpt-6-sol",
     messages=[...],
     extra_body={
-        "fallback_models": ["claude-sonnet-5.5", "gemini-3.1-pro-preview"]
+        "fallback_models": ["claude-sonnet-5.6", "gemini-3.1-pro-preview"]
     }
 )
 ```

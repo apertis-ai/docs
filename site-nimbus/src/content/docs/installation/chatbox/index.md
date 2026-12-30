@@ -22,14 +22,14 @@ Enter your API Key in the **API Key** field and set **API Base URL** to `https:/
 ![image](/assets/images/chatbox_2-a97c69206769531e.png)
 
 
-For example, to use **Claude Sonnet 5.5**, input the following settings:
+For example, to use **Claude Sonnet 5.6**, input the following settings:
 
 - **API Mode**: OpenAI API Compatible
-- **Name**: Any name (e.g., "Claude Sonnet 5.5" for easy identification)
+- **Name**: Any name (e.g., "Claude Sonnet 5.6" for easy identification)
 - **API Base URL**: `https://api.apertis.ai`
 - **API Path**: No changes needed
 - **API Key**: Your API Key
-- **Model**: `claude-sonnet-5.5`
+- **Model**: `claude-sonnet-5.6`
 
 ![image](/assets/images/chatbox_3-d3f8761f5571f465.png)
 

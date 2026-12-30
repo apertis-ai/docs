@@ -85,7 +85,7 @@ Press `Ctrl+P` and select "Switch Model" to choose your preferred model.
 
 | Model | Name |
 |-------|------|
-| Claude Sonnet 5.5 | `claude-sonnet-5.5` |
+| Claude Sonnet 5.6 | `claude-sonnet-5.6` |
 | Claude Haiku 4.5 | `claude-haiku-4.5` |
 | GPT-6 Sol | `gpt-6-sol` |
 | GPT-5.4 Mini | `gpt-5.4-mini` |

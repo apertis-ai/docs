@@ -113,7 +113,7 @@ Apertis provides access to models not available directly from OpenAI:
 ```python
 # Use Claude models
 response = client.chat.completions.create(
-    model="claude-sonnet-5.5",
+    model="claude-sonnet-5.6",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
@@ -155,7 +155,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="claude-sonnet-5.5",
+    model="claude-sonnet-5.6",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "Hello!"}
@@ -186,7 +186,7 @@ message = client.messages.create(
 **Apertis format:**
 ```python
 response = client.chat.completions.create(
-    model="claude-sonnet-5.5",
+    model="claude-sonnet-5.6",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Hello!"}

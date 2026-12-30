@@ -40,7 +40,7 @@ def main():
     client = Apertis()
 
     response = client.chat.completions.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         messages=[
             {"role": "user", "content": "Analyze the pros and cons of microservices vs monolithic architecture for a startup."}
         ],
@@ -277,8 +277,8 @@ if __name__ == "__main__":
 
 | Model | Description |
 |-------|-------------|
-| `claude-sonnet-5.5` | Extended thinking via `thinking` parameter |
-| `claude-opus-5.5` | Extended thinking via `thinking` parameter |
+| `claude-sonnet-5.6` | Extended thinking via `thinking` parameter |
+| `claude-opus-5.6` | Extended thinking via `thinking` parameter |
 
 [View all models →](/api/utilities/models)
 

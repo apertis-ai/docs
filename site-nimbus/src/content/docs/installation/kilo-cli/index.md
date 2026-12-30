@@ -22,7 +22,7 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
 ```json
 {
   "$schema": "https://kilo.ai/config.json",
-  "model": "apertis/claude-sonnet-5.5",
+  "model": "apertis/claude-sonnet-5.6",
   "small_model": "apertis/claude-haiku-4.5",
   "theme": "catppuccin",
   "autoupdate": true,
@@ -36,13 +36,13 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
         "baseURL": "https://api.apertis.ai/v1"
       },
       "models": {
-        "claude-opus-5.5": {
-          "id": "claude-opus-5.5",
-          "name": "Claude Opus 5.5 (via Apertis)"
+        "claude-opus-5.6": {
+          "id": "claude-opus-5.6",
+          "name": "Claude Opus 5.6 (via Apertis)"
         },
-        "claude-sonnet-5.5": {
-          "id": "claude-sonnet-5.5",
-          "name": "Claude Sonnet 5.5 (via Apertis)"
+        "claude-sonnet-5.6": {
+          "id": "claude-sonnet-5.6",
+          "name": "Claude Sonnet 5.6 (via Apertis)"
         },
         "claude-haiku-4.5": {
           "id": "claude-haiku-4.5",
@@ -57,7 +57,7 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
   },
   "agent": {
     "build": {
-      "model": "apertis/claude-sonnet-5.5",
+      "model": "apertis/claude-sonnet-5.6",
       "maxSteps": 50,
       "permission": {
         "edit": "allow",
@@ -72,7 +72,7 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
       }
     },
     "plan": {
-      "model": "apertis/claude-opus-5.5",
+      "model": "apertis/claude-opus-5.6",
       "permission": {
         "edit": "deny",
         "bash": "ask"
@@ -123,8 +123,8 @@ Replace `your_apertis_api_key` with your actual API key from [Apertis Dashboard]
 
 | Model ID | Description |
 |----------|-------------|
-| `claude-opus-5.5` | Claude Opus 5.5 — for the hardest tasks |
-| `claude-sonnet-5.5` | Claude Sonnet 5.5 — balanced speed and capability |
+| `claude-opus-5.6` | Claude Opus 5.6 — for the hardest tasks |
+| `claude-sonnet-5.6` | Claude Sonnet 5.6 — balanced speed and capability |
 | `claude-haiku-4.5` | Claude Haiku 4.5 — fastest |
 | `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview |
 
@@ -136,8 +136,8 @@ Kilo CLI supports multiple agent modes with different model and permission confi
 
 | Agent | Purpose | Recommended Model |
 |-------|---------|-------------------|
-| `build` | Implementation, coding, file editing | `apertis/claude-sonnet-5.5` |
-| `plan` | Architecture planning, read-only analysis | `apertis/claude-opus-5.5` |
+| `build` | Implementation, coding, file editing | `apertis/claude-sonnet-5.6` |
+| `plan` | Architecture planning, read-only analysis | `apertis/claude-opus-5.6` |
 
 ### MCP Server Examples
 

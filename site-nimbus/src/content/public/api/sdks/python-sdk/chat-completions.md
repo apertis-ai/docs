@@ -45,7 +45,7 @@ def main():
     ]
 
     response = client.chat.completions.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         messages=messages
     )
 
@@ -56,7 +56,7 @@ def main():
     messages.append({"role": "user", "content": "Can you show me an example?"})
 
     response = client.chat.completions.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         messages=messages
     )
 
@@ -160,7 +160,7 @@ All chat-capable models are supported, including:
 | Provider | Models |
 |----------|--------|
 | OpenAI | `gpt-6-sol`, `gpt-5.4-mini` |
-| Anthropic | `claude-sonnet-5.5`, `claude-opus-5.5`, `claude-haiku-4.5` |
+| Anthropic | `claude-sonnet-5.6`, `claude-opus-5.6`, `claude-haiku-4.5` |
 | Google | `gemini-3.1-pro-preview`, `gemini-3.8-flash` |
 | DeepSeek | `deepseek-v4-pro`, `deepseek-r1-0528` |
 | xAI | `grok-4.7` |

@@ -110,7 +110,7 @@ Limit which models each key can access:
 Production Key:
   ✓ gpt-6-sol
   ✓ gpt-5.4-mini
-  ✗ claude-opus-5.5 (expensive)
+  ✗ claude-opus-5.6 (expensive)
   ✗ experimental models
 ```
 
@@ -232,7 +232,7 @@ class ChatRequest(BaseModel):
 
     @validator('model')
     def validate_model(cls, v):
-        allowed_models = ['gpt-6-sol', 'gpt-5.4-mini', 'claude-sonnet-5.5']
+        allowed_models = ['gpt-6-sol', 'gpt-5.4-mini', 'claude-sonnet-5.6']
         if v not in allowed_models:
             raise ValueError(f'Model must be one of {allowed_models}')
         return v

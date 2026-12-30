@@ -128,8 +128,8 @@ Match model capabilities to your needs:
 |------|-------------------|------------|
 | Simple Q&A | GPT-5.4 Mini | $ |
 | Code generation | GPT-6 Sol | $$ |
-| Complex reasoning | Claude Opus 5.5 | $$$ |
-| Long documents | Claude Sonnet 5.5 | $$ |
+| Complex reasoning | Claude Opus 5.6 | $$$ |
+| Long documents | Claude Sonnet 5.6 | $$ |
 
 ### 2. Optimize Prompts
 

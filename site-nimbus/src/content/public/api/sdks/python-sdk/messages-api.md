@@ -19,7 +19,7 @@ def main():
     client = Apertis()
 
     response = client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=1024,
         messages=[
             {"role": "user", "content": "Hello, Claude!"}
@@ -41,7 +41,7 @@ def main():
     client = Apertis()
 
     response = client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=1024,
         system="You are a helpful coding assistant specializing in Python.",
         messages=[
@@ -68,7 +68,7 @@ def main():
     ]
 
     response = client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=1024,
         messages=messages
     )
@@ -80,7 +80,7 @@ def main():
     messages.append({"role": "user", "content": "Can you show me an example in Python?"})
 
     response = client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=1024,
         messages=messages
     )
@@ -102,7 +102,7 @@ def main():
     client = Apertis()
 
     stream = client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=1024,
         messages=[
             {"role": "user", "content": "Write a short poem about coding."}
@@ -131,7 +131,7 @@ def main():
 
     # From URL
     response = client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=1024,
         messages=[
             {
@@ -191,7 +191,7 @@ def main():
     ]
 
     response = client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=1024,
         tools=tools,
         messages=[
@@ -221,7 +221,7 @@ def main():
     client = Apertis()
 
     response = client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=16000,
         thinking={
             "type": "adaptive",
@@ -256,7 +256,7 @@ def main():
     client = Apertis()
 
     response = client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=1024,
         messages=[
             {"role": "user", "content": "Hello!"}
@@ -283,7 +283,7 @@ async def main():
     client = AsyncApertis()
 
     response = await client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=1024,
         messages=[
             {"role": "user", "content": "What is the capital of France?"}
@@ -307,7 +307,7 @@ def main():
     client = Apertis()
 
     message = client.messages.create(
-        model="claude-sonnet-5.5",
+        model="claude-sonnet-5.6",
         max_tokens=1024,
         messages=[
             {"role": "user", "content": "Explain distributed systems"},
@@ -334,8 +334,8 @@ The Messages API supports all Claude models:
 
 | Model | Description |
 |-------|-------------|
-| `claude-opus-5.5` | For the hardest tasks |
-| `claude-sonnet-5.5` | Balanced performance and cost |
+| `claude-opus-5.6` | For the hardest tasks |
+| `claude-sonnet-5.6` | Balanced performance and cost |
 | `claude-haiku-4.5` | Fast, for simple tasks |
 
 [View all models →](/api/utilities/models)

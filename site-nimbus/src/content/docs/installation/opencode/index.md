@@ -45,11 +45,11 @@ Create or edit the configuration file at `~/.config/opencode/opencode.json`:
         "apiKey": "your_apertis_api_key"
       },
       "models": {
-        "claude-opus-5.5": {
-          "name": "Claude Opus 5.5"
+        "claude-opus-5.6": {
+          "name": "Claude Opus 5.6"
         },
-        "claude-sonnet-5.5": {
-          "name": "Claude Sonnet 5.5"
+        "claude-sonnet-5.6": {
+          "name": "Claude Sonnet 5.6"
         },
         "claude-haiku-4.5": {
           "name": "Claude Haiku 4.5"
@@ -60,7 +60,7 @@ Create or edit the configuration file at `~/.config/opencode/opencode.json`:
       }
     }
   },
-  "model": "apertis/claude-opus-5.5"
+  "model": "apertis/claude-opus-5.6"
 }
 ```
 
@@ -79,16 +79,16 @@ If you prefer not to use the Apertis SDK, you can use the built-in OpenAI-compat
         "apiKey": "your_apertis_api_key"
       },
       "models": {
-        "claude-opus-5.5": {
-          "name": "Claude Opus 5.5"
+        "claude-opus-5.6": {
+          "name": "Claude Opus 5.6"
         },
-        "claude-sonnet-5.5": {
-          "name": "Claude Sonnet 5.5"
+        "claude-sonnet-5.6": {
+          "name": "Claude Sonnet 5.6"
         }
       }
     }
   },
-  "model": "apertis/claude-opus-5.5"
+  "model": "apertis/claude-opus-5.6"
 }
 ```
 
@@ -97,7 +97,7 @@ Replace `your_apertis_api_key` with your actual API key from [Apertis Dashboard]
 <aside class="admonition admonition-warning">
 <p class="admonition-title">Retired model IDs</p>
 
-Claude model IDs with the `code:` prefix or the `-thinking` suffix no longer work. Use the ID without them, for example `claude-opus-5.5`.
+Claude model IDs with the `code:` prefix or the `-thinking` suffix no longer work. Use the ID without them, for example `claude-opus-5.6`.
 
 </aside>
 
@@ -115,8 +115,8 @@ Claude model IDs with the `code:` prefix or the `-thinking` suffix no longer wor
 
 | Model ID | Description |
 |----------|-------------|
-| `claude-opus-5.5` | Claude Opus 5.5 — for the hardest tasks |
-| `claude-sonnet-5.5` | Claude Sonnet 5.5 — balanced speed and capability |
+| `claude-opus-5.6` | Claude Opus 5.6 — for the hardest tasks |
+| `claude-sonnet-5.6` | Claude Sonnet 5.6 — balanced speed and capability |
 | `claude-haiku-4.5` | Claude Haiku 4.5 — fastest |
 | `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview |
 

@@ -257,7 +257,7 @@ Append `:web` to any non-free model ID, for example:
 | Provider | Models |
 |----------|--------|
 | OpenAI | `gpt-6-sol`, `gpt-5.4-mini` |
-| Anthropic | `claude-sonnet-5.5`, `claude-opus-5.5` |
+| Anthropic | `claude-sonnet-5.6`, `claude-opus-5.6` |
 | Google | `gemini-3.1-pro-preview`, `gemini-3.8-flash` |
 
 [View all models →](/api/utilities/models)
