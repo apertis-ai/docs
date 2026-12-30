@@ -42,7 +42,7 @@ export async function GET(request: Request) {
   const q =
     new URL(request.url).searchParams.get("q") ?? "Hello! What can you do?";
   const completion = await client.chat.completions.create({
-    model: "gpt-5.5",
+    model: "{{model:gpt}}",
     messages: [{ role: "user", content: q }],
   });
   return Response.json({ text: completion.choices[0].message.content });

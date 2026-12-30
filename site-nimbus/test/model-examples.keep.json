@@ -1,0 +1,337 @@
+[
+  {
+    "file": "docs-api/text-generation/context-compression.md",
+    "text": "claude-haiku-4.5` (low-cost Claude targets",
+    "reason": "Defaults of the compression program: which model summarizes for which target"
+  },
+  {
+    "file": "docs-api/text-generation/context-compression.md",
+    "text": "claude-haiku-4.5`)",
+    "reason": "Defaults of the compression program: which model summarizes for which target"
+  },
+  {
+    "file": "docs-api/text-generation/context-compression.md",
+    "text": "call `claude-haiku-4.5`",
+    "reason": "Defaults of the compression program: which model summarizes for which target"
+  },
+  {
+    "file": "docs-api/text-generation/context-compression.md",
+    "text": "`gemini-3-flash-preview` (Gemini flash targets",
+    "reason": "Defaults of the compression program: which model summarizes for which target"
+  },
+  {
+    "file": "docs-api/sdks/mcp-server.md",
+    "text": "deepseek-v4-flash",
+    "reason": "Default of the program (APERTIS_COWORKER_MODEL)"
+  },
+  {
+    "file": "docs-api/sdks/mcp-server.md",
+    "text": "recommends claude-sonnet-4-6",
+    "reason": "Recorded example answer with figures of these models"
+  },
+  {
+    "file": "docs-api/sdks/mcp-server.md",
+    "text": "claude-opus-4-6 ($5.00/1M)",
+    "reason": "Recorded example answer with figures of these models"
+  },
+  {
+    "file": "docs-api/sdks/mcp-server.md",
+    "text": "deepseek-v3.2 ($0.15/1M)",
+    "reason": "Recorded example answer with figures of these models"
+  },
+  {
+    "file": "docs-api/utilities/recommend.md",
+    "text": "\"model\": \"claude-sonnet-4-6\"",
+    "reason": "Recorded example answer with figures of these models"
+  },
+  {
+    "file": "docs-api/utilities/recommend.md",
+    "text": "\"model\": \"claude-opus-4-6\"",
+    "reason": "Recorded example answer with figures of these models"
+  },
+  {
+    "file": "docs-api/utilities/recommend.md",
+    "text": "\"model\": \"deepseek-v3.2\"",
+    "reason": "Recorded example answer with figures of these models"
+  },
+  {
+    "file": "docs-api/text-generation/messages.md",
+    "text": "Claude Opus 4.7, Claude Sonnet 5, Claude Haiku 5.5",
+    "reason": "Table of thinking modes: the version decides which type the API accepts"
+  },
+  {
+    "file": "docs-api/text-generation/messages.md",
+    "text": "Claude Opus 4.6, Claude Sonnet 4.6",
+    "reason": "Table of thinking modes: the version decides which type the API accepts"
+  },
+  {
+    "file": "docs-api/text-generation/messages.md",
+    "text": "Claude Haiku 4.5, Claude Sonnet 4.5",
+    "reason": "Table of thinking modes: the version decides which type the API accepts"
+  },
+  {
+    "file": "docs-api/text-generation/messages.md",
+    "text": "Claude Opus 5.5 always thinks",
+    "reason": "Behavior stated for this version only"
+  },
+  {
+    "file": "docs-api/sdks/python-sdk/messages-api.md",
+    "text": "Claude Opus 4.6, Claude Sonnet 4.6 and later",
+    "reason": "Which thinking type a model takes depends on its version"
+  },
+  {
+    "file": "docs/billing/rate-limits.md",
+    "text": "for model: claude-opus-4-8",
+    "reason": "Quoted error message"
+  },
+  {
+    "file": "docs/help/error-codes.md",
+    "text": "model gpt-5.4 requires",
+    "reason": "Quoted error message"
+  },
+  {
+    "file": "docs/help/error-codes.md",
+    "text": "Model gpt-5.4 requires",
+    "reason": "Quoted error message"
+  },
+  {
+    "file": "docs/help/error-codes.md",
+    "text": "output tokens for claude-haiku-4.5",
+    "reason": "Quoted error message"
+  },
+  {
+    "file": "docs/billing/per-key-limits.md",
+    "text": "The model 'gpt-4o'",
+    "reason": "Quoted error message"
+  },
+  {
+    "file": "docs-api/utilities/models.md",
+    "text": "\"claude-sonnet-4-6\"",
+    "reason": "Response example with the context size, price or multiplier of this model"
+  },
+  {
+    "file": "docs-api/utilities/models.md",
+    "text": "\"gemini-3-flash-preview\",",
+    "reason": "Response example with the context size, price or multiplier of this model"
+  },
+  {
+    "file": "docs-api/utilities/models.md",
+    "text": "\"id\": \"gpt-5.5\"",
+    "reason": "Response example with the context size, price or multiplier of this model"
+  },
+  {
+    "file": "docs/installation/codex.mdx",
+    "text": "| `glm-5.1` |",
+    "reason": "Recorded result of a dated test (Codex CLI 0.166.0, 2026-11-10): these versions passed, a newer one was not tested"
+  },
+  {
+    "file": "docs/installation/codex.mdx",
+    "text": "| `kimi-k2.6` |",
+    "reason": "Recorded result of a dated test (Codex CLI 0.166.0, 2026-11-10): these versions passed, a newer one was not tested"
+  },
+  {
+    "file": "docs/installation/codex.mdx",
+    "text": "| `deepseek-v3.2` |",
+    "reason": "Recorded result of a dated test (Codex CLI 0.166.0, 2026-11-10): these versions passed, a newer one was not tested"
+  },
+  {
+    "file": "docs/installation/codex.mdx",
+    "text": "| `minimax-m2.5` |",
+    "reason": "Recorded result of a dated test (Codex CLI 0.166.0, 2026-11-10): these versions passed, a newer one was not tested"
+  },
+  {
+    "file": "docs/installation/codex.mdx",
+    "text": "| `claude-sonnet-4-6` |",
+    "reason": "Recorded result of a dated test (Codex CLI 0.166.0, 2026-11-10): these versions passed, a newer one was not tested"
+  },
+  {
+    "file": "docs/installation/codex.mdx",
+    "text": "| `gpt-5.5` |",
+    "reason": "Recorded result of a dated test (Codex CLI 0.166.0, 2026-11-10): these versions passed, a newer one was not tested"
+  },
+  {
+    "file": "docs/installation/codex.mdx",
+    "text": "| `gemini-3.1-pro-preview` |",
+    "reason": "Recorded result of a dated test (Codex CLI 0.166.0, 2026-11-10): these versions passed, a newer one was not tested"
+  },
+  {
+    "file": "docs/installation/codex.mdx",
+    "text": "model = \"glm-5.1\"",
+    "reason": "Open-weight model the page was tested with; whether weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/claude-code.mdx",
+    "text": "=\"glm-5.1\"",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/claude-code.mdx",
+    "text": "| `glm-5.1` |",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/claude-code.mdx",
+    "text": "| `kimi-k2.6` |",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/claude-code.mdx",
+    "text": "| `deepseek-v3.2` |",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/claude-code.mdx",
+    "text": "| `minimax-m2.5` |",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/claude-code.mdx",
+    "text": "| `qwen3-coder-next` |",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/kilo-code.mdx",
+    "text": "Models:        glm-5.1",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/kilo-code.mdx",
+    "text": "| `glm-5.1` |",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/kilo-code.mdx",
+    "text": "| `kimi-k2.6` |",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/kilo-code.mdx",
+    "text": "| `deepseek-v3.2` |",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/kilo-code.mdx",
+    "text": "| `minimax-m2.5` |",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/kilo-code.mdx",
+    "text": "| `qwen3-coder-next` |",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/cursor.mdx",
+    "text": "glm-5.1",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/cursor.mdx",
+    "text": "kimi-k2.6",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/cursor.mdx",
+    "text": "deepseek-v3.2",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/cursor.mdx",
+    "text": "minimax-m2.5",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/cursor.mdx",
+    "text": "qwen3-coder-next",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/opencode.mdx",
+    "text": "\"glm-5.1\": { \"name\": \"GLM 5.1\" }",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/opencode.mdx",
+    "text": "\"kimi-k2.6\": { \"name\": \"Kimi K2.6\" }",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/opencode.mdx",
+    "text": "\"deepseek-v3.2\": { \"name\": \"DeepSeek V3.2\" }",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/opencode.mdx",
+    "text": "\"minimax-m2.5\": { \"name\": \"MiniMax M2.5\" }",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/opencode.mdx",
+    "text": "\"qwen3-coder-next\": { \"name\": \"Qwen3 Coder Next\" }",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/installation/opencode.mdx",
+    "text": "\"apertis/glm-5.1\"",
+    "reason": "Open models section: whether the weights are open differs by version"
+  },
+  {
+    "file": "docs/opensource.md",
+    "text": "Qwen-2.5 and Qwen-2.0",
+    "reason": "Statement about which open-weight versions were optimized"
+  },
+  {
+    "file": "docs/installation/cline.mdx",
+    "text": "Claude 3.5 Sonnet 20240620",
+    "reason": "Dated id that the screenshot below shows"
+  },
+  {
+    "file": "docs-api/vision/image-generation.md",
+    "text": "Gemini 2.0 Flash Expanded Image Generation",
+    "reason": "Name of an image model"
+  },
+  {
+    "file": "docs-api/audio-video/audio.md",
+    "text": "GPT-4o-grade",
+    "reason": "Describes the grade of a transcription model"
+  },
+  {
+    "file": "docs/help/migration-guides.md",
+    "text": "model=\"claude-sonnet-4-6\",",
+    "reason": "Anthropic's own id in the code the guide starts from"
+  },
+  {
+    "file": "docs-api/text-generation/responses.md",
+    "text": "`gpt-5.3-codex`",
+    "reason": "Codex has no role; the table names which series serve /v1/responses natively"
+  },
+  {
+    "file": "docs-api/text-generation/responses.md",
+    "text": "`gpt-6.3-astra`",
+    "reason": "Second GPT-6 series model named as native; no role covers it"
+  },
+  {
+    "file": "docs/help/troubleshooting.md",
+    "text": "model = \"gpt4o\"",
+    "reason": "Wrong spelling shown on purpose"
+  },
+  {
+    "file": "docs-api/text-generation/context-compression.md",
+    "text": "\u2192 `gpt-4.1-mini`",
+    "reason": "Defaults of the compression program"
+  },
+  {
+    "file": "docs-api/text-generation/context-compression.md",
+    "text": "`gpt-4.1-mini` (a `gpt-4.1-mini` target",
+    "reason": "Defaults of the compression program"
+  },
+  {
+    "file": "docs-api/text-generation/context-compression.md",
+    "text": "falls back to `gpt-4.1-mini`",
+    "reason": "Defaults of the compression program"
+  },
+  {
+    "file": "docs-api/text-generation/context-compression.md",
+    "text": "(e.g., `gpt-4.1-mini`, `claude-haiku-4.5`, or `gemini-3-flash-preview`)",
+    "reason": "Defaults of the compression program"
+  }
+]

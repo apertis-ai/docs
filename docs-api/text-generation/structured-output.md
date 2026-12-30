@@ -13,7 +13,7 @@ import json
 
 conn = http.client.HTTPSConnection("api.apertis.ai")
 payload = json.dumps({
-   "model": "gpt-5.5",
+   "model": "{{model:gpt}}",
    "messages": [
       {
          "role": "system",

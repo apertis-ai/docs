@@ -86,7 +86,7 @@ client = OpenAI(
 
 # Test with a simple request
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="{{model:gpt}}",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
@@ -99,9 +99,8 @@ Most OpenAI models are available with the same names:
 
 | OpenAI Model | Apertis Model | Notes |
 |--------------|---------------|-------|
-| gpt-5.5 | gpt-5.5 | ✓ Same |
-| gpt-5.4-mini | gpt-5.4-mini | ✓ Same |
-| gpt-5.4-nano | gpt-5.4-nano | ✓ Same |
+| {{model:gpt}} | {{model:gpt}} | ✓ Same |
+| {{model:gpt-mini}} | {{model:gpt-mini}} | ✓ Same |
 | text-embedding-3-small | jina-embeddings-v3 | Different model (1024 dimensions); re-embed stored vectors |
 | whisper-1 | whisper-1 | ✓ Same |
 | tts-1 | gpt-4o-mini-tts-2025-12-15 | Same `/v1/audio/speech` request shape |
@@ -114,13 +113,13 @@ Apertis provides access to models not available directly from OpenAI:
 ```python
 # Use Claude models
 response = client.chat.completions.create(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
 # Use Gemini models
 response = client.chat.completions.create(
-    model="gemini-3.1-pro-preview",
+    model="{{model:gemini-pro}}",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -156,7 +155,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "Hello!"}
@@ -187,7 +186,7 @@ message = client.messages.create(
 **Apertis format:**
 ```python
 response = client.chat.completions.create(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Hello!"}
@@ -237,7 +236,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5.5",  # Actual model name
+    model="{{model:gpt}}",  # Actual model name
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -261,7 +260,7 @@ import vertexai
 from vertexai.generative_models import GenerativeModel
 
 vertexai.init(project="your-project", location="us-central1")
-model = GenerativeModel("gemini-3.1-pro-preview")
+model = GenerativeModel("{{model:gemini-pro}}")
 
 response = model.generate_content("Hello!")
 ```
@@ -276,7 +275,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gemini-3.1-pro-preview",
+    model="{{model:gemini-pro}}",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -288,7 +287,7 @@ response = client.chat.completions.create(
 import google.generativeai as genai
 
 genai.configure(api_key="google-api-key")
-model = genai.GenerativeModel("gemini-3.1-pro-preview")
+model = genai.GenerativeModel("{{model:gemini-pro}}")
 
 response = model.generate_content("Hello!")
 text = response.text
@@ -304,7 +303,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gemini-3.1-pro-preview",
+    model="{{model:gemini-pro}}",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 text = response.choices[0].message.content
@@ -326,7 +325,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="{{model:gpt}}",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -341,7 +340,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="{{model:gpt}}",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -376,11 +375,11 @@ client = OpenAI(
 from langchain_openai import ChatOpenAI
 
 # Before
-llm = ChatOpenAI(model="gpt-5.5")
+llm = ChatOpenAI(model="{{model:gpt}}")
 
 # After
 llm = ChatOpenAI(
-    model="gpt-5.5",
+    model="{{model:gpt}}",
     openai_api_key="sk-apertis-key",
     openai_api_base="https://api.apertis.ai/v1"
 )
@@ -392,11 +391,11 @@ llm = ChatOpenAI(
 from llama_index.llms.openai import OpenAI
 
 # Before
-llm = OpenAI(model="gpt-5.5")
+llm = OpenAI(model="{{model:gpt}}")
 
 # After
 llm = OpenAI(
-    model="gpt-5.5",
+    model="{{model:gpt}}",
     api_key="sk-apertis-key",
     api_base="https://api.apertis.ai/v1"
 )

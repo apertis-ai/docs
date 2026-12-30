@@ -56,11 +56,11 @@ for await (const model of client.models.list()) {
   "object": "list",
   "data": [
     {
-      "id": "gpt-5.5",
+      "id": "{{model:gpt}}",
       "object": "model",
       "created": 1626777600,
       "owned_by": "OpenAI",
-      "root": "gpt-5.5",
+      "root": "{{model:gpt}}",
       "parent": null
     }
   ]
@@ -162,7 +162,7 @@ Returns details for a single model.
 ### HTTP Request
 
 ```bash tab="cURL"
-curl https://api.apertis.ai/v1/models/gemini-3-flash-preview \
+curl https://api.apertis.ai/v1/models/{{model:gemini-pro}} \
     -H "Authorization: Bearer <APERTIS_API_KEY>"
 ```
 
@@ -174,7 +174,7 @@ client = OpenAI(
     base_url="https://api.apertis.ai/v1"
 )
 
-model = client.models.retrieve("gemini-3-flash-preview")
+model = client.models.retrieve("{{model:gemini-pro}}")
 print(model.id, model.owned_by)
 ```
 
@@ -186,7 +186,7 @@ const client = new OpenAI({
   baseURL: 'https://api.apertis.ai/v1'
 });
 
-const model = await client.models.retrieve('gemini-3-flash-preview');
+const model = await client.models.retrieve('{{model:gemini-pro}}');
 console.log(model.id, model.owned_by);
 ```
 
@@ -210,7 +210,7 @@ for model in models:
     print(model.id)
 
 # Retrieve a specific model
-model = client.models.retrieve("claude-sonnet-5.5")
+model = client.models.retrieve("{{model:claude-sonnet}}")
 print(model.id, model.owned_by)
 ```
 

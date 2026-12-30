@@ -18,14 +18,14 @@ Enter your API Key in the **API Key** field and set **API Base URL** to `https:/
 ![image](../static/img/chatbox_2.png)
 
 
-For example, to use **Claude Sonnet 4.6**, input the following settings:
+For example, to use **{{name:claude-sonnet}}**, input the following settings:
 
 - **API Mode**: OpenAI API Compatible
-- **Name**: Any name (e.g., "Claude Sonnet 4.6" for easy identification)
+- **Name**: Any name (e.g., "{{name:claude-sonnet}}" for easy identification)
 - **API Base URL**: `https://api.apertis.ai`
 - **API Path**: No changes needed
 - **API Key**: Your API Key
-- **Model**: `claude-sonnet-4-6`
+- **Model**: `{{model:claude-sonnet}}`
 
 ![image](../static/img/chatbox_3.png)
 

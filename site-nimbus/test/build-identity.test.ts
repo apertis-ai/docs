@@ -30,6 +30,7 @@ function fixture() {
     live: { ...template.live!, canonical: `https://docs.apertis.ai${url}/`, title, headingIds: [], links: [], images: [], articleSha256: null },
   } as InventoryRoute);
   const inventory = [row('docs:a', 'docs/a.md', '/a', 'A'), row('docs:b', 'docs/b.md', '/b', 'B')];
+  put('docs/model-examples.json', fs.readFileSync(path.join(realRepo, 'docs/model-examples.json'), 'utf8'));
   put('docs/a.md', '# A\n\nalpha\n');
   put('docs/b.md', '# B\n\nbeta\n');
   put('site-nimbus/package.json', '{}\n');

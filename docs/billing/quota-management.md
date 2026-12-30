@@ -126,10 +126,10 @@ Match model capabilities to your needs:
 
 | Task | Recommended Model | Cost Level |
 |------|-------------------|------------|
-| Simple Q&A | GPT-5.4 nano | $ |
-| Code generation | GPT-5.5 | $$ |
-| Complex reasoning | Claude Opus 4.8 | $$$ |
-| Long documents | Claude Sonnet 4.6 | $$ |
+| Simple Q&A | {{name:gpt-mini}} | $ |
+| Code generation | {{name:gpt}} | $$ |
+| Complex reasoning | {{name:claude-opus}} | $$$ |
+| Long documents | {{name:claude-sonnet}} | $$ |
 
 ### 2. Optimize Prompts
 
@@ -184,7 +184,7 @@ def get_cached_response(prompt_hash, model):
 
 # Create hash for caching
 prompt_hash = hashlib.md5(prompt.encode()).hexdigest()
-response = get_cached_response(prompt_hash, "gpt-5.5")
+response = get_cached_response(prompt_hash, "{{model:gpt}}")
 ```
 
 ### 5. Set Credit Limits

@@ -21,7 +21,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-sonnet-4-6",
+        "model": "{{model:claude-sonnet}}",
         "max_tokens": 1024,
         "messages": [
             {"role": "user", "content": "Hello, Claude!"}
@@ -38,7 +38,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "Hello, Claude!"}
@@ -57,7 +57,7 @@ const client = new Anthropic({
 });
 
 const message: Anthropic.Message = await client.messages.create({
-  model: 'claude-sonnet-4-6',
+  model: '{{model:claude-sonnet}}',
   max_tokens: 1024,
   messages: [
     { role: 'user', content: 'Hello, Claude!' }
@@ -89,7 +89,7 @@ The Messages API supports both authentication methods:
 |-----------|------|-------------|
 | `model` | string | The Claude model to use |
 | `messages` | array | Array of message objects |
-| `max_tokens` | integer | Maximum tokens in the response. `0` pre-warms the prompt cache (see below) |
+| `max_tokens` | integer | Maximum tokens in the response |
 
 ### Optional Parameters (Native Anthropic)
 
@@ -129,7 +129,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-opus-5.5",
+        "model": "{{model:claude-opus}}",
         "max_tokens": 16000,
         "thinking": {"type": "adaptive", "display": "summarized"},
         "messages": [
@@ -141,7 +141,7 @@ curl https://api.apertis.ai/v1/messages \
 ```python tab="Python"
 # Extended Thinking Example
 message = client.messages.create(
-    model="claude-opus-5.5",
+    model="{{model:claude-opus}}",
     max_tokens=16000,
     thinking={
         "type": "adaptive",
@@ -156,7 +156,7 @@ message = client.messages.create(
 ```typescript tab="TypeScript"
 // Extended Thinking Example
 const message = await client.messages.create({
-  model: 'claude-opus-5.5',
+  model: '{{model:claude-opus}}',
   max_tokens: 16000,
   thinking: {
     type: 'adaptive',
@@ -189,15 +189,15 @@ On Claude models, cache prices apply only to a request that sets `cache_control`
 
 ### Pre-warming the Prompt Cache
 
-A `POST /v1/messages` request with `max_tokens: 0` writes the cacheable prefix of the request into the prompt cache without generating any output, so the first real request reads it from the cache. The response has an empty `content` array and `stop_reason` `max_tokens`. Mark the prefix with `cache_control` as usual.
+A `POST /v1/messages` request with `max_tokens: 1` writes the cacheable prefix of the request into the prompt cache, so the first real request reads it from the cache. Mark the prefix with `cache_control` as usual, and ignore the answer. Do not send `max_tokens: 0`: it can return a 400 error.
 
 ```bash
 curl https://api.apertis.ai/v1/messages \
   -H "x-api-key: <APERTIS_API_KEY>" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-sonnet-4-6",
-    "max_tokens": 0,
+    "model": "{{model:claude-sonnet}}",
+    "max_tokens": 1,
     "system": [
       {
         "type": "text",
@@ -209,7 +209,7 @@ curl https://api.apertis.ai/v1/messages \
   }'
 ```
 
-A pre-warm `/v1/messages` request is billed like any other request: its input tokens and the cache write in its `usage`. It returns no output tokens.
+A pre-warm `/v1/messages` request is billed like any other request: the input tokens, the cache write and the output tokens in its `usage`.
 
 ## Example Usage
 
@@ -224,7 +224,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "What is the meaning of life?"}
@@ -245,7 +245,7 @@ const client = new Anthropic({
 });
 
 const message = await client.messages.create({
-  model: 'claude-sonnet-4-6',
+  model: '{{model:claude-sonnet}}',
   max_tokens: 1024,
   messages: [
     { role: 'user', content: 'What is the meaning of life?' }
@@ -262,7 +262,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-sonnet-4-6",
+        "model": "{{model:claude-sonnet}}",
         "max_tokens": 1024,
         "system": "You are a helpful assistant that speaks like a pirate.",
         "messages": [
@@ -273,7 +273,7 @@ curl https://api.apertis.ai/v1/messages \
 
 ```python tab="Python"
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     max_tokens=1024,
     system="You are a helpful assistant that speaks like a pirate.",
     messages=[
@@ -284,7 +284,7 @@ message = client.messages.create(
 
 ```typescript tab="TypeScript"
 const message = await client.messages.create({
-  model: 'claude-sonnet-4-6',
+  model: '{{model:claude-sonnet}}',
   max_tokens: 1024,
   system: 'You are a helpful assistant that speaks like a pirate.',
   messages: [
@@ -300,7 +300,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-sonnet-4-6",
+        "model": "{{model:claude-sonnet}}",
         "max_tokens": 1024,
         "messages": [
             {"role": "user", "content": "What is Python?"},
@@ -312,7 +312,7 @@ curl https://api.apertis.ai/v1/messages \
 
 ```python tab="Python"
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "What is Python?"},
@@ -324,7 +324,7 @@ message = client.messages.create(
 
 ```typescript tab="TypeScript"
 const message = await client.messages.create({
-  model: 'claude-sonnet-4-6',
+  model: '{{model:claude-sonnet}}',
   max_tokens: 1024,
   messages: [
     { role: 'user', content: 'What is Python?' },
@@ -338,7 +338,7 @@ const message = await client.messages.create({
 
 ```python
 with client.messages.stream(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Write a poem about coding."}]
 ) as stream:
@@ -354,7 +354,7 @@ curl https://api.apertis.ai/v1/messages \
   -H "Content-Type: application/json" \
   -H "anthropic-version: 2023-06-01" \
   -d '{
-    "model": "claude-sonnet-4-6",
+    "model": "{{model:claude-sonnet}}",
     "max_tokens": 100,
     "stream": true,
     "messages": [{"role": "user", "content": "Hello!"}]
@@ -381,7 +381,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-sonnet-4-6",
+        "model": "{{model:claude-sonnet}}",
         "max_tokens": 1024,
         "messages": [
             {
@@ -405,7 +405,7 @@ with open("image.png", "rb") as f:
     image_data = base64.standard_b64encode(f.read()).decode("utf-8")
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     max_tokens=1024,
     messages=[
         {
@@ -435,7 +435,7 @@ import fs from 'node:fs';
 const imageData = fs.readFileSync('image.png').toString('base64');
 
 const message = await client.messages.create({
-  model: 'claude-sonnet-4-6',
+  model: '{{model:claude-sonnet}}',
   max_tokens: 1024,
   messages: [
     {
@@ -468,7 +468,7 @@ curl https://api.apertis.ai/v1/messages \
     -H "Content-Type: application/json" \
     -H "x-api-key: <APERTIS_API_KEY>" \
     -d '{
-        "model": "claude-sonnet-4-6",
+        "model": "{{model:claude-sonnet}}",
         "max_tokens": 4096,
         "messages": [
             {
@@ -492,7 +492,7 @@ with open("document.pdf", "rb") as f:
     pdf_data = base64.standard_b64encode(f.read()).decode("utf-8")
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     max_tokens=4096,
     messages=[
         {
@@ -522,7 +522,7 @@ import fs from 'node:fs';
 const pdfData = fs.readFileSync('document.pdf').toString('base64');
 
 const message = await client.messages.create({
-  model: 'claude-sonnet-4-6',
+  model: '{{model:claude-sonnet}}',
   max_tokens: 4096,
   messages: [
     {
@@ -571,7 +571,7 @@ Currently, PDF (`application/pdf`) is the primary supported document format for 
       "text": "Hello! How can I help you today?"
     }
   ],
-  "model": "claude-sonnet-4-6",
+  "model": "{{model:claude-sonnet}}",
   "stop_reason": "end_turn",
   "usage": {
     "input_tokens": 12,
@@ -604,10 +604,9 @@ The Messages API supports Claude models via Anthropic-type channels:
 
 | Model | Description |
 |-------|-------------|
-| `claude-opus-5.5` | Claude Opus 5.5 - most capable |
-| `claude-sonnet-4-6` | Claude Sonnet 4.6 - balanced |
-| `claude-haiku-5.5` | Claude Haiku 5.5 - fast and efficient |
-| `claude-haiku-4.5` | Claude Haiku 4.5 - previous Haiku |
+| `{{model:claude-opus}}` | {{name:claude-opus}} - for the hardest tasks |
+| `{{model:claude-sonnet}}` | {{name:claude-sonnet}} - balanced |
+| `{{model:claude-haiku}}` | {{name:claude-haiku}} - fast and efficient |
 
 :::note Claude and non-Claude models
 Claude models are routed to Anthropic-type channels. Non-Claude models are also accepted on this endpoint: the request is converted to the Chat Completions format and the response is converted back.
@@ -638,7 +637,7 @@ curl https://api.apertis.ai/v1/messages/count_tokens \
   -H "x-api-key: <APERTIS_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "claude-sonnet-4-6",
+    "model": "{{model:claude-sonnet}}",
     "system": "You are a helpful assistant.",
     "messages": [{"role": "user", "content": "Hello!"}]
   }'
@@ -665,7 +664,7 @@ The Messages API supports [context compression](./context-compression) to automa
 
 ```python
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="{{model:claude-sonnet}}",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "Hello!"}
@@ -674,7 +673,7 @@ message = client.messages.create(
         "compression": {
             "enabled": True,
             "strategy": "on",
-            "model": "gpt-5.4-mini"
+            "model": "{{model:gpt-mini}}"
         }
     }
 )
@@ -687,10 +686,10 @@ curl https://api.apertis.ai/v1/messages \
   -H "x-api-key: <APERTIS_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "claude-sonnet-4-6",
+    "model": "{{model:claude-sonnet}}",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "Hello!"}],
-    "compression": {"enabled": true, "model": "gpt-5.4-mini"}
+    "compression": {"enabled": true, "model": "{{model:gpt-mini}}"}
   }'
 ```
 

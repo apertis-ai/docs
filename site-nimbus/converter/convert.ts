@@ -13,6 +13,7 @@ import { markdownPathFor, type ManifestDocument, type ManifestV1 } from '../src/
 import { MANIFEST_KINDS, type InventoryRoute, type RouteInventory } from '../src/contracts/navigation.ts';
 import { TITLE_SUFFIX } from '../src/contracts/page.ts';
 import { decodeEntities } from '../src/contracts/validate-manifest.ts';
+import { fillModelExamples, readModelExamples } from './model-examples.mjs';
 import { articleCanonical, articleMarkdown, articlePath, assertNoInventoryCollision, assertRelatedPublished, readArticles } from './articles.ts';
 export { decodeEntities };
 
@@ -452,6 +453,7 @@ export function convert({ outRoot = SITE_ROOT, repoRoot = REPO_ROOT, inventory =
   { outRoot?: string; repoRoot?: string; inventory?: InventoryRoute[]; siteRoot?: string; buildRoot?: string } = {}): ManifestV1 {
   const ctx = { inventory, repoRoot };
   const buildId = expectedBuildId(repoRoot, buildRoot);
+  const examples = readModelExamples(repoRoot);
   const sourceSha = buildId.slice(0, 40);
   const metaFile = path.join(siteRoot, PAGE_META_FILE);
   const committedMeta: Record<string, PageMeta> = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : {};
@@ -483,7 +485,8 @@ export function convert({ outRoot = SITE_ROOT, repoRoot = REPO_ROOT, inventory =
       if (row.eligibility.agent) throw new ConversionError(`${row.documentId}: agent-eligible standalone pages are not converted`);
       return { ...base, markdown: null, contentSha256: htmlHash(base.id) };
     }
-    const out = convertDocument(fs.readFileSync(path.join(repoRoot, row.sourcePath!), 'utf8'), row, ctx);
+    const source = fs.readFileSync(path.join(repoRoot, row.sourcePath!), 'utf8');
+    const out = convertDocument(fillModelExamples(source, examples, row.sourcePath!), row, ctx);
     // Not published: still converted (constructs are checked) but nothing is written; there is no
     // HTML and no artifact, so contentSha256 is the hash of the clean Markdown.
     if (!row.eligibility.publish) return { ...base, markdown: null, contentSha256: sha256(out.clean) };

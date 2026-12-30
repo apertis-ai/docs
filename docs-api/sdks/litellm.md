@@ -38,7 +38,7 @@ os.environ["APERTIS_API_KEY"] = "sk-your-api-key"
 messages = [{"role": "user", "content": "What is the capital of France?"}]
 
 response = completion(
-    model="apertis/gpt-5.2",
+    model="apertis/{{model:gpt}}",
     messages=messages
 )
 print(response.choices[0].message.content)
@@ -52,7 +52,7 @@ from litellm import completion
 messages = [{"role": "user", "content": "Write a short poem about AI"}]
 
 response = completion(
-    model="apertis/gpt-5.2",
+    model="apertis/{{model:gpt}}",
     messages=messages,
     stream=True
 )
@@ -68,13 +68,13 @@ Use compatible models returned by the Apertis model catalog through the `apertis
 
 ```python
 # OpenAI GPT
-response = completion(model="apertis/gpt-5.2", messages=messages)
+response = completion(model="apertis/{{model:gpt}}", messages=messages)
 
 # Anthropic Claude
-response = completion(model="apertis/claude-sonnet-4-6", messages=messages)
+response = completion(model="apertis/{{model:claude-sonnet}}", messages=messages)
 
 # Google Gemini
-response = completion(model="apertis/gemini-3-flash-preview", messages=messages)
+response = completion(model="apertis/{{model:gemini-pro}}", messages=messages)
 ```
 
 ## LiteLLM Proxy Configuration
@@ -89,19 +89,19 @@ export APERTIS_API_KEY="sk-your-api-key"
 
 ```yaml
 model_list:
-  - model_name: gpt-5.2
+  - model_name: {{model:gpt}}
     litellm_params:
-      model: apertis/gpt-5.2
+      model: apertis/{{model:gpt}}
       api_key: os.environ/APERTIS_API_KEY
 
   - model_name: claude-sonnet
     litellm_params:
-      model: apertis/claude-sonnet-4-6
+      model: apertis/{{model:claude-sonnet}}
       api_key: os.environ/APERTIS_API_KEY
 
   - model_name: gemini-flash
     litellm_params:
-      model: apertis/gemini-3-flash-preview
+      model: apertis/{{model:gemini-pro}}
       api_key: os.environ/APERTIS_API_KEY
 ```
 
@@ -119,7 +119,7 @@ Enable [context compression](/api/text-generation/context-compression) via extra
 from litellm import completion
 
 response = completion(
-    model="apertis/gpt-5.5",
+    model="apertis/{{model:gpt}}",
     messages=[
         {"role": "user", "content": "Explain distributed systems"},
         {"role": "assistant", "content": "Distributed systems are..."},
@@ -128,7 +128,7 @@ response = completion(
     ],
     extra_headers={
         "X-Context-Compression": "on",
-        "X-Compression-Model": "gpt-5.4-mini",
+        "X-Compression-Model": "{{model:gpt-mini}}",
     },
 )
 ```
@@ -155,8 +155,8 @@ All standard OpenAI-compatible parameters are supported:
 
 | Provider | Model ID |
 |----------|----------|
-| OpenAI | `apertis/gpt-5.2`, `apertis/gpt-5.4-mini` |
-| Anthropic | `apertis/claude-sonnet-4-6`, `apertis/claude-haiku-4.5` |
-| Google | `apertis/gemini-3.1-pro-preview`, `apertis/gemini-3-flash-preview` |
+| OpenAI | `apertis/{{model:gpt}}`, `apertis/{{model:gpt-mini}}` |
+| Anthropic | `apertis/{{model:claude-sonnet}}`, `apertis/{{model:claude-haiku}}` |
+| Google | `apertis/{{model:gemini-pro}}`, `apertis/{{model:gemini-flash}}` |
 
 For the full list of models, visit [Apertis Models](https://apertis.ai/models).

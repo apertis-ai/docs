@@ -18,7 +18,7 @@ curl https://api.apertis.ai/v1/models \
 {
   "object": "list",
   "data": [
-    {"id": "gpt-5.5", "object": "model", ...},
+    {"id": "{{model:gpt}}", "object": "model", ...},
     ...
   ]
 }
@@ -193,11 +193,11 @@ If your subscription token (`sk-sub_apx_...`) isn't working:
 1. **Check model name spelling:**
    ```python
    # Correct
-   model = "gpt-5.5"
+   model = "{{model:gpt}}"
 
    # Incorrect
    model = "gpt4o"  # Missing hyphen
-   model = "GPT-5.5"  # Case sensitive
+   model = "{{name:gpt}}"  # A display name, not a model ID
    ```
 
 2. **List available models:**
@@ -227,20 +227,20 @@ Your API key may not have access to the requested model:
 1. **Invalid JSON:**
    ```json
    // Wrong - trailing comma
-   {"model": "gpt-5.5", "messages": [],}
+   {"model": "{{model:gpt}}", "messages": [],}
 
    // Correct
-   {"model": "gpt-5.5", "messages": []}
+   {"model": "{{model:gpt}}", "messages": []}
    ```
 
 2. **Missing required fields:**
    ```python
    # Wrong - missing messages
-   client.chat.completions.create(model="gpt-5.5")
+   client.chat.completions.create(model="{{model:gpt}}")
 
    # Correct
    client.chat.completions.create(
-       model="gpt-5.5",
+       model="{{model:gpt}}",
        messages=[{"role": "user", "content": "Hello"}]
    )
    ```
@@ -275,7 +275,7 @@ Your API key may not have access to the requested model:
 2. **Use streaming for long responses:**
    ```python
    response = client.chat.completions.create(
-       model="gpt-5.5",
+       model="{{model:gpt}}",
        messages=[...],
        stream=True  # Enable streaming
    )
@@ -393,7 +393,7 @@ curl -v https://api.apertis.ai/v1/models \
 **Python:**
 ```python
 response = client.chat.completions.with_raw_response.create(
-    model="gpt-5.5",
+    model="{{model:gpt}}",
     messages=[{"role": "user", "content": "Hello"}]
 )
 

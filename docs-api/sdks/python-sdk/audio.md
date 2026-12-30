@@ -77,7 +77,7 @@ def main():
         )
 
     response = client.chat.completions.create(
-        model="gpt-5.4-mini",
+        model="{{model:gpt-mini}}",
         messages=[{"role": "user", "content": f"Translate into English:\n\n{transcript.text}"}]
     )
 

@@ -21,7 +21,7 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gpt}}",
         "input": "What is the capital of France?"
     }'
 ```
@@ -35,7 +35,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gpt}}",
     input="What is the capital of France?"
 )
 
@@ -51,7 +51,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gpt}}',
   input: 'What is the capital of France?'
 });
 
@@ -107,7 +107,7 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gpt}}",
         "input": "Solve this complex math problem...",
         "reasoning": {"effort": "high", "summary": "detailed"}
     }'
@@ -115,7 +115,7 @@ curl https://api.apertis.ai/v1/responses \
 
 ```python tab="Python"
 response = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gpt}}",
     input="Solve this complex math problem...",
     reasoning={
         "effort": "high",
@@ -126,7 +126,7 @@ response = client.responses.create(
 
 ```javascript tab="JavaScript"
 const response = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gpt}}',
   input: 'Solve this complex math problem...',
   reasoning: {
     effort: 'high',
@@ -149,7 +149,7 @@ The `text` parameter configures text output:
 **String Input** (simple query):
 ```json
 {
-  "model": "gpt-5.5",
+  "model": "{{model:gpt}}",
   "input": "What is the capital of France?"
 }
 ```
@@ -157,7 +157,7 @@ The `text` parameter configures text output:
 **Array Input** (conversation):
 ```json
 {
-  "model": "gpt-5.5",
+  "model": "{{model:gpt}}",
   "input": [
     {"role": "user", "content": "Hello!"},
     {"role": "assistant", "content": "Hi there!"},
@@ -179,7 +179,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="gpt-5.5",
+    model="{{model:gpt}}",
     input="Explain quantum computing in simple terms."
 )
 
@@ -197,7 +197,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: 'gpt-5.5',
+  model: '{{model:gpt}}',
   input: 'Explain quantum computing in simple terms.'
 });
 
@@ -213,7 +213,7 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gpt}}",
         "input": "What are the latest news about AI?",
         "tools": [{"type": "web_search_preview"}]
     }'
@@ -221,7 +221,7 @@ curl https://api.apertis.ai/v1/responses \
 
 ```python tab="Python"
 response = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gpt}}",
     input="What are the latest news about AI?",
     tools=[{"type": "web_search_preview"}]
 )
@@ -229,7 +229,7 @@ response = client.responses.create(
 
 ```javascript tab="JavaScript"
 const response = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gpt}}',
   input: 'What are the latest news about AI?',
   tools: [{ type: 'web_search_preview' }]
 });
@@ -242,7 +242,7 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gpt}}",
         "input": "Prove the Pythagorean theorem step by step.",
         "reasoning": {"effort": "high", "summary": "detailed"}
     }'
@@ -250,7 +250,7 @@ curl https://api.apertis.ai/v1/responses \
 
 ```python tab="Python"
 response = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gpt}}",
     input="Prove the Pythagorean theorem step by step.",
     reasoning={
         "effort": "high",
@@ -261,7 +261,7 @@ response = client.responses.create(
 
 ```javascript tab="JavaScript"
 const response = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gpt}}',
   input: 'Prove the Pythagorean theorem step by step.',
   reasoning: {
     effort: 'high',
@@ -277,7 +277,7 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gpt}}",
         "input": "Write a short story about a robot.",
         "stream": true
     }'
@@ -285,7 +285,7 @@ curl https://api.apertis.ai/v1/responses \
 
 ```python tab="Python"
 stream = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gpt}}",
     input="Write a short story about a robot.",
     stream=True
 )
@@ -297,7 +297,7 @@ for event in stream:
 
 ```javascript tab="JavaScript"
 const stream = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gpt}}',
   input: 'Write a short story about a robot.',
   stream: true
 });
@@ -314,7 +314,7 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gpt}}",
         "input": [
             {"role": "user", "content": "What is Python?"},
             {"role": "assistant", "content": "Python is a high-level programming language..."},
@@ -325,7 +325,7 @@ curl https://api.apertis.ai/v1/responses \
 
 ```python tab="Python"
 response = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gpt}}",
     input=[
         {"role": "user", "content": "What is Python?"},
         {"role": "assistant", "content": "Python is a high-level programming language..."},
@@ -336,7 +336,7 @@ response = client.responses.create(
 
 ```javascript tab="JavaScript"
 const response = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gpt}}',
   input: [
     { role: 'user', content: 'What is Python?' },
     { role: 'assistant', content: 'Python is a high-level programming language...' },
@@ -354,7 +354,7 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gpt}}",
         "instructions": "You are a helpful coding assistant. Always provide code examples.",
         "input": "How do I read a file in Python?"
     }'
@@ -362,7 +362,7 @@ curl https://api.apertis.ai/v1/responses \
 
 ```python tab="Python"
 response = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gpt}}",
     instructions="You are a helpful coding assistant. Always provide code examples.",
     input="How do I read a file in Python?"
 )
@@ -370,7 +370,7 @@ response = client.responses.create(
 
 ```javascript tab="JavaScript"
 const response = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gpt}}',
   instructions: 'You are a helpful coding assistant. Always provide code examples.',
   input: 'How do I read a file in Python?'
 });
@@ -385,7 +385,7 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gpt}}",
         "input": "My name is Alice.",
         "store": true
     }'
@@ -395,7 +395,7 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gpt}}",
         "input": "What is my name?",
         "previous_response_id": "<RESPONSE_ID>"
     }'
@@ -404,14 +404,14 @@ curl https://api.apertis.ai/v1/responses \
 ```python tab="Python"
 # First request - store the response
 response1 = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gpt}}",
     input="My name is Alice.",
     store=True
 )
 
 # Follow-up request - reference the previous response
 response2 = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gpt}}",
     input="What's my name?",
     previous_response_id=response1.id
 )
@@ -420,14 +420,14 @@ response2 = client.responses.create(
 ```javascript tab="JavaScript"
 // First request - store the response
 const response1 = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gpt}}',
   input: 'My name is Alice.',
   store: true
 });
 
 // Follow-up request - reference the previous response
 const response2 = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gpt}}',
   input: "What's my name?",
   previous_response_id: response1.id
 });
@@ -440,21 +440,19 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gpt}}",
         "input": "What is the weather in Tokyo?",
         "tools": [
             {
                 "type": "function",
-                "function": {
-                    "name": "get_weather",
-                    "description": "Get the current weather",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {
-                            "location": {"type": "string"}
-                        },
-                        "required": ["location"]
-                    }
+                "name": "get_weather",
+                "description": "Get the current weather",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "location": {"type": "string"}
+                    },
+                    "required": ["location"]
                 }
             }
         ],
@@ -466,22 +464,20 @@ curl https://api.apertis.ai/v1/responses \
 tools = [
     {
         "type": "function",
-        "function": {
-            "name": "get_weather",
-            "description": "Get the current weather",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "location": {"type": "string"}
-                },
-                "required": ["location"]
-            }
+        "name": "get_weather",
+        "description": "Get the current weather",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "location": {"type": "string"}
+            },
+            "required": ["location"]
         }
     }
 ]
 
 response = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gpt}}",
     input="What's the weather in Tokyo?",
     tools=tools,
     tool_choice="auto"
@@ -492,22 +488,20 @@ response = client.responses.create(
 const tools = [
   {
     type: 'function',
-    function: {
-      name: 'get_weather',
-      description: 'Get the current weather',
-      parameters: {
-        type: 'object',
-        properties: {
-          location: { type: 'string' }
-        },
-        required: ['location']
-      }
+    name: 'get_weather',
+    description: 'Get the current weather',
+    parameters: {
+      type: 'object',
+      properties: {
+        location: { type: 'string' }
+      },
+      required: ['location']
     }
   }
 ];
 
 const response = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gpt}}',
   input: "What's the weather in Tokyo?",
   tools,
   tool_choice: 'auto'
@@ -521,7 +515,7 @@ const response = await client.responses.create({
   "id": "resp_abc123",
   "object": "response",
   "created_at": 1699000000,
-  "model": "gpt-5.5",
+  "model": "{{model:gpt}}",
   "output": [
     {
       "type": "message",
@@ -552,8 +546,7 @@ These models natively support the Responses API format on upstream providers:
 
 | Model Series | Examples |
 |-------------|----------|
-| **GPT-5 Series** | `gpt-5.1`, `gpt-5.2`, `gpt-5.4`, `gpt-5.5` |
-| **GPT-6 Series** | `gpt-6-sol`, `gpt-6.3-astra` |
+| **GPT Series** | `{{model:gpt}}`, `{{model:gpt-mini}}`, `gpt-6.3-astra` |
 | **Codex Models** | `gpt-5.3-codex` |
 
 ### Responses-Only Models
@@ -562,7 +555,7 @@ Some models **only** support the `/v1/responses` endpoint. For those, a request 
 
 ### All Other Models
 
-For models that don't natively support `/v1/responses` (like Claude, Gemini, GPT-4o, etc.), Apertis automatically:
+For models that don't natively support `/v1/responses` (like Claude and Gemini models), Apertis automatically:
 
 1. Routes the request via `/v1/chat/completions` internally
 2. Converts the response back to Responses API format
@@ -572,10 +565,10 @@ This means you can use **any model** with the Responses API - the conversion is 
 
 | Provider | Example Models | Native Support |
 |----------|---------------|----------------|
-| Anthropic | `claude-sonnet-4-6`, `claude-opus-4-8` | Via fallback |
-| Google | `gemini-3.1-pro-preview`, `gemini-3-flash-preview` | Via fallback |
+| Anthropic | `{{model:claude-sonnet}}`, `{{model:claude-opus}}` | Via fallback |
+| Google | `{{model:gemini-pro}}`, `{{model:gemini-flash}}` | Via fallback |
 | Meta | `llama-3.1-70b-instruct`, `llama-3.1-8b-instruct` | Via fallback |
-| xAI | `grok-4.3`, `grok-4.5` | Via fallback |
+| xAI | `{{model:grok}}` | Via fallback |
 
 ## Differences from Chat Completions
 
@@ -600,19 +593,19 @@ curl https://api.apertis.ai/v1/responses \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gpt-5.2",
+        "model": "{{model:gemini-pro}}",
         "input": [
             {"role": "user", "content": "Explain distributed systems"},
             {"role": "assistant", "content": "Distributed systems are..."},
             {"role": "user", "content": "Summarize the key points"}
         ],
-        "compression": {"enabled": true, "strategy": "on", "model": "gemini-3-flash-preview"}
+        "compression": {"enabled": true, "strategy": "on", "model": "{{model:gpt-mini}}"}
     }'
 ```
 
 ```python tab="Python"
 response = client.responses.create(
-    model="gpt-5.2",
+    model="{{model:gemini-pro}}",
     input=[
         {"role": "user", "content": "Explain distributed systems"},
         {"role": "assistant", "content": "Distributed systems are..."},
@@ -623,7 +616,7 @@ response = client.responses.create(
         "compression": {
             "enabled": True,
             "strategy": "on",
-            "model": "gemini-3-flash-preview"
+            "model": "{{model:gpt-mini}}"
         }
     }
 )
@@ -631,7 +624,7 @@ response = client.responses.create(
 
 ```javascript tab="JavaScript"
 const response = await client.responses.create({
-  model: 'gpt-5.2',
+  model: '{{model:gemini-pro}}',
   input: [
     { role: 'user', content: 'Explain distributed systems' },
     { role: 'assistant', content: 'Distributed systems are...' },
@@ -641,7 +634,7 @@ const response = await client.responses.create({
   compression: {
     enabled: true,
     strategy: 'on',
-    model: 'gemini-3-flash-preview'
+    model: '{{model:gpt-mini}}'
   }
 });
 ```

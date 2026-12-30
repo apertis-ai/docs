@@ -3,6 +3,8 @@ import { glob } from 'glob'
 import matter from 'gray-matter'
 import { readFileSync } from 'fs'
 import { createHash } from 'crypto'
+import { fileURLToPath } from 'url'
+import { fillModelExamples, readModelExamples } from '../site-nimbus/converter/model-examples.mjs'
 
 const SUPABASE_URL = process.env.SUPABASE_URL
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY
@@ -152,13 +154,15 @@ async function indexDocs() {
     throw new Error('no documentation files found')
   }
 
+  const examples = readModelExamples(fileURLToPath(new URL('..', import.meta.url)))
+
   let totalChunks = 0
   let skippedFiles = 0
   const failedFiles: string[] = []
 
   for (const filePath of files) {
     try {
-      const content = readFileSync(filePath, 'utf-8')
+      const content = fillModelExamples(readFileSync(filePath, 'utf-8'), examples, filePath)
       const contentHash = sha256(content)
       const { data: frontmatter, content: body } = matter(content)
 

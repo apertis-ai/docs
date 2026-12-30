@@ -260,10 +260,9 @@ Choose cost-effective models for your use case:
 
 | Use Case | Recommended | Cost |
 |----------|-------------|------|
-| Simple chat | GPT-5.4 nano | $ |
-| General tasks | GPT-5.4 mini | $ |
-| Complex reasoning | GPT-5.5 | $$ |
-| Long context | Claude Sonnet 4.6 | $$ |
+| Simple chat and general tasks | {{name:gpt-mini}} | $ |
+| Complex reasoning | {{name:gpt}} | $$ |
+| Long context | {{name:claude-sonnet}} | $$ |
 
 ### Prompt Optimization
 
@@ -301,7 +300,7 @@ Limit response length to control costs:
 
 ```python
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="{{model:gpt}}",
     messages=[...],
     max_tokens=500  # Limit output length
 )

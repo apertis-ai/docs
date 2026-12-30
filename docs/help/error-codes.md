@@ -373,11 +373,7 @@ Include all required parameters in your request.
 2. Use a model with larger context
 3. Summarize previous messages
 
-| Model | Context Limit |
-|-------|---------------|
-| GPT-3.5 Turbo | 16K tokens |
-| GPT-5.5 | 128K tokens |
-| Claude Sonnet 4.6 | 200K tokens |
+Context limits differ by model. See the [Model List](https://apertis.ai/models) or the `context_length` field of `GET /api/models`.
 
 ### `invalid_image`
 
@@ -775,7 +771,7 @@ client = OpenAI(
 
 try:
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         messages=[{"role": "user", "content": "Hello"}]
     )
 except AuthenticationError as e:
@@ -801,7 +797,7 @@ const client = new OpenAI({
 
 try {
   const response = await client.chat.completions.create({
-    model: 'gpt-5.5',
+    model: '{{model:gpt}}',
     messages: [{ role: 'user', content: 'Hello' }]
   });
 } catch (error) {

@@ -50,7 +50,7 @@ import { apertis } from '@apertis/ai-sdk-provider';
 import { generateText } from 'ai';
 
 const { text } = await generateText({
-  model: apertis('gpt-5.2'),
+  model: apertis('{{model:gpt}}'),
   prompt: 'Explain quantum computing in simple terms.',
 });
 
@@ -64,7 +64,7 @@ import { apertis } from '@apertis/ai-sdk-provider';
 import { streamText } from 'ai';
 
 const { textStream } = await streamText({
-  model: apertis('claude-sonnet-4-6'),
+  model: apertis('{{model:claude-sonnet}}'),
   prompt: 'Write a poem about programming.',
 });
 
@@ -81,7 +81,7 @@ import { generateText, tool } from 'ai';
 import { z } from 'zod';
 
 const { text } = await generateText({
-  model: apertis('gpt-5.2'),
+  model: apertis('{{model:gpt}}'),
   tools: {
     weather: tool({
       description: 'Get weather information for a location',
@@ -119,9 +119,9 @@ const { embeddings } = await embedMany({
 Access models from multiple providers through Apertis. Model availability changes over time and can vary by key type, so use [`GET /v1/models`](/api/utilities/models) as the source of truth.
 
 ### Chat Models
-- **OpenAI**: `gpt-5.2`, `gpt-5.4-mini`
-- **Anthropic**: `claude-sonnet-4-6`, `claude-haiku-4.5`
-- **Google**: `gemini-3-flash-preview`
+- **OpenAI**: `{{model:gpt}}`, `{{model:gpt-mini}}`
+- **Anthropic**: `{{model:claude-sonnet}}`, `{{model:claude-haiku}}`
+- **Google**: `{{model:gemini-pro}}`
 
 The examples above are illustrative. Query the model catalog before pinning an ID in production.
 
@@ -142,12 +142,12 @@ const apertis = createApertis({
   apiKey: process.env.APERTIS_API_KEY,
   headers: {
     'X-Context-Compression': 'on',
-    'X-Compression-Model': 'gpt-5.4-mini',
+    'X-Compression-Model': '{{model:gpt-mini}}',
   },
 });
 
 const { text } = await generateText({
-  model: apertis('gpt-5.5'),
+  model: apertis('{{model:gpt}}'),
   messages: [
     { role: 'user', content: 'Explain distributed systems' },
     { role: 'assistant', content: 'Distributed systems are...' },

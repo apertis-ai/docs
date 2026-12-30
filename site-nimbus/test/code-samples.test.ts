@@ -11,7 +11,10 @@ import { stripTypeScriptTypes } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 
+import { fillModelExamples, readModelExamples } from '../converter/model-examples.mjs';
+
 const repoRoot = path.resolve(import.meta.dirname, '../..');
+const examples = readModelExamples(repoRoot);
 const catalog = new Set<string>(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures/catalog-model-ids.json'), 'utf8')).ids);
 
 const SDK_PAGES: Record<string, string[]> = {
@@ -33,7 +36,7 @@ const MODEL_REFS = [/["']?\bmodel["']?\s*[:=]\s*["']([^"']+)["']/g, /\/v1\/model
 interface Sample { file: string; line: number; label: string; lang: string; code: string }
 /** Tagged fences of a source, grouped into runs separated by nothing but whitespace (the converter's rule). */
 function tabGroups(file: string): Sample[][] {
-  const src = fs.readFileSync(path.join(repoRoot, file), 'utf8');
+  const src = fillModelExamples(fs.readFileSync(path.join(repoRoot, file), 'utf8'), examples, file);
   const groups: Sample[][] = [];
   let lastEnd = -1;
   for (const m of src.matchAll(/^(`{3,}|~{3,})([A-Za-z0-9_+#.-]*)\s+tab="([^"]+)"\n([\s\S]*?)\n\1[ \t]*$/gm)) {

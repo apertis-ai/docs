@@ -51,7 +51,7 @@ console.log(data.total_charged_usd);
     "entries": [
       {
         "created_at": 1795910400,
-        "model": "gpt-5.5",
+        "model": "{{model:gpt}}",
         "type": "request",
         "billed_to": "credits",
         "charged_usd": 0.001842,
