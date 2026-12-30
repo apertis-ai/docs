@@ -1,9 +1,28 @@
 [
   {
+    "version": "2.2.164",
+    "date": "2026-12-31",
+    "title": "Models Added",
+    "description": "Kimi K3.2 Flash and Ergo 1.0 are now available on pay-as-you-go.",
+    "category": "models",
+    "items": [
+      "Kimi K3.2 Flash",
+      "Ergo 1.0"
+    ]
+  },
+  {
+    "version": "2.2.161",
+    "date": "2026-12-30",
+    "title": "Feature Added",
+    "description": "A spent key or a repriced model used to show up as a failed request or a surprise bill. Webhooks and Slack now carry four more events.",
+    "category": "feature",
+    "items": []
+  },
+  {
     "version": "2.2.163",
     "date": "2026-12-29",
     "title": "Price Update",
-    "description": "Pay-as-you-go prices are lower on 24 models, including Qwen, GLM, Hy, Mistral, Gemma, Phi and Nemotron.",
+    "description": "Pay-as-you-go prices are lower on 30 models, including DeepSeek, Qwen, GLM, Hy, Mistral, Gemma and gpt-oss.",
     "category": "models",
     "items": []
   },
@@ -156,11 +175,12 @@
     "version": "2.2.151",
     "date": "2026-12-05",
     "title": "Models Deprecated",
-    "description": "Correction: The Subscription Plan Removals Announced for 13 and 14 December 2026 Have Not Run; New Allowances for 7 Models Are in Effect",
+    "description": "8 Models Leave Subscription Plans on 7 January 2027; the Other Removals Announced for 13 and 14 December 2026 Have Not Run; New Allowances for 7 Models Are in Effect",
     "category": "models",
     "items": [
-      "The removals announced for 13 and 14 December 2026 have not run",
-      "A new removal date will be announced in this changelog at least 7 days before it",
+      "8 models, gpt-6-luna and claude-sonnet-4-6 among them, leave subscription plans on 7 January 2027, 02:00 UTC",
+      "The other removals announced for 13 and 14 December 2026 have not run",
+      "A new date for them will be announced in this changelog at least 7 days before it",
       "New monthly allowances for 7 open models are in effect since 24 December 2026, 15:57 UTC",
       "glm-5.2 available again on subscription plans with a new monthly allowance:",
       "glm-5.2 (available again on subscription plans with a new monthly allowance)"

@@ -1,6 +1,32 @@
 {
-  "version": "68",
+  "version": "5",
   "models": [
+    {
+      "id": "ergo-1.0",
+      "name": "Ergo 1.0",
+      "provider": "Amazon",
+      "category": "chat",
+      "context": 1048576,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$1.00",
+        "output": "$3.00"
+      }
+    },
+    {
+      "id": "kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "provider": "MoonShot AI",
+      "category": "chat",
+      "context": 1048576,
+      "charge": "Pay As You Go",
+      "price": {
+        "kind": "token",
+        "input": "$0.30",
+        "output": "$1.20"
+      }
+    },
     {
       "id": "hy4.1-flash",
       "name": "Hy4.1 Flash",
