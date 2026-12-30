@@ -63,6 +63,8 @@ const sidebars = {
             'installation/claude-code',
             'installation/opencode',
             'installation/codex',
+            'installation/pi',
+            'installation/hermes-agent',
             'installation/crush',
             'installation/goose',
             'installation/cline',

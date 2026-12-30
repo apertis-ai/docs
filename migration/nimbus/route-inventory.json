@@ -5214,7 +5214,7 @@
           "Integrations",
           "Frameworks"
         ],
-        "order": 30
+        "order": 32
       },
       "listed": true,
       "disposition": "preserve",
@@ -5278,7 +5278,7 @@
           "Integrations",
           "Frameworks"
         ],
-        "order": 29
+        "order": 31
       },
       "listed": true,
       "disposition": "preserve",
@@ -5342,7 +5342,7 @@
           "Integrations",
           "Frameworks"
         ],
-        "order": 31
+        "order": 33
       },
       "listed": true,
       "disposition": "preserve",
@@ -5406,7 +5406,7 @@
           "Integrations",
           "Frameworks"
         ],
-        "order": 32
+        "order": 34
       },
       "listed": true,
       "disposition": "preserve",
@@ -5469,7 +5469,7 @@
           "Integrations",
           "Frameworks"
         ],
-        "order": 33
+        "order": 35
       },
       "listed": true,
       "disposition": "preserve",
@@ -5623,7 +5623,7 @@
         "trail": [
           "Help & Security"
         ],
-        "order": 39
+        "order": 41
       },
       "listed": true,
       "disposition": "preserve",
@@ -5720,7 +5720,7 @@
         "trail": [
           "Help & Security"
         ],
-        "order": 37
+        "order": 39
       },
       "listed": true,
       "disposition": "preserve",
@@ -5892,7 +5892,7 @@
         "trail": [
           "Help & Security"
         ],
-        "order": 40
+        "order": 42
       },
       "listed": true,
       "disposition": "preserve",
@@ -5983,7 +5983,7 @@
         "trail": [
           "Help & Security"
         ],
-        "order": 38
+        "order": 40
       },
       "listed": true,
       "disposition": "preserve",
@@ -6245,6 +6245,28 @@
       "live": null
     },
     {
+      "path": "/img/hermes-agent.svg",
+      "kind": "static-asset",
+      "documentId": null,
+      "sourcePath": "static/img/hermes-agent.svg",
+      "sidebar": null,
+      "listed": false,
+      "disposition": "preserve",
+      "eligibility": {
+        "publish": true,
+        "search": false,
+        "agent": false,
+        "rag": false
+      },
+      "legacy": {
+        "search": false,
+        "rag": false
+      },
+      "poc": false,
+      "built": false,
+      "live": null
+    },
+    {
       "path": "/img/kilo-code.svg",
       "kind": "static-asset",
       "documentId": null,
@@ -6330,6 +6352,28 @@
       },
       "poc": false,
       "built": true,
+      "live": null
+    },
+    {
+      "path": "/img/pi.svg",
+      "kind": "static-asset",
+      "documentId": null,
+      "sourcePath": "static/img/pi.svg",
+      "sidebar": null,
+      "listed": false,
+      "disposition": "preserve",
+      "eligibility": {
+        "publish": true,
+        "search": false,
+        "agent": false,
+        "rag": false
+      },
+      "legacy": {
+        "search": false,
+        "rag": false
+      },
+      "poc": false,
+      "built": false,
       "live": null
     },
     {
@@ -6431,7 +6475,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 21
+        "order": 23
       },
       "listed": true,
       "disposition": "preserve",
@@ -6565,7 +6609,7 @@
           "Integrations",
           "Client Applications"
         ],
-        "order": 28
+        "order": 30
       },
       "listed": true,
       "disposition": "preserve",
@@ -6628,7 +6672,7 @@
           "Integrations",
           "Client Applications"
         ],
-        "order": 26
+        "order": 28
       },
       "listed": true,
       "disposition": "preserve",
@@ -6770,7 +6814,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 19
+        "order": 21
       },
       "listed": true,
       "disposition": "preserve",
@@ -6827,7 +6871,7 @@
         "trail": [
           "Configuration"
         ],
-        "order": 34
+        "order": 36
       },
       "listed": true,
       "disposition": "preserve",
@@ -6887,7 +6931,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 22
+        "order": 24
       },
       "listed": true,
       "disposition": "preserve",
@@ -6950,7 +6994,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 17
+        "order": 19
       },
       "listed": true,
       "disposition": "preserve",
@@ -7024,7 +7068,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 20
+        "order": 22
       },
       "listed": true,
       "disposition": "preserve",
@@ -7087,7 +7131,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 18
+        "order": 20
       },
       "listed": true,
       "disposition": "preserve",
@@ -7152,6 +7196,77 @@
       }
     },
     {
+      "path": "/installation/hermes-agent",
+      "kind": "doc",
+      "documentId": "default:installation/hermes-agent",
+      "sourcePath": "docs/installation/hermes-agent.mdx",
+      "sidebar": {
+        "sidebar": "tutorialSidebar",
+        "trail": [
+          "Integrations",
+          "AI Coding Assistants"
+        ],
+        "order": 18
+      },
+      "listed": true,
+      "disposition": "preserve",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "legacy": {
+        "search": false,
+        "rag": false
+      },
+      "poc": false,
+      "built": false,
+      "live": {
+        "requested": "/installation/hermes-agent",
+        "status": 308,
+        "location": "/installation/hermes-agent/",
+        "final": {
+          "path": "/installation/hermes-agent/",
+          "status": 200
+        },
+        "slashVariant": {
+          "path": "/installation/hermes-agent/",
+          "status": 200,
+          "location": null
+        },
+        "canonical": "https://docs.apertis.ai/installation/hermes-agent",
+        "title": "Hermes Agent | Apertis Documentation",
+        "headingIds": [
+          "installation",
+          "macos-linux-and-wsl2",
+          "windows",
+          "configuration-for-apertis-api",
+          "step-1-set-your-api-key",
+          "step-2-edit-configyaml",
+          "step-3-start-hermes",
+          "switch-models",
+          "configuration-fields",
+          "troubleshooting",
+          "401-error",
+          "the-context-limit-is-too-small",
+          "related-resources"
+        ],
+        "links": [
+          "/",
+          "/installation/pi",
+          "https://apertis.ai/models",
+          "https://apertis.ai/setting?tab=keys",
+          "https://github.com/apertis-ai/docs/tree/main/docs/installation/hermes-agent.mdx",
+          "https://github.com/nousresearch/hermes-agent/blob/main/apps/docs/content/en/integrations/providers.md"
+        ],
+        "images": [
+          "/img/hermes-agent.svg"
+        ],
+        "articleSha256": null
+      }
+    },
+    {
       "path": "/installation/kilo-cli",
       "kind": "doc",
       "documentId": "default:installation/kilo-cli",
@@ -7162,7 +7277,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 25
+        "order": 27
       },
       "listed": true,
       "disposition": "preserve",
@@ -7234,7 +7349,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 24
+        "order": 26
       },
       "listed": true,
       "disposition": "preserve",
@@ -7427,6 +7542,77 @@
       }
     },
     {
+      "path": "/installation/pi",
+      "kind": "doc",
+      "documentId": "default:installation/pi",
+      "sourcePath": "docs/installation/pi.mdx",
+      "sidebar": {
+        "sidebar": "tutorialSidebar",
+        "trail": [
+          "Integrations",
+          "AI Coding Assistants"
+        ],
+        "order": 17
+      },
+      "listed": true,
+      "disposition": "preserve",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "legacy": {
+        "search": false,
+        "rag": false
+      },
+      "poc": false,
+      "built": false,
+      "live": {
+        "requested": "/installation/pi",
+        "status": 308,
+        "location": "/installation/pi/",
+        "final": {
+          "path": "/installation/pi/",
+          "status": 200
+        },
+        "slashVariant": {
+          "path": "/installation/pi/",
+          "status": 200,
+          "location": null
+        },
+        "canonical": "https://docs.apertis.ai/installation/pi",
+        "title": "Pi | Apertis Documentation",
+        "headingIds": [
+          "installation",
+          "macos-and-linux",
+          "windows",
+          "npm",
+          "configuration-for-apertis-api",
+          "step-1-set-your-api-key",
+          "step-2-add-apertis-to-modelsjson",
+          "step-3-start-pi-with-an-apertis-model",
+          "configuration-fields",
+          "troubleshooting",
+          "the-model-is-not-in-the-list",
+          "401-error",
+          "related-resources"
+        ],
+        "links": [
+          "/",
+          "/installation/opencode",
+          "https://apertis.ai/models",
+          "https://apertis.ai/setting?tab=keys",
+          "https://github.com/apertis-ai/docs/tree/main/docs/installation/pi.mdx",
+          "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md"
+        ],
+        "images": [
+          "/img/pi.svg"
+        ],
+        "articleSha256": null
+      }
+    },
+    {
       "path": "/installation/roocode",
       "kind": "doc",
       "documentId": "default:installation/roocode",
@@ -7437,7 +7623,7 @@
           "Integrations",
           "AI Coding Assistants"
         ],
-        "order": 23
+        "order": 25
       },
       "listed": true,
       "disposition": "preserve",
@@ -7500,7 +7686,7 @@
         "trail": [
           "Configuration"
         ],
-        "order": 35
+        "order": 37
       },
       "listed": true,
       "disposition": "preserve",
@@ -7556,7 +7742,7 @@
           "Integrations",
           "Client Applications"
         ],
-        "order": 27
+        "order": 29
       },
       "listed": true,
       "disposition": "preserve",
@@ -7852,7 +8038,7 @@
         "trail": [
           "Resources"
         ],
-        "order": 41
+        "order": 43
       },
       "listed": true,
       "disposition": "preserve",
@@ -8084,7 +8270,7 @@
         "trail": [
           "Help & Security"
         ],
-        "order": 36
+        "order": 38
       },
       "listed": true,
       "disposition": "preserve",
@@ -8214,7 +8400,7 @@
         "trail": [
           "Resources"
         ],
-        "order": 42
+        "order": 44
       },
       "listed": true,
       "disposition": "preserve",
