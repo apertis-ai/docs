@@ -61,7 +61,7 @@ Each model has a different rate depending on your plan. Higher-tier plans offer 
 You can also query the current rates programmatically using the [Models API](/api/utilities/models) with your subscription key — the response includes a `multiplier` field for each model.
 
 :::tip Coding Tools
-When using coding tools such as Claude Code, Roo Code, Cline, Kilo Code, OpenCode, Crush, or Goose, use the same model IDs as in the API (e.g., `{{model:claude-opus}}`). The same plan allowance and rates apply. Claude model IDs with the `code:` prefix no longer work. See the [Claude Code guide](/installation/claude-code#coding-model-ids) for details.
+When using coding tools such as Claude Code, Roo Code, Cline, Kilo Code, OpenCode, Pi, Hermes Agent, Crush, or Goose, use the same model IDs as in the API (e.g., `{{model:claude-opus}}`). The same plan allowance and rates apply. Claude model IDs with the `code:` prefix no longer work. See the [Claude Code guide](/installation/claude-code#coding-model-ids) for details.
 :::
 
 ### Estimated Uses per Month
