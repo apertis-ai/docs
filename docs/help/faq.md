@@ -110,8 +110,9 @@ Different models have different rates. [View current pricing →](https://aperti
 
 Whether a request that fails, is cut off or is abandoned is billed depends on whether the model provider may have billed it:
 
-- **Not billed:** the provider refused the request or could not be reached before accepting it, for example an error response before any output.
+- **Not billed:** the provider refused the request or could not be reached before accepting it, for example an error response before any output that reports no usage.
 - **Billed:** the provider accepted the request and then it ended early: a stream cut off mid-way, a background response that expired, or a client that disconnected after the request was sent. You pay for the usage the provider reports.
+- **Billed after an error with usage:** on a pay-as-you-go Chat Completions request that does not stream, the provider can end its answer with an error and still report usage. You pay for that usage. If a retry then answers, you pay for the retry as well; a model priced per request is charged once per request.
 - **Billed as an estimate:** when the provider accepted the request but reported no usage, the charge is an estimate based on the request's input and any output already delivered. The Logs page marks it "Billed: an estimate of the usage, as the provider reported none".
 
 If you think a charge is wrong, contact support with the request id from the Logs page.

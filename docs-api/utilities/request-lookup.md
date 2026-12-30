@@ -113,7 +113,7 @@ Fields marked "when measured", "when recorded" or "when the model reports them" 
 | `billed_usage` | Charged for the usage of a completed answer |
 | `billed_per_request` | Charged the model's fixed per-request price |
 | `billed_partial_client_left` | The client disconnected after output started; charged for the usage delivered |
-| `billed_partial_upstream_failed` | The provider failed after output started; charged for the usage delivered |
+| `billed_partial_upstream_failed` | The provider failed after output started, or ended an answer with an error and reported usage; charged |
 | `billed_cache_only` | The answer was empty; charged for the cached prompt only |
 | `billed_reserved_bound` | Part of an audio response was delivered; charged the reserved amount |
 | `estimate_upstream_unverified` | Charged an estimate of the usage, because the provider reported none |
