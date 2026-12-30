@@ -29,7 +29,7 @@ const FOOTER_COLUMNS = {
   Product: [['Coding Plan', `${A}/subscribe`], ['Helmway', `${A}/brand`], ['Models', `${A}/models`], ['Pricing', `${A}/models`], ['Cost Calculator', `${A}/calculator`], ['Chat', 'https://chat.apertis.ai']],
   Resources: [['Blog', '/blog/'], ['Enterprise', `${A}/enterprise`], ['Research', `${A}/research`], ['Brand', `${A}/brand`], ['Academic Access', `${A}/academic`], ['Changelog', `${A}/changelog`], ['Ideas', `${A}/ideas`], ['Compare', `${A}/compare`], ['Service Status', 'https://status.apertis.ai']],
   Developers: [['API Reference', '/api/text-generation/chat-completions/'], ['Quickstart Guide', '/intro/'], ['SDKs & Libraries', '/installation/scripts/'], ['Agent Skill', 'https://github.com/apertis-ai/apertis-skills'], ['MCP Server', '/api/sdks/mcp-server/']],
-  Contact: [['Email', 'mailto:hi@apertis.ai'], ['Facebook', 'https://www.facebook.com/stimaai/'], ['Instagram', 'https://www.instagram.com/stimatech'], ['LinkedIn', 'https://www.linkedin.com/company/apertis-ai'], ['GitHub', 'https://github.com/apertis-ai/apertis-api']],
+  Contact: [['Email', 'mailto:hi@apertis.ai'], ['Facebook', 'https://facebook.com/ApertisAI'], ['X', 'https://x.com/APERTISAI'], ['Instagram', 'https://www.instagram.com/stimatech'], ['LinkedIn', 'https://www.linkedin.com/company/apertis-ai'], ['GitHub', 'https://github.com/apertis-ai/apertis-api']],
   Legal: [['Terms of Service', `${A}/terms`], ['Privacy Policy', `${A}/privacy`], ['Refund Policy', `${A}/refund`], ['GitHub Promotion', `${A}/github-promotion-policy`], ['DPA (Data Processing)', `${A}/trust`], ['Compliance & Security', `${A}/trust`]],
 };
 const FOOTER_BOTTOM = [['Security & Compliance', `${A}/trust`], ['DPA requests', `${A}/trust/dpa`], ['Service Status', 'https://status.apertis.ai']];
@@ -834,7 +834,7 @@ test('calm homepage (2026-10-03, after the OpenAI developers, Claude docs and cl
   assert.deepEqual(h.primary, [['Get started', '/getting-started/quick-start/']], 'exactly one primary action');
   assert.deepEqual(h.hrefs.filter((x: string, i: number) => h.hrefs.indexOf(x) !== i), [], 'no destination repeated in the body');
   assert.deepEqual(await page.evaluate(homeFeedRows), [snapshot.models.map(modelView), snapshot.notes.map(noteView)].map(rowsOf), 'the build renders the committed feed');
-  assert.deepEqual([h.total, h.providersMore], [String(snapshot.total), `and ${snapshot.providers - 8} more`]);
+  assert.deepEqual([h.total, h.providersMore], ['', `and ${snapshot.providers - 8} more`], 'the build types no model count; only the live feed states one');
   assert.deepEqual(h.blog, ['Release notes', 'From the blog']);
   assert.equal(h.items.length, 6);
   for (const it of h.items) assert.ok(it.title && it.line && it.icon && !it.border, JSON.stringify(it));
