@@ -92,22 +92,22 @@ Files API storage is free within its limits, see [Files](/api/files#limits).
 
 ## PAYG Fallback for Subscriptions
 
-Subscription users can enable PAYG as a fallback when the subscription allowance is exhausted.
+Subscription users can enable PAYG as a fallback for requests that the subscription allowance no longer covers.
 
 ### How It Works
 
 ```
 Request → Check Subscription Allowance
               ↓
-         Allowance Available? → Yes → Deduct Model Rate from Allowance (per-request)
+         Covers the Model Rate? → Yes → Deduct Model Rate from Allowance (per-request)
               ↓ No
-         PAYG Enabled? → Yes → Charge Entire Request per Token (from credits)
+         PAYG Enabled? → Yes → Use the Allowance Left, Charge the Rest per Token (from credits)
               ↓ No
          Return 429 Error
 ```
 
 :::note
-When PAYG fallback activates, the **entire request** is billed using PAYG per-token pricing. There is no partial split between the subscription allowance and PAYG — it's one or the other.
+One request can be paid from both. When some allowance is left but less than the model's rate, the request uses up that allowance, and your credits pay the uncovered share of its PAYG per-token price. Once no allowance is left, your credits pay in full for each request that needs it.
 :::
 
 ### Enabling PAYG Fallback
@@ -134,7 +134,7 @@ Subscription and PAYG use different billing models:
 | **Subscription** | Fixed allowance per request (model rate × 1) |
 | **PAYG** | Per token (input tokens × input rate + output tokens × output rate) |
 
-When your subscription allowance runs out and PAYG is enabled, the next request is charged entirely through PAYG per-token pricing. There is no partial split between the two billing modes.
+With PAYG enabled, the request that uses up your allowance can be split between the two. For example, with 0.5 allowance units left and a model rate of 2, the allowance covers 25% of the request and your credits pay 75% of its PAYG per-token price. After that, every request that needs allowance is charged entirely through PAYG per-token pricing until the allowance resets.
 
 ## Auto Top-Up
 
