@@ -122,7 +122,7 @@ The `thinking` parameter enables Claude's extended thinking capability for more 
 | Claude Opus 4.6, Claude Sonnet 4.6 | `"adaptive"`; `"enabled"` still works and is deprecated |
 | Claude Haiku 4.5, Claude Sonnet 4.5 and earlier | `"enabled"` with `budget_tokens`; `"adaptive"` returns a 400 error |
 
-Claude Opus 5.5 always thinks, so its answer comes after a `thinking` block: read the block whose `type` is `text`, not the first one. Thinking tokens count toward `max_tokens`.
+Claude Opus 5.5 and later always think, so the answer comes after a `thinking` block: read the block whose `type` is `text`, not the first one. Thinking tokens count toward `max_tokens`.
 
 ```bash tab="cURL"
 curl https://api.apertis.ai/v1/messages \
