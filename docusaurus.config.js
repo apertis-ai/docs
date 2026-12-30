@@ -209,7 +209,11 @@ const config = {
               },
               {
                 label: "Facebook",
-                href: "https://www.facebook.com/stimaai/",
+                href: "https://facebook.com/ApertisAI",
+              },
+              {
+                label: "X",
+                href: "https://x.com/APERTISAI",
               },
               {
                 label: "Instagram",
