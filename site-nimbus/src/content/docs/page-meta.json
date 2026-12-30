@@ -250,9 +250,9 @@
     "readingMinutes": 9
   },
   "default:billing/payg": {
-    "updated": "2026-12-29T10:18:11Z",
-    "sourceSha256": "63044d2e00771695985d6f6f030945cae659d1fd2db17f4d092a5fef20b5a644",
-    "readingMinutes": 8
+    "updated": "2026-12-30T05:52:30Z",
+    "sourceSha256": "f3714e7b3839f6ff0e88a5207821dffd0becf9c85b7f6a9dfefa734c4a104053",
+    "readingMinutes": 9
   },
   "default:billing/balance-alerts-and-webhooks": {
     "updated": "2026-12-29T12:49:30Z",
@@ -310,8 +310,8 @@
     "readingMinutes": 1
   },
   "default:getting-started/quick-start": {
-    "updated": "2026-12-28T18:45:52Z",
-    "sourceSha256": "9e349bdcccd0ba2b96b7ea8c9418e5646310099f1d8cbaaa3aa19c0e1a6e2472",
+    "updated": "2026-12-30T05:52:30Z",
+    "sourceSha256": "f1beb436ded02a7ccd9e483398661863e880b7353c81996d9bb10194438a54c1",
     "readingMinutes": 4
   },
   "default:help/error-codes": {
