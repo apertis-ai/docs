@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
   "sourceSha": "6d83dec51f0b043e1c9f06148d52c81ddad238c9",
-  "buildId": "6d83dec51f0b043e1c9f06148d52c81ddad238c9.941245828b3f",
+  "buildId": "6d83dec51f0b043e1c9f06148d52c81ddad238c9.3dd3818e0cd7",
   "documents": [
     {
       "id": "page:index",
@@ -17,7 +17,7 @@
         "rag": false
       },
       "markdown": null,
-      "contentSha256": "cf1b6cbfbdd618df33ffa70c19d6eecdd623e174afad74b3b08ff964a1004d64"
+      "contentSha256": "0d9a68926c89167bbd1bd59c34b56661941655c87c0f9fb55f2faf11d1ec6443"
     },
     {
       "id": "api:index",
