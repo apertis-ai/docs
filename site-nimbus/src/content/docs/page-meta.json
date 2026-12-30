@@ -280,8 +280,8 @@
     "readingMinutes": 9
   },
   "default:billing/subscription-plans": {
-    "updated": "2026-12-30T08:22:42Z",
-    "sourceSha256": "afa3f927852d458213a9d9c4c6a03ef6046fb030dfa7657e09c0bad8e7ed6c6e",
+    "updated": "2026-12-30T16:43:39Z",
+    "sourceSha256": "2939ebf903615b859b27adcc39a5b6f0ed51a5b7583b02ebc99cf7c71b3cab8f",
     "readingMinutes": 7
   },
   "default:frameworks/django": {
@@ -394,6 +394,11 @@
     "sourceSha256": "8acee4b954ad17c97af02f635c5d2e31b00a215528dc1a96bf8ab4176c4a3c8f",
     "readingMinutes": 3
   },
+  "default:installation/hermes-agent": {
+    "updated": "2026-12-30T16:43:39Z",
+    "sourceSha256": "bab60178c4987bdc890619b94274253e9a8a1f76661592a817901a4c48ae336a",
+    "readingMinutes": 2
+  },
   "default:installation/kilo-cli": {
     "updated": "2026-12-30T08:22:42Z",
     "sourceSha256": "cf9bd5f6746bf2306404dd817815a2a9d986b5f3f15e9a12c88819e3002904e6",
@@ -413,6 +418,11 @@
     "updated": "2026-12-30T08:22:42Z",
     "sourceSha256": "d93dae0d1e97ff9c004d3f0399da47c87d7d86ea1c8076f10750f4b29338b3dd",
     "readingMinutes": 4
+  },
+  "default:installation/pi": {
+    "updated": "2026-12-30T16:43:39Z",
+    "sourceSha256": "d8607dac57ac0506fec253baa56193c53689a4aae18a18ee694367fa356f2180",
+    "readingMinutes": 2
   },
   "default:installation/roocode": {
     "updated": "2026-07-20T03:55:30Z",

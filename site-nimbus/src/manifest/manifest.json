@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "6d83dec51f0b043e1c9f06148d52c81ddad238c9",
-  "buildId": "6d83dec51f0b043e1c9f06148d52c81ddad238c9.941245828b3f",
+  "sourceSha": "11a74b58d216a0f19fc9a8957a1e12568dd1b7a8",
+  "buildId": "11a74b58d216a0f19fc9a8957a1e12568dd1b7a8.07d5c7c3906a",
   "documents": [
     {
       "id": "page:index",
@@ -1041,9 +1041,9 @@
       },
       "markdown": {
         "path": "/billing/subscription-plans.md",
-        "sha256": "80cdf6c31577930fd11e2a8efcc5aa9e75bbafe7ad3b6510b7f1d843de814cf3"
+        "sha256": "406ecc9215489bc2c506f57e35194d94f9620876143f3793ad7f733f61b6169f"
       },
-      "contentSha256": "80cdf6c31577930fd11e2a8efcc5aa9e75bbafe7ad3b6510b7f1d843de814cf3"
+      "contentSha256": "406ecc9215489bc2c506f57e35194d94f9620876143f3793ad7f733f61b6169f"
     },
     {
       "id": "default:frameworks/django",
@@ -1442,6 +1442,24 @@
       "contentSha256": "bb18f7ed61623dce4fa735f79f029898e7403834a5f90e75bbe970e661729d40"
     },
     {
+      "id": "default:installation/hermes-agent",
+      "sourcePath": "docs/installation/hermes-agent.mdx",
+      "servedPath": "/installation/hermes-agent/",
+      "canonicalUrl": "https://docs.apertis.ai/installation/hermes-agent",
+      "title": "Hermes Agent",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "markdown": {
+        "path": "/installation/hermes-agent.md",
+        "sha256": "016c3886c025c1267f2cb683851cfd8377210407d25da78bcbd8dbdf81924314"
+      },
+      "contentSha256": "016c3886c025c1267f2cb683851cfd8377210407d25da78bcbd8dbdf81924314"
+    },
+    {
       "id": "default:installation/kilo-cli",
       "sourcePath": "docs/installation/kilo-cli.mdx",
       "servedPath": "/installation/kilo-cli/",
@@ -1512,6 +1530,24 @@
         "sha256": "d257c75ec43dfc3633263d4972311b40e689427afefc671343e70224ffcab2ae"
       },
       "contentSha256": "d257c75ec43dfc3633263d4972311b40e689427afefc671343e70224ffcab2ae"
+    },
+    {
+      "id": "default:installation/pi",
+      "sourcePath": "docs/installation/pi.mdx",
+      "servedPath": "/installation/pi/",
+      "canonicalUrl": "https://docs.apertis.ai/installation/pi",
+      "title": "Pi",
+      "eligibility": {
+        "publish": true,
+        "search": true,
+        "agent": true,
+        "rag": true
+      },
+      "markdown": {
+        "path": "/installation/pi.md",
+        "sha256": "ea79af4dfb622ddff1c8a620d011ad0b4c3000ce0e87d2eab788b4c49cc74949"
+      },
+      "contentSha256": "ea79af4dfb622ddff1c8a620d011ad0b4c3000ce0e87d2eab788b4c49cc74949"
     },
     {
       "id": "default:installation/roocode",
