@@ -42,7 +42,7 @@ curl https://api.apertis.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer sk-your-api-key" \
   -d '{
-    "model": "gpt-5.5",
+    "model": "claude-sonnet-5.5",
     "messages": [
       {"role": "user", "content": "Hello! What can you do?"}
     ]
@@ -68,7 +68,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="claude-sonnet-5.5",
     messages=[
         {"role": "user", "content": "Hello! What can you do?"}
     ]
@@ -97,7 +97,7 @@ const client = new OpenAI({
 
 async function main() {
   const response = await client.chat.completions.create({
-    model: 'gpt-5.5',
+    model: 'claude-sonnet-5.5',
     messages: [
       { role: 'user', content: 'Hello! What can you do?' }
     ]
@@ -118,7 +118,7 @@ A successful response looks like this:
   "id": "chatcmpl-abc123",
   "object": "chat.completion",
   "created": 1703894400,
-  "model": "gpt-5.5",
+  "model": "claude-sonnet-5.5",
   "choices": [
     {
       "index": 0,
@@ -153,15 +153,15 @@ After the request succeeds, open [**Settings → Activity**](https://apertis.ai/
 Apertis provides a live model catalog across multiple providers. Availability changes over time and can vary by key type, so check the [Models page](https://apertis.ai/models) or query `GET /v1/models` before pinning an ID in production.
 
 ```python
-# OpenAI GPT-5.5
+# Anthropic Claude Sonnet 5.5
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="claude-sonnet-5.5",
     messages=[{"role": "user", "content": "Explain quantum computing"}]
 )
 
-# Anthropic Claude Sonnet 4.6
+# OpenAI GPT-5.4
 response = client.chat.completions.create(
-    model="claude-sonnet-4-6",
+    model="gpt-5.4",
     messages=[{"role": "user", "content": "Explain quantum computing"}]
 )
 
@@ -176,9 +176,9 @@ response = client.chat.completions.create(
 
 | Model | Best For |
 |-------|----------|
-| `gpt-5.5` | General purpose, balanced |
+| `claude-sonnet-5.5` | Long context, analysis |
+| `gpt-5.4` | General purpose, balanced |
 | `gpt-5.4-mini` | Fast, cost-effective |
-| `claude-sonnet-4-6` | Long context, analysis |
 | `claude-opus-4-8` | Complex reasoning |
 | `gemini-3.1-pro-preview` | Multimodal, long context |
 
@@ -190,7 +190,7 @@ For real-time responses, enable streaming:
 
 ```python
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="claude-sonnet-5.5",
     messages=[{"role": "user", "content": "Write a short poem"}],
     stream=True  # Enable streaming
 )
@@ -213,7 +213,7 @@ messages = [
 ]
 
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="claude-sonnet-5.5",
     messages=messages
 )
 ```
@@ -222,7 +222,7 @@ response = client.chat.completions.create(
 
 ```python
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="claude-sonnet-5.5",
     messages=[{
         "role": "user",
         "content": "Write a Python function to calculate fibonacci numbers"
@@ -234,7 +234,7 @@ response = client.chat.completions.create(
 
 ```python
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="claude-sonnet-5.5",
     messages=[{
         "role": "user",
         "content": [
@@ -290,7 +290,7 @@ client = OpenAI(
 
 try:
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="claude-sonnet-5.5",
         messages=[{"role": "user", "content": "Hello!"}]
     )
     print(response.choices[0].message.content)
