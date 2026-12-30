@@ -62,7 +62,7 @@ You can also query the current rates programmatically using the [Models API](/ap
 
 > **Tip: Coding Tools**
 >
-> When using coding tools such as Claude Code, Roo Code, Cline, Kilo Code, OpenCode, Crush, or Goose, use the same model IDs as in the API (e.g., `claude-opus-5.5`). The same plan allowance and rates apply. Claude model IDs with the `code:` prefix no longer work. See the [Claude Code guide](/installation/claude-code#coding-model-ids) for details.
+> When using coding tools such as Claude Code, Roo Code, Cline, Kilo Code, OpenCode, Crush, or Goose, use the same model IDs as in the API (e.g., `claude-opus-5.6`). The same plan allowance and rates apply. Claude model IDs with the `code:` prefix no longer work. See the [Claude Code guide](/installation/claude-code#coding-model-ids) for details.
 
 ### Estimated Uses per Month
 
@@ -235,7 +235,7 @@ client = OpenAI(
 
 # Allowance is tracked against your subscription
 response = client.chat.completions.create(
-    model="claude-sonnet-5.5",
+    model="claude-sonnet-5.6",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```

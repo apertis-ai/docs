@@ -269,7 +269,7 @@ Choose cost-effective models for your use case:
 |----------|-------------|------|
 | Simple chat and general tasks | GPT-5.4 Mini | $ |
 | Complex reasoning | GPT-6 Sol | $$ |
-| Long context | Claude Sonnet 5.5 | $$ |
+| Long context | Claude Sonnet 5.6 | $$ |
 
 ### Prompt Optimization
 

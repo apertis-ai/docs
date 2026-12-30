@@ -740,7 +740,7 @@ This means you can use **any model** with the Responses API - the conversion is 
 
 | Provider | Example Models | Native Support |
 |----------|---------------|----------------|
-| Anthropic | `claude-sonnet-5.5`, `claude-opus-5.5` | Via fallback |
+| Anthropic | `claude-sonnet-5.6`, `claude-opus-5.6` | Via fallback |
 | Google | `gemini-3.1-pro-preview`, `gemini-3.8-flash` | Via fallback |
 | Meta | `llama-3.1-70b-instruct`, `llama-3.1-8b-instruct` | Via fallback |
 | xAI | `grok-4.7` | Via fallback |

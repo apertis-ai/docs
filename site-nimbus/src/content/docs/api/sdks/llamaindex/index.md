@@ -68,7 +68,7 @@ Use any compatible model returned by the Apertis model catalog:
 llm = Apertis(model="gpt-6-sol")
 
 # Anthropic Claude
-llm = Apertis(model="claude-sonnet-5.5")
+llm = Apertis(model="claude-sonnet-5.6")
 
 # Google Gemini
 llm = Apertis(model="gemini-3.1-pro-preview")
@@ -101,7 +101,7 @@ response = llm.complete("Summarize the key points from our discussion")
 | Provider | Model ID |
 |----------|----------|
 | OpenAI | `gpt-6-sol`, `gpt-5.4-mini` |
-| Anthropic | `claude-sonnet-5.5`, `claude-haiku-4.5` |
+| Anthropic | `claude-sonnet-5.6`, `claude-haiku-4.5` |
 | Google | `gemini-3.1-pro-preview`, `gemini-3.8-flash` |
 
 For the full list of models, visit [Apertis Models](https://apertis.ai/models).

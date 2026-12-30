@@ -74,7 +74,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-sonnet-5.5",
+    model="claude-sonnet-5.6",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "Hello!"}
@@ -312,7 +312,7 @@ Compression has its own cost (the summarization call), so Apertis performs an au
 >
 > Context compression is most effective for:
 > - **Long-running conversations** (20+ turns)
-> - **Expensive target models** (e.g., GPT-6 Sol, Claude Opus 5.5) where token savings are significant
+> - **Expensive target models** (e.g., GPT-6 Sol, Claude Opus 5.6) where token savings are significant
 > - **Chatbot applications** where conversations accumulate over time
 >
 > It is less effective for:

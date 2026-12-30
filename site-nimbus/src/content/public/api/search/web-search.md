@@ -30,7 +30,7 @@ All non-free models support the `:web` suffix:
 | Provider | Example Models |
 |----------|----------------|
 | OpenAI | `gpt-6-sol:web`, `gpt-5.4-mini:web` |
-| Anthropic | `claude-sonnet-5.5:web`, `claude-opus-5.5:web` |
+| Anthropic | `claude-sonnet-5.6:web`, `claude-opus-5.6:web` |
 | Google | `gemini-3.1-pro-preview:web`, `gemini-3.8-flash:web` |
 | Others | Any available non-free model can use `:web` |
 
@@ -192,7 +192,7 @@ Query the latest technical documentation or API updates:
 
 ```json
 {
-  "model": "claude-sonnet-5.5:web",
+  "model": "claude-sonnet-5.6:web",
   "messages": [
     {"role": "user", "content": "How do I use Server Actions in Next.js 15?"}
   ],

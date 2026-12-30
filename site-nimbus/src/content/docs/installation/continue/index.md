@@ -34,9 +34,9 @@ Copy the JSON configuration below and paste it into the `config.json` file. Repl
 {
   "models": [
     {
-      "model": "claude-sonnet-5.5",
+      "model": "claude-sonnet-5.6",
       "apiBase": "https://api.apertis.ai/v1",
-      "title": "Claude Sonnet 5.5",
+      "title": "Claude Sonnet 5.6",
       "apiKey": "sk-xxxxxxxxxxxxxxxxxxxxx",
       "provider": "openai",
       "description": "Explain in details"
@@ -50,9 +50,9 @@ Copy the JSON configuration below and paste it into the `config.json` file. Repl
       "description": "Explain in details"
     },
     {
-      "model": "claude-opus-5.5",
+      "model": "claude-opus-5.6",
       "apiBase": "https://api.apertis.ai/v1",
-      "title": "Claude Opus 5.5",
+      "title": "Claude Opus 5.6",
       "apiKey": "sk-xxxxxxxxxxxxxxxxxxxxx",
       "provider": "openai",
       "description": "Explain in details"

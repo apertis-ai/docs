@@ -75,7 +75,7 @@ Use compatible models returned by the Apertis model catalog through the `apertis
 response = completion(model="apertis/gpt-6-sol", messages=messages)
 
 # Anthropic Claude
-response = completion(model="apertis/claude-sonnet-5.5", messages=messages)
+response = completion(model="apertis/claude-sonnet-5.6", messages=messages)
 
 # Google Gemini
 response = completion(model="apertis/gemini-3.1-pro-preview", messages=messages)
@@ -100,7 +100,7 @@ model_list:
 
   - model_name: claude-sonnet
     litellm_params:
-      model: apertis/claude-sonnet-5.5
+      model: apertis/claude-sonnet-5.6
       api_key: os.environ/APERTIS_API_KEY
 
   - model_name: gemini-flash
@@ -160,7 +160,7 @@ All standard OpenAI-compatible parameters are supported:
 | Provider | Model ID |
 |----------|----------|
 | OpenAI | `apertis/gpt-6-sol`, `apertis/gpt-5.4-mini` |
-| Anthropic | `apertis/claude-sonnet-5.5`, `apertis/claude-haiku-4.5` |
+| Anthropic | `apertis/claude-sonnet-5.6`, `apertis/claude-haiku-4.5` |
 | Google | `apertis/gemini-3.1-pro-preview`, `apertis/gemini-3.8-flash` |
 
 For the full list of models, visit [Apertis Models](https://apertis.ai/models).
