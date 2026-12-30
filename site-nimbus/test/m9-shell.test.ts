@@ -189,6 +189,17 @@ test('the footer follows the apertis.ai footer: brand column, five link columns,
   await context.close();
 });
 
+test('the footer year follows the reader\'s clock, not the build', { skip }, async () => {
+  const context = await browser.newContext(VIEWS[1440]);
+  const page = await context.newPage();
+  for (const [now, year] of [['2026-12-31T15:00:00Z', '2026'], ['2026-12-31T16:00:00Z', '2027'], ['2028-06-01T00:00:00Z', '2028']]) {
+    await page.clock.setFixedTime(new Date(now));
+    await page.goto(`${base}/intro/`);
+    await page.waitForFunction((y: string) => document.querySelector('footer .footer__copyright')?.textContent === `© ${y} STIMA AI LLC`, year, { timeout: 5000 });
+  }
+  await context.close();
+});
+
 test('the footer service status follows status.apertis.ai as the apertis.ai footer does, and the AWS mark keeps its orange smile', { skip }, async () => {
   for (const [body, label, dot] of [
     [{ data: { attributes: { aggregate_state: 'operational' } } }, 'All Systems Operational', 'rgb(34, 197, 94)'],

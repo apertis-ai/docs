@@ -6,6 +6,7 @@
 // and Blog point into this site. "API Documentation" of the apertis.ai footer is this site, so Resources
 // carries the Blog in its place.
 import { Badge } from '@/components/ui/badge';
+import { currentYear } from '../../lib/current-year.ts';
 import Logo from './Logo.tsx';
 
 const site = 'https://apertis.ai';
@@ -69,7 +70,7 @@ const attrs = (href: string) => (href.startsWith('/') || href.startsWith('mailto
       ))}
     </ul>
     <div class="footer__legal">
-      <p class="footer__copyright">© 2026 STIMA AI LLC</p>
+      <p class="footer__copyright">© <span data-footer-year>{currentYear()}</span> STIMA AI LLC</p>
       <ul>
         {bottom.map(([label, href]) => <li><a href={href} {...external}>{label}</a></li>)}
       </ul>
