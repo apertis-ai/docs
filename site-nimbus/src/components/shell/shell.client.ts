@@ -4,6 +4,7 @@
 // Search and Ask Docs open only through the contract event; this file binds no keyboard shortcut.
 import { codeCopy, headingAnchors } from '@cloudflare/nimbus-docs/client';
 import { send } from '../../lib/bridge.ts';
+import { currentYear } from '../../lib/current-year.ts';
 import { openAskDocs, openSearch } from '../../contracts/events.ts';
 
 // Over plain http (a tailnet preview) the browser offers no navigator.clipboard, and the code-copy and page
@@ -76,6 +77,9 @@ for (const el of $$<HTMLAnchorElement>('[data-footer-status]')) {
   }, { rootMargin: '320px 0px' });
   seen.observe(el);
 }
+
+// The page holds the year of its build; a page opened in a later year shows that year.
+for (const el of $$('[data-footer-year]')) el.textContent = String(currentYear());
 
 // Navigation sheet (NavSheet.tsx, hydrated on idle): the header's menu button hands its click over the
 // bridge, so a click before hydration still opens the sheet.
