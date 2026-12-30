@@ -86,7 +86,7 @@ client = OpenAI(
 
 # Test with a simple request
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
@@ -99,9 +99,8 @@ Most OpenAI models are available with the same names:
 
 | OpenAI Model | Apertis Model | Notes |
 |--------------|---------------|-------|
-| gpt-5.5 | gpt-5.5 | ✓ Same |
+| gpt-6-sol | gpt-6-sol | ✓ Same |
 | gpt-5.4-mini | gpt-5.4-mini | ✓ Same |
-| gpt-5.4-nano | gpt-5.4-nano | ✓ Same |
 | text-embedding-3-small | jina-embeddings-v3 | Different model (1024 dimensions); re-embed stored vectors |
 | whisper-1 | whisper-1 | ✓ Same |
 | tts-1 | gpt-4o-mini-tts-2025-12-15 | Same `/v1/audio/speech` request shape |
@@ -114,7 +113,7 @@ Apertis provides access to models not available directly from OpenAI:
 ```python
 # Use Claude models
 response = client.chat.completions.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5.5",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
@@ -156,7 +155,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5.5",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "Hello!"}
@@ -187,7 +186,7 @@ message = client.messages.create(
 **Apertis format:**
 ```python
 response = client.chat.completions.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5.5",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Hello!"}
@@ -237,7 +236,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5.5",  # Actual model name
+    model="gpt-6-sol",  # Actual model name
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -326,7 +325,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -341,7 +340,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -376,11 +375,11 @@ client = OpenAI(
 from langchain_openai import ChatOpenAI
 
 # Before
-llm = ChatOpenAI(model="gpt-5.5")
+llm = ChatOpenAI(model="gpt-6-sol")
 
 # After
 llm = ChatOpenAI(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     openai_api_key="sk-apertis-key",
     openai_api_base="https://api.apertis.ai/v1"
 )
@@ -392,11 +391,11 @@ llm = ChatOpenAI(
 from llama_index.llms.openai import OpenAI
 
 # Before
-llm = OpenAI(model="gpt-5.5")
+llm = OpenAI(model="gpt-6-sol")
 
 # After
 llm = OpenAI(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     api_key="sk-apertis-key",
     api_base="https://api.apertis.ai/v1"
 )

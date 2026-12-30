@@ -17,7 +17,7 @@ from llama_index.core.llms import ChatMessage
 # Configure with your API key from https://apertis.ai/setting?tab=keys
 llm = Apertis(
     api_key="sk-your-api-key",
-    model="gpt-5.2",
+    model="gpt-6-sol",
     max_tokens=256,
     context_window=4096,
 )
@@ -61,13 +61,13 @@ Use any compatible model returned by the Apertis model catalog:
 
 ```python
 # OpenAI GPT
-llm = Apertis(model="gpt-5.2")
+llm = Apertis(model="gpt-6-sol")
 
 # Anthropic Claude
-llm = Apertis(model="claude-sonnet-4-6")
+llm = Apertis(model="claude-sonnet-5.5")
 
 # Google Gemini
-llm = Apertis(model="gemini-3-flash-preview")
+llm = Apertis(model="gemini-3.1-pro-preview")
 ```
 
 ## Context Compression
@@ -78,7 +78,7 @@ Enable [context compression](/api/text-generation/context-compression) via extra
 from llama_index.llms.openai_like import OpenAILike
 
 llm = OpenAILike(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     api_key="APERTIS_API_KEY",
     api_base="https://api.apertis.ai/v1",
     additional_kwargs={
@@ -96,8 +96,8 @@ response = llm.complete("Summarize the key points from our discussion")
 
 | Provider | Model ID |
 |----------|----------|
-| OpenAI | `gpt-5.2`, `gpt-5.4-mini` |
-| Anthropic | `claude-sonnet-4-6`, `claude-haiku-4.5` |
-| Google | `gemini-3.1-pro-preview`, `gemini-3-flash-preview` |
+| OpenAI | `gpt-6-sol`, `gpt-5.4-mini` |
+| Anthropic | `claude-sonnet-5.5`, `claude-haiku-4.5` |
+| Google | `gemini-3.1-pro-preview`, `gemini-3.8-flash` |
 
 For the full list of models, visit [Apertis Models](https://apertis.ai/models).

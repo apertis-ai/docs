@@ -5,8 +5,8 @@
     "readingMinutes": 3
   },
   "api:audio-video/audio": {
-    "updated": "2026-12-24T11:30:23Z",
-    "sourceSha256": "2a73ede6940835b7e3fc7e0a532a148cdbfbc071d6ad444e0707a51062683eb8",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "fc2cf4d786deb53f7fd355a4a4efcea4c9b2a0517528302fb88e9d58798062c4",
     "readingMinutes": 7
   },
   "api:audio-video/video": {
@@ -30,33 +30,33 @@
     "readingMinutes": 1
   },
   "api:sdks/agent-sdk": {
-    "updated": "2026-12-03T13:15:57Z",
-    "sourceSha256": "1f5bfe712189b83c8b34fff46dfb5a72d079d60b6addf00c2b1c4ee96b332b8a",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "4cf34a4087e805eaa71586251dc65f6590b6b2030a1357ed046eaf7ad3e08656",
     "readingMinutes": 2
   },
   "api:sdks/ai-sdk-provider": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "c9cce28d4c2cff5ca921abbc908d06b53e343d2da555de7b76930fcd8176d048",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "67ddb1e1ecf213238fe153125342bb0602dce66367913a1115366dd4d8510173",
     "readingMinutes": 1
   },
   "api:sdks/cli": {
-    "updated": "2026-12-01T11:24:46Z",
-    "sourceSha256": "9352c229ccf32490dff5faa45f510feb5a1726a36c26a3180853e2bc004e05f9",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "7aa19840db3fc0c76af4d2112c0c0576356156f6f07dd6a5ef25eb0b52c2a6c5",
     "readingMinutes": 2
   },
   "api:sdks/langchain": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "ae053bc35356f1ce6ba2f0992c7220bea0a7179fc664c71b467ea61f5f32eeaf",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "0bbc243042eb036202ce0f2f811a46117d7732bb3eaef9c4615888db7d8d8779",
     "readingMinutes": 1
   },
   "api:sdks/litellm": {
-    "updated": "2026-10-06T08:40:47Z",
-    "sourceSha256": "5796511abacb3e4964f575305e16dd7a589d611be378fb7a73f9218222eee5d3",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "364ef09b9fe952611e1f291af6ee546dddb6820a06bd6970db87c26ca884239a",
     "readingMinutes": 2
   },
   "api:sdks/llamaindex": {
-    "updated": "2026-10-06T08:40:47Z",
-    "sourceSha256": "ad66fb61fda35d10050a9dd9739468da9151aa6d776d0e2a378ec2814b0bcdb4",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "50b2654c90c3718079ef336c875a57c34f332555343e446e26cc5138b2ba718c",
     "readingMinutes": 1
   },
   "api:sdks/mcp-server": {
@@ -65,23 +65,23 @@
     "readingMinutes": 5
   },
   "api:sdks/python-sdk/index": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "40d47d00dc90dce1e2dc274e094a6d352440c87654d57abdb4513e1636944d3b",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "7a6257441931b0db6237b8b85ff497fb9690cbb057bced4c94b90b47e05ac5b9",
     "readingMinutes": 2
   },
   "api:sdks/python-sdk/async": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "d09e6c40a9fef26be72a6fc5bb54a5523c750a84883cff0e0401adb125452671",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "0f606b182fca53c3a76a759e78b1f169ecf3f104118936c1865e02152a772b61",
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/audio": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "71ea7ccd8a3812dd722047bb20486dbd8fe7df5695615fb766a35fc0e0f1f3dc",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "5321fd77ddeaca896e72c42cd104c93d482167a97b282b16af3b211191ded449",
     "readingMinutes": 3
   },
   "api:sdks/python-sdk/chat-completions": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "01b3825291a6f1329dbb88a0e46aa129cc7c318c0738a84cbde6401d566a861e",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "b7493fc1ab0eb6be1e1dbab91dab9e284397fe14ab8d3b4dba4f210206c11a7d",
     "readingMinutes": 2
   },
   "api:sdks/python-sdk/embeddings": {
@@ -90,13 +90,13 @@
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/messages-api": {
-    "updated": "2026-12-25T07:56:05Z",
-    "sourceSha256": "75b5dcea689a83b9a656db26391de8ea7e4dc79d7f4facd97e76a3d74ced5a21",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "15b0559ee2651ac1b5a88941d75afbf22bd536917f495a717d88ea3c7483ec4a",
     "readingMinutes": 3
   },
   "api:sdks/python-sdk/reasoning": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "18dc924abb21a1f08a4c91ff5fa9050911fb9ae05665f3085bb68390bf727716",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "f27816019fd76f90734d9b9b128cf439c0848cbc3f5facbe493c2213baa63dd2",
     "readingMinutes": 2
   },
   "api:sdks/python-sdk/rerank": {
@@ -105,53 +105,53 @@
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/responses-api": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "0747f0145442f6698f35226c5367ccac14f5f9245c2d9ff9c66bf6b66ff6a530",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "6c9bd0889196a7c9059b66de1cccc526b00fbd65723bf64396fa47ccb08f7aba",
     "readingMinutes": 3
   },
   "api:sdks/python-sdk/streaming": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "f3e08ae7d177232bf047cd52e008f624005626408e3b1bd8db0209d633a08c63",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "d8bcabd5269d875f9b380931d3425d14b2fa9195d01e899ea6726c12a55cda26",
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/tool-calling": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "88071f8a8bd629c13fc95d52dc565942543202bbf7493ef54e2871d6e93bab8a",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "fe455d40e12ed1dd162a7847410cf753c4cf06fb552686b28a38a047b1993b93",
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/video": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "260d99fc77174b6b261f71b26a6395b295839813da45b8fd98bba0ece64aeed0",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "14b663253105c7bf52a626a001317ad4335b5c119e6c8b1ac571e509636e8ad0",
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/vision": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "8cdebc8a05e755d319462f625e9dc247b4165ec8199a828df83f680ee1c1a423",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "bf1ef338823388a5483080e0c10a120ee631138907f808b291654e1c3616cece",
     "readingMinutes": 1
   },
   "api:sdks/python-sdk/web-search": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "263e1f7898b168454a31adb1536a842a9f4598df7fc40ced25f6bd1f403b4eab",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "d3672d2023857472a4617d8ca9c295a5b21d3c60cb752dd7f156f3cc45e65d26",
     "readingMinutes": 2
   },
   "api:search/web-search": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "5d28d295c9abc2e79b55c347c8e275ae373cf5d1c612ac6baf794d4404b400f3",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "4ae1702441c277009e3d77dfd3f6bfa73461de797d091d9d96bc3adca0e6531f",
     "readingMinutes": 3
   },
   "api:text-generation/chat-completions": {
-    "updated": "2026-12-27T20:40:06Z",
-    "sourceSha256": "978ddb309f66e5f96f0ea62dd33199c6615e8500758ae00d1926411bdb8c1a7c",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "9014406a417e9b5a04dc81123355a3265abef29e94d1e54ea7e7e6caf3e97418",
     "readingMinutes": 3
   },
   "api:text-generation/context-compression": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "8cf1e1d33c91b66ad23755aa39aebdca98ab37d1eaccb4d549610fcd29ea5636",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "5bbef2014600aed60a341f61eb91d92c9855c89338e7594e62fcf8dfa93abf73",
     "readingMinutes": 7
   },
   "api:text-generation/messages": {
-    "updated": "2026-12-28T10:11:38Z",
-    "sourceSha256": "f47c9b22da27b8fa5a665f03344f921c3a5e62fe72a727f313a343a6b2f1dffe",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "3d9c7302a48abb3186c33adc154fc5b703c3f93230d4541cccc3c7f2ca9eee1b",
     "readingMinutes": 8
   },
   "api:text-generation/prompt-cache": {
@@ -160,8 +160,8 @@
     "readingMinutes": 2
   },
   "api:text-generation/responses": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "e1b109a96defbfe41bb96d973f8f87708ea586004eca5cca1fae658178344d9d",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "57bf6b89f44c58b73d5643d39068ba5c5bcc3e61dcda12459529330cbf974432",
     "readingMinutes": 5
   },
   "api:text-generation/streaming": {
@@ -170,8 +170,8 @@
     "readingMinutes": 1
   },
   "api:text-generation/structured-output": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "8b86b8467edeec78a17fdd5c8b9ef2929026f960ab8edeacf10394b2f531f18d",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "bffe45ef782af5fd684a2c9853c2f72c02f7b8c1e2a3cb0245f91eedc6ff8652",
     "readingMinutes": 1
   },
   "api:utilities/billing-credits": {
@@ -180,18 +180,18 @@
     "readingMinutes": 4
   },
   "api:utilities/model-performance": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "960f125bef0f39836715d697ebce4fbb68f6c51e42cb239c2fba72b717949259",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "09f5342fa234f807705a00e1f153671cdedec2ef2f8f91d44d352a576b4f1642",
     "readingMinutes": 3
   },
   "api:utilities/request-lookup": {
-    "updated": "2026-12-30T05:36:50Z",
-    "sourceSha256": "aeedc97abc00a49fe08240f493e87d2566b3b6aa5b057da7ef6362b7a7e23d03",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "7e091155d706e3c012a625dc556c8ae07552d7f258192f9a044d4239968b44a7",
     "readingMinutes": 7
   },
   "api:utilities/organization-usage-costs": {
-    "updated": "2026-12-23T10:26:06Z",
-    "sourceSha256": "aefc633ee06c58a5b63658436830412400c34431caf97dad8f3347739497ba01",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "69cb5f2b7afef31e7aa2f958d0a91885db8d9258f34e1e8a05e8422d7ac81953",
     "readingMinutes": 7
   },
   "api:decisions": {
@@ -205,13 +205,13 @@
     "readingMinutes": 6
   },
   "api:utilities/fallback-models": {
-    "updated": "2026-12-26T06:02:56Z",
-    "sourceSha256": "67cfb0fb4ec65d7743e75eeeebd56038c114a8ee7177646a2f260fa83256c93c",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "20537c5be4dc7a972cd002d22a477cc1ac39f2a603d30a0c2e5c4898ed8e634b",
     "readingMinutes": 7
   },
   "api:utilities/models": {
-    "updated": "2026-12-29T05:01:27Z",
-    "sourceSha256": "e8acc6baa209d434cea7271dc372e049346b6fab84f9e9ca1d1ace95e2c6d248",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "1b78ce6942ced7148eccc5e6b0aea2a2c63e02f0eeab82ad6c45beb2a31d68bc",
     "readingMinutes": 3
   },
   "api:utilities/recommend": {
@@ -240,8 +240,8 @@
     "readingMinutes": 1
   },
   "default:authentication/api-keys": {
-    "updated": "2026-12-29T03:55:01Z",
-    "sourceSha256": "17e4f2c0743eb296b40207ee7e91ca4201f7ec4a68a57d02e37673f0a39a0e2b",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "7afde68e1af9bf13e182aa1307f7ea135c18f844da22cbbbadf13270f735f016",
     "readingMinutes": 13
   },
   "default:authentication/organizations": {
@@ -250,8 +250,8 @@
     "readingMinutes": 9
   },
   "default:billing/payg": {
-    "updated": "2026-12-30T06:11:55Z",
-    "sourceSha256": "1a1dc46af0963f7f83699295c7b515a517937a8d2faf54edf550dc2d891230b2",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "7e30bc681e1829f37286727416d2b915f16282b38ec105cc0169e6b46f84193d",
     "readingMinutes": 9
   },
   "default:billing/balance-alerts-and-webhooks": {
@@ -265,13 +265,13 @@
     "readingMinutes": 7
   },
   "default:billing/quota-management": {
-    "updated": "2026-12-29T10:18:11Z",
-    "sourceSha256": "dde09840c07f321be57a7608b531933105031a5761e7179cea5fa7af25f36d31",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "e3e8e9c3c7cf78346f7bcd3f4ab2170f2d5caf3fcf3abc4d00e3736bc46d7dcd",
     "readingMinutes": 10
   },
   "default:billing/rate-limits": {
-    "updated": "2026-12-30T07:42:16Z",
-    "sourceSha256": "f6c662f6c5df657daa94ebb924c6e149d5e831cef26ac8f47334e6ac857822fd",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "2e30e1069e62812fdd18560041629eb931f0db1ac067caa19e8d8002f180948d",
     "readingMinutes": 5
   },
   "default:billing/per-key-limits": {
@@ -280,48 +280,48 @@
     "readingMinutes": 9
   },
   "default:billing/subscription-plans": {
-    "updated": "2026-12-30T07:42:16Z",
-    "sourceSha256": "a7b6eb05fdd3826acab4b4c44ff55ae6948cb015cdb25e3fc24e1bb7f616119d",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "afa3f927852d458213a9d9c4c6a03ef6046fb030dfa7657e09c0bad8e7ed6c6e",
     "readingMinutes": 7
   },
   "default:frameworks/django": {
-    "updated": "2026-11-26T17:37:33Z",
-    "sourceSha256": "c7a2eaeeb8a8197352a045fe5238103d4a46b2c4fc80f27b65e8ecaf6cb6b09c",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "6cb28930806992400c8e74922b4a4ba3c716c39dd3efbb7a13260badb94d0122",
     "readingMinutes": 1
   },
   "default:frameworks/fastapi": {
-    "updated": "2026-11-26T17:37:33Z",
-    "sourceSha256": "348acd96925811e64c672eaa5887eafffc6ab39f05ac009585099a2da74a8e6e",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "dc9f7b7f188bb2538627bb914013a60bb2e4de9ca63fa0e0c778ba90a3874d8d",
     "readingMinutes": 1
   },
   "default:frameworks/flask": {
-    "updated": "2026-11-26T17:37:33Z",
-    "sourceSha256": "1927bf9f969f0f539789ac6e104def64e96d96494c6c6ac303f4bcdcea02e25d",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "8cb477b27f61b6fb4394c3b3a22986ed6cede581666810ef56f1173a75386803",
     "readingMinutes": 1
   },
   "default:frameworks/nextjs": {
-    "updated": "2026-11-26T17:37:33Z",
-    "sourceSha256": "d52d84afe311bb7698bacbe62df3645aed457966c27ef019abccc4597bf565c7",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "d5cc158cbab3d362fe1e79724dd79612991c5a44a1ca7de0695a2aabd6db2f82",
     "readingMinutes": 1
   },
   "default:frameworks/nodejs": {
-    "updated": "2026-11-26T17:37:33Z",
-    "sourceSha256": "8a5991cd94abd4c6d65a42d36dbcc75308ce6fdbba253a5d4c13d2060d383312",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "dda8a0faafadf72e85427b8f76e231298a7299bbf2dbc69b2fe9fba2f9dfe521",
     "readingMinutes": 1
   },
   "default:getting-started/quick-start": {
-    "updated": "2026-12-30T05:52:30Z",
-    "sourceSha256": "f1beb436ded02a7ccd9e483398661863e880b7353c81996d9bb10194438a54c1",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "d29f9c10f92386435d030e8cab66347e67bc897cecef46c25587d2c4ebfa1120",
     "readingMinutes": 4
   },
   "default:help/error-codes": {
-    "updated": "2026-12-29T15:59:23Z",
-    "sourceSha256": "9af732587fb382fdd8a3d43198020cb64cb8f5b78221c257df2f4905245256f7",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "082ab2108d40a7b4aab5b6c534d3c9418cde98efb926cace4451577d99eb80a2",
     "readingMinutes": 9
   },
   "default:help/faq": {
-    "updated": "2026-12-30T05:36:50Z",
-    "sourceSha256": "54c12f3d23dde6788e0b080f42a2179cb6e4eaa13cb1fd5255b4cd15a3f7f995",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "c6e1fc6696faccd7b1060db373181329a6127ae00c753792390f1747f37cbd5f",
     "readingMinutes": 9
   },
   "default:help/ideas": {
@@ -330,18 +330,18 @@
     "readingMinutes": 2
   },
   "default:help/migration-guides": {
-    "updated": "2026-11-23T09:48:25Z",
-    "sourceSha256": "3dc9f521edd6c66e121c64f3cab5f421da1e40179c6b5870371f478f00c88a09",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "8165aec7cd30b6e8b21c477ddf30ebb6301e85c1ecf28ee7954ca34e48aba2ec",
     "readingMinutes": 4
   },
   "default:help/troubleshooting": {
-    "updated": "2026-12-28T18:45:52Z",
-    "sourceSha256": "633dc5d17bdd03cf454f7751767d78fce72217a465a18ddad0eea2677d75a213",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "8f50bec220a8357c371b27d6985e012214323b94da05ae735cf014139f21e4cc",
     "readingMinutes": 4
   },
   "default:installation/antigravity": {
-    "updated": "2026-11-25T15:49:58Z",
-    "sourceSha256": "7bc11369a029254de1802b224bf07ff19000bf898537b3b891ed384fd6a4738c",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "a1da733ae695f2fedbc7c60844daa4422669a23a8f1e28de3f1072c6caa080fb",
     "readingMinutes": 3
   },
   "default:installation/codex": {
@@ -355,13 +355,13 @@
     "readingMinutes": 2
   },
   "default:installation/chatbox": {
-    "updated": "2026-06-10T03:32:17Z",
-    "sourceSha256": "744bb39a43d7acccec9c89f13ac419b851036716862a22ab2341c8372094c17c",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "c9ab98638e7956c8261f0a4b9f34909a4a7713254b9ff90c1f9418e642f8a767",
     "readingMinutes": 2
   },
   "default:installation/claude-code": {
-    "updated": "2026-12-30T07:42:16Z",
-    "sourceSha256": "e4163b0064cf6e0010a40110c7dd441d8ae61915b1a9a9730e33c27ea54a69dc",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "46c06d757e12c94e56261c440d304a51a1af3574b2b9eef5b6ed3ca42559ef44",
     "readingMinutes": 6
   },
   "default:installation/cline": {
@@ -375,33 +375,33 @@
     "readingMinutes": 1
   },
   "default:installation/continue": {
-    "updated": "2026-06-10T03:32:17Z",
-    "sourceSha256": "e2d3a914f2d6dac954897c0a6f9f200333807b9289a84772584a07c3314750a0",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "c574f98754b1f9972b3a901ebdf90a61062b9f6c82d67e1859e612f22f7f7a90",
     "readingMinutes": 2
   },
   "default:installation/crush": {
-    "updated": "2026-07-20T03:55:30Z",
-    "sourceSha256": "d868c04fd443979c08fac2e8494da5e17c00aa47ec11a03e12f068e59df58919",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "61c4aa2208982760a07816a9268e87fecd4f2b9dfde06e34274f272b85ebf527",
     "readingMinutes": 2
   },
   "default:installation/cursor": {
-    "updated": "2026-12-30T07:42:16Z",
-    "sourceSha256": "96f499d5335bd413ee8d269ba8d5c6d2da4ebc0ac756b2cf6f6f3752795394bd",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "50a481b90554854821d54860ecca929717eab04c6cadcf6c29d671881c401cd4",
     "readingMinutes": 3
   },
   "default:installation/goose": {
-    "updated": "2026-12-01T11:24:46Z",
-    "sourceSha256": "bbdb17d02092888af06c45bdc791ee9f2051436f87d675b4120482cec64afb86",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "8acee4b954ad17c97af02f635c5d2e31b00a215528dc1a96bf8ab4176c4a3c8f",
     "readingMinutes": 3
   },
   "default:installation/kilo-cli": {
-    "updated": "2026-12-30T07:42:16Z",
-    "sourceSha256": "1153930aa16ad123be8beefc1e0af6f8a1ee7031f56cfaac5e981802aee36b70",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "cf9bd5f6746bf2306404dd817815a2a9d986b5f3f15e9a12c88819e3002904e6",
     "readingMinutes": 3
   },
   "default:installation/kilo-code": {
-    "updated": "2026-12-06T07:49:59Z",
-    "sourceSha256": "b9109b5349d3a97fe220ec876470e4b251b0efdcb090b5f1fb7fe9c554914e52",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "48bd40ffaa7264110c2d21fa8b2cb33760eee8340592ad371b68c1b167824527",
     "readingMinutes": 3
   },
   "default:installation/models": {
@@ -410,8 +410,8 @@
     "readingMinutes": 1
   },
   "default:installation/opencode": {
-    "updated": "2026-12-30T07:42:16Z",
-    "sourceSha256": "8a90bd3c7f7c5853c6148eb836d74171c62992a569c03c9389570fb9b32e11ec",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "d93dae0d1e97ff9c004d3f0399da47c87d7d86ea1c8076f10750f4b29338b3dd",
     "readingMinutes": 4
   },
   "default:installation/roocode": {
@@ -425,8 +425,8 @@
     "readingMinutes": 1
   },
   "default:installation/translate": {
-    "updated": "2026-12-06T06:56:32Z",
-    "sourceSha256": "913def0d1d6eae1652a59050a91902a02b0785fe0d8e2398d5889eeb411afc6a",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "c3bb5d4ab0e5fd24a9c70b9addb4792fae915058c96452b937e585e4b98c1aa2",
     "readingMinutes": 3
   },
   "default:intro": {
@@ -445,8 +445,8 @@
     "readingMinutes": 2
   },
   "default:security/best-practices": {
-    "updated": "2026-12-28T18:45:52Z",
-    "sourceSha256": "327826f50de55a81ffa8706f4153c865eb54e835373ae2ea817c58b7149346c8",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "e93d65755d8d05ef7644afb829001eaa04e1a9840c09742bcc5140381cda2cbd",
     "readingMinutes": 7
   },
   "default:stimachat": {
@@ -455,8 +455,8 @@
     "readingMinutes": 1
   },
   "default:usage": {
-    "updated": "2026-06-10T03:32:17Z",
-    "sourceSha256": "4b4b212babaf6acc09a81c588731198042573c314c0d9754483db5438c806711",
+    "updated": "2026-12-30T08:22:42Z",
+    "sourceSha256": "480a34b20e977bab25669f07191b007251c8c8e95ac6fe6e8d049219f84c03a2",
     "readingMinutes": 2
   },
   "blog:ci-moved-three-times": {

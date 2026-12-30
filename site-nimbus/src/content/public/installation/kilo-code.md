@@ -48,11 +48,11 @@ After installation, select **"Use your own API key"** option to configure custom
 
 | Model | Name to Enter |
 |-------|---------------|
-| Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Haiku 4.5 | `claude-haiku-4-5` |
-| GPT-5.5 | `gpt-5.5` |
-| GPT-5.4 mini | `gpt-5.4-mini` |
-| Gemini 3.5 Flash | `gemini-3.5-flash` |
+| Claude Sonnet 5.5 | `claude-sonnet-5.5` |
+| Claude Haiku 4.5 | `claude-haiku-4.5` |
+| GPT-6 Sol | `gpt-6-sol` |
+| GPT-5.4 Mini | `gpt-5.4-mini` |
+| Gemini 3.1 Pro Preview | `gemini-3.1-pro-preview` |
 
 ## Open models
 

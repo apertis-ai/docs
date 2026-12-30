@@ -54,9 +54,9 @@ Enter any model ID from the [Model List](https://apertis.ai/models). For example
 
 | Model | Model ID |
 |-------|----------|
-| Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| GPT-5.5 | `gpt-5.5` |
-| Gemini 3.5 Flash | `gemini-3.5-flash` |
+| Claude Sonnet 5.5 | `claude-sonnet-5.5` |
+| GPT-6 Sol | `gpt-6-sol` |
+| Gemini 3.1 Pro Preview | `gemini-3.1-pro-preview` |
 
 ## Option 2: A terminal coding agent
 
@@ -83,7 +83,7 @@ curl -s https://api.apertis.ai/v1/models \
 curl -s https://api.apertis.ai/v1/responses \
   -H "Authorization: Bearer $APERTIS_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model": "claude-sonnet-4-6", "input": "Reply with the word ok"}'
+  -d '{"model": "claude-sonnet-5.5", "input": "Reply with the word ok"}'
 ```
 
 The second command returns JSON with `"status": "completed"` and the reply `ok`. Next, send a prompt from the extension's chat panel in Antigravity, and the extension shows the model's reply.

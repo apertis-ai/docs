@@ -161,7 +161,7 @@ For more Claude models, see the [Claude Models page](https://apertis.ai/models).
 **Other Models:**
 
 ```bash
-ccs --model gpt-5.4
+ccs --model gpt-6-sol
 ccs --model gemini-3.1-pro-preview
 # and more...
 ```

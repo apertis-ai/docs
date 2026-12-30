@@ -76,11 +76,11 @@ for await (const model of client.models.list()) {
   "object": "list",
   "data": [
     {
-      "id": "gpt-5.5",
+      "id": "gpt-6-sol",
       "object": "model",
       "created": 1626777600,
       "owned_by": "OpenAI",
-      "root": "gpt-5.5",
+      "root": "gpt-6-sol",
       "parent": null
     }
   ]
@@ -191,7 +191,7 @@ Returns details for a single model.
 <p class="code-tabs__label" data-pagefind-ignore>cURL</p>
 
 ```bash
-curl https://api.apertis.ai/v1/models/gemini-3-flash-preview \
+curl https://api.apertis.ai/v1/models/gemini-3.1-pro-preview \
     -H "Authorization: Bearer <APERTIS_API_KEY>"
 ```
 
@@ -207,7 +207,7 @@ client = OpenAI(
     base_url="https://api.apertis.ai/v1"
 )
 
-model = client.models.retrieve("gemini-3-flash-preview")
+model = client.models.retrieve("gemini-3.1-pro-preview")
 print(model.id, model.owned_by)
 ```
 
@@ -223,7 +223,7 @@ const client = new OpenAI({
   baseURL: 'https://api.apertis.ai/v1'
 });
 
-const model = await client.models.retrieve('gemini-3-flash-preview');
+const model = await client.models.retrieve('gemini-3.1-pro-preview');
 console.log(model.id, model.owned_by);
 ```
 
