@@ -81,11 +81,11 @@ Press `Ctrl+P` and select "Switch Model" to choose your preferred model.
 
 | Model | Name |
 |-------|------|
-| Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Haiku 4.5 | `claude-haiku-4-5` |
-| GPT-5.5 | `gpt-5.5` |
-| GPT-5.4 mini | `gpt-5.4-mini` |
-| Gemini 3.5 Flash | `gemini-3.5-flash` |
+| {{name:claude-sonnet}} | `{{model:claude-sonnet}}` |
+| {{name:claude-haiku}} | `{{model:claude-haiku}}` |
+| {{name:gpt}} | `{{model:gpt}}` |
+| {{name:gpt-mini}} | `{{model:gpt-mini}}` |
+| {{name:gemini-pro}} | `{{model:gemini-pro}}` |
 
 ## Keyboard Shortcuts
 

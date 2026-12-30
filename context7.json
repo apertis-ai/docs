@@ -1,4 +1,5 @@
 {
   "url": "https://context7.com/apertis-ai/docs",
-  "public_key": "pk_0yA1fS0NYzEPtQ7ujkhmq"
+  "public_key": "pk_0yA1fS0NYzEPtQ7ujkhmq",
+  "folders": ["site-nimbus/src/content/public"]
 }

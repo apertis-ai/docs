@@ -35,7 +35,7 @@ const client = new OpenAI({
 });
 
 const completion = await client.chat.completions.create({
-  model: "gpt-5.5",
+  model: "gpt-6-sol",
   messages: [{ role: "user", content: "Hello! What can you do?" }],
 });
 

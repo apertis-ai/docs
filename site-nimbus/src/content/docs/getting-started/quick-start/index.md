@@ -169,9 +169,9 @@ response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain quantum computing"}]
 )
 
-# OpenAI GPT-5.4
+# OpenAI GPT-6 Sol
 response = client.chat.completions.create(
-    model="gpt-5.4",
+    model="gpt-6-sol",
     messages=[{"role": "user", "content": "Explain quantum computing"}]
 )
 
@@ -187,9 +187,9 @@ response = client.chat.completions.create(
 | Model | Best For |
 |-------|----------|
 | `claude-sonnet-5.5` | Long context, analysis |
-| `gpt-5.4` | General purpose, balanced |
+| `gpt-6-sol` | General purpose, balanced |
 | `gpt-5.4-mini` | Fast, cost-effective |
-| `claude-opus-4-8` | Complex reasoning |
+| `claude-opus-5.5` | Complex reasoning |
 | `gemini-3.1-pro-preview` | Multimodal, long context |
 
 [View all models →](/installation/models)

@@ -4,7 +4,13 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { themes as prismThemes } from "prism-react-renderer";
+import { fillModelExamples, readModelExamples } from "./site-nimbus/converter/model-examples.mjs";
+
+const siteDir = fileURLToPath(new URL(".", import.meta.url));
+const modelExamples = readModelExamples(siteDir);
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -25,6 +31,13 @@ const config = {
 
   onBrokenLinks: "warn",
   onBrokenMarkdownLinks: "warn",
+
+  markdown: {
+    preprocessor: ({ filePath, fileContent }) => {
+      const file = path.relative(siteDir, filePath).split(path.sep).join("/");
+      return /^docs(-api)?\//.test(file) ? fillModelExamples(fileContent, modelExamples, file) : fileContent;
+    },
+  },
 
   stylesheets: [
     {

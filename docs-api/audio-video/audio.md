@@ -172,7 +172,7 @@ Provide context for uncommon words:
 transcript = client.audio.transcriptions.create(
     model="whisper-1",
     file=audio_file,
-    prompt="Apertis, API, OpenAI, GPT-4o"  # Spelling hints
+    prompt="Apertis, API, OpenAI, {{name:gpt}}"  # Spelling hints
 )
 ```
 
@@ -211,7 +211,7 @@ transcript = client.audio.transcriptions.create(
 )
 
 translation = client.chat.completions.create(
-    model="gpt-5.4-mini",
+    model="{{model:gpt-mini}}",
     messages=[{"role": "user", "content": f"Translate into English:\n\n{transcript.text}"}]
 )
 

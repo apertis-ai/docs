@@ -47,7 +47,7 @@ client = OpenAI(
 def chat(request):
     q = request.GET.get("q", "Hello! What can you do?")
     completion = client.chat.completions.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         messages=[{"role": "user", "content": q}],
     )
     return JsonResponse({"text": completion.choices[0].message.content})

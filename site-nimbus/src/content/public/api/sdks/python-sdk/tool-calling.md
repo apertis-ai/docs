@@ -54,7 +54,7 @@ def main():
     ]
 
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {"role": "user", "content": "What's the weather like in Tokyo?"}
         ],
@@ -138,7 +138,7 @@ def main():
 
     # First API call
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=messages,
         tools=tools,
         tool_choice="auto"
@@ -168,7 +168,7 @@ def main():
 
         # Second API call with function results
         final_response = client.chat.completions.create(
-            model="gpt-5.5",
+            model="gpt-6-sol",
             messages=messages,
             tools=tools
         )
@@ -208,7 +208,7 @@ def main():
     ]
 
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {"role": "user", "content": "John works at Google in San Francisco with Mary."}
         ],
@@ -255,7 +255,7 @@ def main():
     ]
 
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {"role": "user", "content": "Get the stock prices for AAPL, GOOGL, and MSFT"}
         ],
@@ -281,10 +281,10 @@ Tool calling is supported by:
 
 | Provider | Models |
 |----------|--------|
-| OpenAI | `gpt-5.5`, `gpt-5.4-mini`, `gpt-5.4-nano` |
-| Anthropic | `claude-sonnet-4-6`, `claude-opus-5.5`, `claude-haiku-4.5` |
-| Google | `gemini-3.1-pro-preview`, `gemini-3-flash-preview` |
-| DeepSeek | `deepseek-v3.2` |
+| OpenAI | `gpt-6-sol`, `gpt-5.4-mini` |
+| Anthropic | `claude-sonnet-5.5`, `claude-opus-5.5`, `claude-haiku-4.5` |
+| Google | `gemini-3.1-pro-preview`, `gemini-3.8-flash` |
+| DeepSeek | `deepseek-v4-pro` |
 
 [View all models →](/api/utilities/models)
 

@@ -45,7 +45,7 @@ def main():
     client = Apertis()
 
     stream = client.chat.completions.create(
-        model="claude-sonnet-4-6",
+        model="claude-sonnet-5.5",
         messages=[
             {"role": "user", "content": "Explain machine learning in 3 sentences."}
         ],
@@ -79,7 +79,7 @@ def main():
     client = Apertis()
 
     with client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {"role": "user", "content": "List 5 programming languages and their use cases."}
         ],
@@ -164,7 +164,7 @@ def main():
     client = Apertis()
 
     stream = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {"role": "user", "content": "Explain quantum entanglement."}
         ],
@@ -191,11 +191,11 @@ All chat models support streaming:
 
 | Provider | Models |
 |----------|--------|
-| OpenAI | `gpt-5.5`, `gpt-5.4-mini`, `gpt-5.4-nano` |
-| Anthropic | `claude-sonnet-4-6`, `claude-opus-5.5`, `claude-haiku-4.5` |
-| Google | `gemini-3.1-pro-preview`, `gemini-3-flash-preview` |
-| DeepSeek | `deepseek-v3.2` |
-| xAI | `grok-4.7`, `grok-4.3` |
+| OpenAI | `gpt-6-sol`, `gpt-5.4-mini` |
+| Anthropic | `claude-sonnet-5.5`, `claude-opus-5.5`, `claude-haiku-4.5` |
+| Google | `gemini-3.1-pro-preview`, `gemini-3.8-flash` |
+| DeepSeek | `deepseek-v4-pro` |
+| xAI | `grok-4.7` |
 
 [View all models →](/api/utilities/models)
 

@@ -19,7 +19,7 @@ curl https://api.apertis.ai/v1/chat/completions \
   -H "Authorization: Bearer $APERTIS_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5.4-mini:web",
+    "model": "{{model:gpt-mini}}:web",
     "messages": [
       {"role": "user", "content": "What is the stock price of Apple today?"}
     ],
@@ -33,9 +33,9 @@ All non-free models support the `:web` suffix:
 
 | Provider | Example Models |
 |----------|----------------|
-| OpenAI | `gpt-5.5:web`, `gpt-5.4-mini:web` |
-| Anthropic | `claude-sonnet-4-6:web`, `claude-opus-5.5:web` |
-| Google | `gemini-3.1-pro-preview:web`, `gemini-3-flash-preview:web` |
+| OpenAI | `{{model:gpt}}:web`, `{{model:gpt-mini}}:web` |
+| Anthropic | `{{model:claude-sonnet}}:web`, `{{model:claude-opus}}:web` |
+| Google | `{{model:gemini-pro}}:web`, `{{model:gemini-flash}}:web` |
 | Others | Any available non-free model can use `:web` |
 
 ## Request Parameters
@@ -51,7 +51,7 @@ In addition to standard Chat Completions parameters, you can use these web searc
 
 ```json
 {
-  "model": "gpt-5.4-mini:web",
+  "model": "{{model:gpt-mini}}:web",
   "messages": [
     {"role": "user", "content": "What is the stock price of Apple today?"}
   ],
@@ -67,7 +67,7 @@ The response includes a `web_sources` array listing all referenced sources:
 
 ```json
 {
-  "model": "gpt-5.4-mini",
+  "model": "{{model:gpt-mini}}",
   "system_fingerprint": "fp_f97eff32c5",
   "choices": [
     {
@@ -123,7 +123,7 @@ When using streaming mode with `"stream": true`, a search indicator appears firs
 
 ```json
 {
-  "model": "gpt-5.4-mini:web",
+  "model": "{{model:gpt-mini}}:web",
   "messages": [
     {"role": "user", "content": "What is the weather in Tokyo today?"}
   ],
@@ -137,15 +137,15 @@ When using streaming mode with `"stream": true`, a search indicator appears firs
 ```
 data: {"id":"web-search","object":"chat.completion.chunk","created":1768287477,"model":"","choices":[{"index":0,"delta":{"role":"assistant","content":"🔍 Web searching...\n\n"}}]}
 
-data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1768287475,"model":"gpt-5.4-mini","choices":[{"index":0,"delta":{"role":"assistant","content":""}}]}
+data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1768287475,"model":"{{model:gpt-mini}}","choices":[{"index":0,"delta":{"role":"assistant","content":""}}]}
 
-data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1768287475,"model":"gpt-5.4-mini","choices":[{"index":0,"delta":{"content":"The"}}]}
+data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1768287475,"model":"{{model:gpt-mini}}","choices":[{"index":0,"delta":{"content":"The"}}]}
 
-data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1768287475,"model":"gpt-5.4-mini","choices":[{"index":0,"delta":{"content":" weather"}}]}
+data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1768287475,"model":"{{model:gpt-mini}}","choices":[{"index":0,"delta":{"content":" weather"}}]}
 
-data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1768287475,"model":"gpt-5.4-mini","choices":[{"index":0,"delta":{"content":" in"}}]}
+data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1768287475,"model":"{{model:gpt-mini}}","choices":[{"index":0,"delta":{"content":" in"}}]}
 
-data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1768287475,"model":"gpt-5.4-mini","choices":[{"index":0,"delta":{"content":" Tokyo"}}]}
+data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1768287475,"model":"{{model:gpt-mini}}","choices":[{"index":0,"delta":{"content":" Tokyo"}}]}
 
 ...
 
@@ -182,7 +182,7 @@ curl https://api.apertis.ai/v1/chat/completions \
   -H "Authorization: Bearer $APERTIS_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5.4-mini:web",
+    "model": "{{model:gpt-mini}}:web",
     "messages": [
       {"role": "user", "content": "What is the latest news about AI?"}
     ],
@@ -196,7 +196,7 @@ Query the latest technical documentation or API updates:
 
 ```json
 {
-  "model": "claude-sonnet-4-6:web",
+  "model": "{{model:claude-sonnet}}:web",
   "messages": [
     {"role": "user", "content": "How do I use Server Actions in Next.js 15?"}
   ],
@@ -211,7 +211,7 @@ Search for the latest research papers or academic information:
 
 ```json
 {
-  "model": "gemini-3.1-pro-preview:web",
+  "model": "{{model:gemini-pro}}:web",
   "messages": [
     {"role": "user", "content": "What are the important findings in 2024 research on large language models?"}
   ]

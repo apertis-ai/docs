@@ -34,15 +34,15 @@ Copy the JSON configuration below and paste it into the `config.json` file. Repl
 {
   "models": [
     {
-      "model": "claude-sonnet-4-6",
+      "model": "claude-sonnet-5.5",
       "apiBase": "https://api.apertis.ai/v1",
-      "title": "Claude Sonnet 4.6",
+      "title": "Claude Sonnet 5.5",
       "apiKey": "sk-xxxxxxxxxxxxxxxxxxxxx",
       "provider": "openai",
       "description": "Explain in details"
     },
     {
-      "model": "claude-haiku-4-5",
+      "model": "claude-haiku-4.5",
       "apiBase": "https://api.apertis.ai/v1",
       "title": "Claude Haiku 4.5",
       "apiKey": "sk-xxxxxxxxxxxxxxxxxxxxx",
@@ -50,17 +50,17 @@ Copy the JSON configuration below and paste it into the `config.json` file. Repl
       "description": "Explain in details"
     },
     {
-      "model": "claude-opus-4-8",
+      "model": "claude-opus-5.5",
       "apiBase": "https://api.apertis.ai/v1",
-      "title": "Claude Opus 4.8",
+      "title": "Claude Opus 5.5",
       "apiKey": "sk-xxxxxxxxxxxxxxxxxxxxx",
       "provider": "openai",
       "description": "Explain in details"
     },
     {
-      "model": "gpt-5.5",
+      "model": "gpt-6-sol",
       "apiBase": "https://api.apertis.ai/v1",
-      "title": "GPT-5.5",
+      "title": "GPT-6 Sol",
       "apiKey": "sk-xxxxxxxxxxxxxxxxxxxxx",
       "provider": "openai",
       "description": "Explain in details"
@@ -74,14 +74,6 @@ Copy the JSON configuration below and paste it into the `config.json` file. Repl
       "description": "Explain in details"
     },
     {
-      "model": "gpt-5.4-nano",
-      "apiBase": "https://api.apertis.ai/v1",
-      "title": "GPT-5.4 Nano",
-      "apiKey": "sk-xxxxxxxxxxxxxxxxxxxxx",
-      "provider": "openai",
-      "description": "Explain in details"
-    },
-    {
       "model": "gemini-3.1-pro-preview",
       "apiBase": "https://api.apertis.ai/v1",
       "title": "gemini-3.1-pro-preview",
@@ -89,14 +81,6 @@ Copy the JSON configuration below and paste it into the `config.json` file. Repl
       "provider": "openai",
       "description": "Explain in details"
     },
-    {
-      "model": "gemini-3.5-flash",
-      "apiBase": "https://api.apertis.ai/v1",
-      "title": "gemini-3.5-flash",
-      "apiKey": "sk-xxxxxxxxxxxxxxxxxxxxx",
-      "provider": "openai",
-      "description": "Explain in details"
-    }
   ],
   "customCommands": [
     {
@@ -110,9 +94,9 @@ Copy the JSON configuration below and paste it into the `config.json` file. Repl
     "provider": "free-trial"
   },
   "tabAutocompleteModel": {
-    "model": "gpt-5.5",
+    "model": "gpt-6-sol",
     "apiBase": "https://api.apertis.ai/v1",
-    "title": "GPT-5.5",
+    "title": "GPT-6 Sol",
     "apiKey": "sk-xxxxxxxxxxxxxxxxxxxxx",
     "provider": "openai"
   },

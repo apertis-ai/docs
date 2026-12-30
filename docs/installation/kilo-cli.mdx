@@ -23,8 +23,8 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
 ```json
 {
   "$schema": "https://kilo.ai/config.json",
-  "model": "apertis/claude-sonnet-5.5",
-  "small_model": "apertis/claude-haiku-4.5",
+  "model": "apertis/{{model:claude-sonnet}}",
+  "small_model": "apertis/{{model:claude-haiku}}",
   "theme": "catppuccin",
   "autoupdate": true,
   "share": "manual",
@@ -37,28 +37,28 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
         "baseURL": "https://api.apertis.ai/v1"
       },
       "models": {
-        "claude-opus-5.5": {
-          "id": "claude-opus-5.5",
-          "name": "Claude Opus 5.5 (via Apertis)"
+        "{{model:claude-opus}}": {
+          "id": "{{model:claude-opus}}",
+          "name": "{{name:claude-opus}} (via Apertis)"
         },
-        "claude-sonnet-5.5": {
-          "id": "claude-sonnet-5.5",
-          "name": "Claude Sonnet 5.5 (via Apertis)"
+        "{{model:claude-sonnet}}": {
+          "id": "{{model:claude-sonnet}}",
+          "name": "{{name:claude-sonnet}} (via Apertis)"
         },
-        "claude-haiku-4.5": {
-          "id": "claude-haiku-4.5",
-          "name": "Claude Haiku 4.5 (via Apertis)"
+        "{{model:claude-haiku}}": {
+          "id": "{{model:claude-haiku}}",
+          "name": "{{name:claude-haiku}} (via Apertis)"
         },
-        "gemini-3.1-pro-preview": {
-          "id": "gemini-3.1-pro-preview",
-          "name": "Gemini 3.1 Pro Preview (via Apertis)"
+        "{{model:gemini-pro}}": {
+          "id": "{{model:gemini-pro}}",
+          "name": "{{name:gemini-pro}} (via Apertis)"
         }
       }
     }
   },
   "agent": {
     "build": {
-      "model": "apertis/claude-sonnet-5.5",
+      "model": "apertis/{{model:claude-sonnet}}",
       "maxSteps": 50,
       "permission": {
         "edit": "allow",
@@ -73,7 +73,7 @@ Create or edit the configuration file at `~/.config/kilo/opencode.json`:
       }
     },
     "plan": {
-      "model": "apertis/claude-opus-5.5",
+      "model": "apertis/{{model:claude-opus}}",
       "permission": {
         "edit": "deny",
         "bash": "ask"
@@ -124,10 +124,10 @@ Replace `your_apertis_api_key` with your actual API key from [Apertis Dashboard]
 
 | Model ID | Description |
 |----------|-------------|
-| `claude-opus-5.5` | Claude Opus 5.5 — for the hardest tasks |
-| `claude-sonnet-5.5` | Claude Sonnet 5.5 — balanced speed and capability |
-| `claude-haiku-4.5` | Claude Haiku 4.5 — fastest |
-| `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview |
+| `{{model:claude-opus}}` | {{name:claude-opus}} — for the hardest tasks |
+| `{{model:claude-sonnet}}` | {{name:claude-sonnet}} — balanced speed and capability |
+| `{{model:claude-haiku}}` | {{name:claude-haiku}} — fastest |
+| `{{model:gemini-pro}}` | {{name:gemini-pro}} |
 
 For the full list of available models, check the [Model List](https://apertis.ai/models).
 
@@ -137,8 +137,8 @@ Kilo CLI supports multiple agent modes with different model and permission confi
 
 | Agent | Purpose | Recommended Model |
 |-------|---------|-------------------|
-| `build` | Implementation, coding, file editing | `apertis/claude-sonnet-5.5` |
-| `plan` | Architecture planning, read-only analysis | `apertis/claude-opus-5.5` |
+| `build` | Implementation, coding, file editing | `apertis/{{model:claude-sonnet}}` |
+| `plan` | Architecture planning, read-only analysis | `apertis/{{model:claude-opus}}` |
 
 ### MCP Server Examples
 

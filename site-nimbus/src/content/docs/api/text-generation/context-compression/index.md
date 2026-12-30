@@ -80,7 +80,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5.5",
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "Hello!"}
@@ -129,7 +129,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     input=[
         {"role": "user", "content": "Explain distributed systems"},
         {"role": "assistant", "content": "Distributed systems are..."},
@@ -155,7 +155,7 @@ curl https://api.apertis.ai/v1/responses \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5.5",
+    "model": "gpt-6-sol",
     "input": [
       {"role": "user", "content": "Hello!"}
     ],
@@ -220,7 +220,7 @@ curl https://api.apertis.ai/v1/responses \
   -H "X-Context-Compression: aggressive" \
   -H "X-Compression-Model: gpt-5.4-mini" \
   -d '{
-    "model": "gpt-5.5",
+    "model": "gpt-6-sol",
     "input": [{"role": "user", "content": "Hello!"}]
   }'
 ```
@@ -268,7 +268,7 @@ When `model` is set to `"auto"` (default), Apertis automatically selects a cost-
 
 The auto-selection avoids using the same model for both compression and the target request (e.g., if you call `claude-haiku-4.5`, compression falls back to `gpt-4.1-mini` instead).
 
-You can also specify any available model explicitly (e.g., `"gpt-5.4-mini"`, `"claude-haiku-4.5"`, `"gemini-3-flash-preview"`). You can browse available models on the dashboard's Model Detail page or select from the dropdown in the API Key Compression tab.
+You can also specify any available model explicitly (e.g., `"gpt-5.4-mini"`, `"claude-haiku-4.5"`, `"gemini-3.8-flash"`). You can browse available models on the dashboard's Model Detail page or select from the dropdown in the API Key Compression tab.
 
 ## Response Headers
 
@@ -319,7 +319,7 @@ Compression has its own cost (the summarization call), so Apertis performs an au
 
 Context compression is most effective for:
 - **Long-running conversations** (20+ turns)
-- **Expensive target models** (e.g., GPT-4, Claude Opus) where token savings are significant
+- **Expensive target models** (e.g., GPT-6 Sol, Claude Opus 5.5) where token savings are significant
 - **Chatbot applications** where conversations accumulate over time
 
 It is less effective for:

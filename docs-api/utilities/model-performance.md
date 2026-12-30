@@ -22,7 +22,7 @@ over the last 1, 24 or 168 hours. The endpoint is public: it takes no API key.
 ## Example
 
 ```bash tab="cURL"
-curl "https://api.apertis.ai/api/v2/model-performance?window=24h&ids=gpt-5.5,unknown-model"
+curl "https://api.apertis.ai/api/v2/model-performance?window=24h&ids={{model:gpt}},unknown-model"
 ```
 
 ```python tab="Python"
@@ -30,7 +30,7 @@ import requests
 
 response = requests.get(
     "https://api.apertis.ai/api/v2/model-performance",
-    params={"window": "24h", "ids": "gpt-5.5,unknown-model"},
+    params={"window": "24h", "ids": "{{model:gpt}},unknown-model"},
 )
 for item in response.json()["models"]:
     print(item["model_id"], item["latency"]["p50_seconds"], item["ttft"]["p50_seconds"])
@@ -48,7 +48,7 @@ for item in response.json()["models"]:
   "generated_at": "2026-11-25T04:02:11Z",
   "models": [
     {
-      "model_id": "gpt-5.5",
+      "model_id": "{{model:gpt}}",
       "service_state": "accepting_requests",
       "latency": {"p50_seconds": 1.84, "p95_seconds": 6.12, "data_state": "observed"},
       "ttft": {"p50_seconds": 0.62, "p95_seconds": null, "data_state": "observed"},

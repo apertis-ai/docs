@@ -23,7 +23,7 @@ def main():
     client = Apertis()
 
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {
                 "role": "user",
@@ -70,7 +70,7 @@ def main():
     media_type = media_types.get(suffix, "jpeg")
 
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {
                 "role": "user",
@@ -102,7 +102,7 @@ def main():
     client = Apertis()
 
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {
                 "role": "user",
@@ -137,7 +137,7 @@ def main():
 
     # High detail for complex images
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {
                 "role": "user",
@@ -206,7 +206,7 @@ def main():
     client = Apertis()
 
     stream = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {
                 "role": "user",
@@ -240,9 +240,9 @@ Vision capabilities are available on:
 
 | Provider | Models |
 |----------|--------|
-| OpenAI | `gpt-5.5`, `gpt-5.4-mini`, `gpt-5.4-nano` |
-| Anthropic | `claude-sonnet-4-6`, `claude-opus-5.5`, `claude-haiku-4.5` |
-| Google | `gemini-3.1-pro-preview`, `gemini-3-flash-preview` |
+| OpenAI | `gpt-6-sol`, `gpt-5.4-mini` |
+| Anthropic | `claude-sonnet-5.5`, `claude-opus-5.5`, `claude-haiku-4.5` |
+| Google | `gemini-3.1-pro-preview`, `gemini-3.8-flash` |
 
 [View all models →](/api/utilities/models)
 

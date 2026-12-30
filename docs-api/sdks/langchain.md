@@ -21,7 +21,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 CONFIG = {
     "api_key": "APERTIS_API_KEY",
     "base_url": "https://api.apertis.ai/v1",
-    "model": "gpt-5.4-mini",
+    "model": "{{model:gpt}}",
     "temperature": 0.7,
     "request_timeout": 30,
 }
@@ -67,7 +67,7 @@ if __name__ == "__main__":
     ask_stream("Explain AI")
     
     # Switch Model
-    fast_response = ask("1+1=?", model="gpt-5.4-mini")
+    fast_response = ask("1+1=?", model="{{model:gpt-mini}}")
     print(f"\nResponse: {fast_response}")
 
 ```
@@ -80,12 +80,12 @@ Enable [context compression](/api/text-generation/context-compression) via extra
 from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(
-    model="gpt-5.5",
+    model="{{model:gpt}}",
     api_key="APERTIS_API_KEY",
     base_url="https://api.apertis.ai/v1",
     default_headers={
         "X-Context-Compression": "on",
-        "X-Compression-Model": "gpt-5.4-mini",
+        "X-Compression-Model": "{{model:gpt-mini}}",
     },
 )
 

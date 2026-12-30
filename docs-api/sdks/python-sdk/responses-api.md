@@ -21,7 +21,7 @@ def main():
     client = Apertis()
 
     response = client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         input="Explain the concept of machine learning."
     )
 
@@ -45,7 +45,7 @@ def main():
     client = OpenAI(api_key=os.environ["APERTIS_API_KEY"], base_url="https://api.apertis.ai/v1")
 
     response = client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         input=[
             {"type": "message", "role": "user", "content": "What is Python?"},
             {"type": "message", "role": "assistant", "content": "Python is a high-level programming language known for its simplicity and readability."},
@@ -69,7 +69,7 @@ def main():
     client = OpenAI(api_key=os.environ["APERTIS_API_KEY"], base_url="https://api.apertis.ai/v1")
 
     response = client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         instructions="You are a helpful coding tutor. Explain concepts clearly with examples.",
         input="How do I handle exceptions in Python?"
     )
@@ -90,7 +90,7 @@ def main():
     client = OpenAI(api_key=os.environ["APERTIS_API_KEY"], base_url="https://api.apertis.ai/v1")
 
     response = client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         input="What are the latest news about AI regulations?",
         tools=[{"type": "web_search"}]
     )
@@ -116,7 +116,7 @@ def main():
     client = OpenAI(api_key=os.environ["APERTIS_API_KEY"], base_url="https://api.apertis.ai/v1")
 
     response = client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         input="Calculate the compound interest on $10,000 at 5% annual rate for 10 years, compounded monthly. Show the calculation.",
         tools=[{"type": "code_interpreter"}]
     )
@@ -140,23 +140,21 @@ def main():
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_weather",
-                "description": "Get current weather for a location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {"type": "string", "description": "City name"},
-                        "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
-                    },
-                    "required": ["location"]
-                }
+            "name": "get_weather",
+            "description": "Get current weather for a location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {"type": "string", "description": "City name"},
+                    "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+                },
+                "required": ["location"]
             }
         }
     ]
 
     response = client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         input="What's the weather in London?",
         tools=tools
     )
@@ -183,7 +181,7 @@ def main():
     client = Apertis()
 
     stream = client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         input="Write a short story about a robot learning to paint.",
         stream=True
     )
@@ -209,7 +207,7 @@ def main():
     client = Apertis()
 
     response = client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         input=[
             {
                 "type": "message",
@@ -241,7 +239,7 @@ def main():
     client = OpenAI(api_key=os.environ["APERTIS_API_KEY"], base_url="https://api.apertis.ai/v1")
 
     response = client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         input="Solve: If 3x + 7 = 22, what is x? Show your reasoning.",
         reasoning={"effort": "high"}
     )
@@ -269,7 +267,7 @@ def main():
     client = OpenAI(api_key=os.environ["APERTIS_API_KEY"], base_url="https://api.apertis.ai/v1")
 
     response = client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         input="Hello, world!"
     )
 
@@ -295,7 +293,7 @@ async def main():
     client = AsyncOpenAI(api_key=os.environ["APERTIS_API_KEY"], base_url="https://api.apertis.ai/v1")
 
     response = await client.responses.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         input="What is quantum computing?"
     )
 
@@ -317,7 +315,7 @@ def main():
     client = OpenAI(api_key=os.environ["APERTIS_API_KEY"], base_url="https://api.apertis.ai/v1")
 
     response = client.responses.create(
-        model="gpt-5.4-mini",
+        model="{{model:gpt-mini}}",
         input=[
             {"role": "user", "content": "Explain distributed systems"},
             {"role": "assistant", "content": "Distributed systems are..."},
@@ -328,7 +326,7 @@ def main():
             "compression": {
                 "enabled": True,
                 "strategy": "on",        # "on", "conservative", "aggressive"
-                "model": "gpt-5.4-mini"  # or "auto" for automatic selection
+                "model": "{{model:gpt-mini}}"  # or "auto" for automatic selection
             }
         }
     )
@@ -345,7 +343,7 @@ The Responses API supports:
 
 | Provider | Models |
 |----------|--------|
-| OpenAI | `gpt-5.5`, `gpt-5.4-mini` |
+| OpenAI | `{{model:gpt}}`, `{{model:gpt-mini}}` |
 | Others | Models with Responses API compatibility |
 
 [View all models →](/api/utilities/models)

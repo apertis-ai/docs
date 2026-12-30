@@ -122,9 +122,9 @@ curl https://api.apertis.ai/v1/chat/completions \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -d '{
-        "model": "gemini-3-flash-preview",
+        "model": "gemini-3.1-pro-preview",
         "messages": [{"role": "user", "content": "Hello!"}],
-        "compression": {"enabled": true, "model": "gemini-3-flash-preview"}
+        "compression": {"enabled": true, "model": "gpt-5.4-mini"}
     }'
 ```
 
@@ -141,9 +141,9 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gemini-3-flash-preview",
+    model="gemini-3.1-pro-preview",
     messages=[{"role": "user", "content": "Hello!"}],
-    extra_body={"compression": {"enabled": True, "model": "gemini-3-flash-preview"}}
+    extra_body={"compression": {"enabled": True, "model": "gpt-5.4-mini"}}
 )
 ```
 
@@ -160,9 +160,9 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'gemini-3-flash-preview',
+  model: 'gemini-3.1-pro-preview',
   messages: [{ role: 'user', content: 'Hello!' }],
-  compression: { enabled: true, model: 'gemini-3-flash-preview' }
+  compression: { enabled: true, model: 'gpt-5.4-mini' }
 });
 ```
 
@@ -189,7 +189,7 @@ curl https://api.apertis.ai/v1/chat/completions \
     -H "Authorization: Bearer <APERTIS_API_KEY>" \
     -H "X-Timeout: 20000" \
     -d '{
-        "model": "gemini-3-flash-preview",
+        "model": "gemini-3.1-pro-preview",
         "messages": [{"role": "user", "content": "Hello!"}]
     }'
 ```
@@ -207,7 +207,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gemini-3-flash-preview",
+    model="gemini-3.1-pro-preview",
     messages=[{"role": "user", "content": "Hello!"}],
     extra_headers={"X-Timeout": "20000"}  # 20 seconds
 )
@@ -227,7 +227,7 @@ const client = new OpenAI({
 
 const response = await client.chat.completions.create(
   {
-    model: 'gemini-3-flash-preview',
+    model: 'gemini-3.1-pro-preview',
     messages: [{ role: 'user', content: 'Hello!' }]
   },
   { headers: { 'X-Timeout': '20000' } } // 20 seconds
@@ -265,7 +265,7 @@ When the timeout is exceeded, the API returns **HTTP 408** with diagnostic heade
 <aside class="admonition admonition-tip">
 <p class="admonition-title">Streaming &amp; Thinking Models</p>
 
-For streaming requests, the timeout only applies to the initial connection phase. Once the first response chunk arrives, the timer is stopped and the stream can run as long as needed, while it keeps sending data. This ensures thinking models (e.g., `claude-opus-4-6`) are not interrupted mid-generation. A stream that sends no data for several minutes is ended: treat a stream that ends with an error or without its final event as incomplete, and send the request again.
+For streaming requests, the timeout only applies to the initial connection phase. Once the first response chunk arrives, the timer is stopped and the stream can run as long as needed, while it keeps sending data. This ensures thinking models (e.g., `claude-opus-5.5`) are not interrupted mid-generation. A stream that sends no data for several minutes is ended: treat a stream that ends with an error or without its final event as incomplete, and send the request again.
 
 </aside>
 

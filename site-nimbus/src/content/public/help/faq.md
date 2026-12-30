@@ -35,9 +35,9 @@ client = OpenAI(
 
 Apertis provides access to a changing multi-provider catalog that includes:
 
-- **OpenAI**: GPT-5.5, GPT-5.4 Mini, GPT-5.4 Nano
-- **Anthropic**: Claude Opus 4.8, Claude Sonnet 4.6, Claude Fable 5
-- **Google**: Gemini 3.1 Pro, Gemini 3.5 Flash
+- **OpenAI**: GPT-6 Sol, GPT-5.4 Mini
+- **Anthropic**: Claude Opus 5.5, Claude Sonnet 5.5
+- **Google**: Gemini 3.1 Pro Preview, Gemini 3.8 Flash
 - **Open Source**: Llama, Mistral, and more
 
 [View the current model catalog →](https://apertis.ai/models)
@@ -157,7 +157,7 @@ Yes! Enable streaming with `stream=True`:
 
 ```python
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     messages=[{"role": "user", "content": "Hello"}],
     stream=True
 )
@@ -168,21 +168,15 @@ for chunk in response:
 
 ### What's the maximum context length?
 
-It depends on the model:
 
-| Model | Context Length |
-|-------|----------------|
-| GPT-5.5 | 128K tokens |
-| Claude Sonnet 4.6 | 200K tokens |
-| Gemini 3.1 Pro | 1M tokens |
-
+It depends on the model. See the [Model List](https://apertis.ai/models) or the `context_length` field of `GET /api/models`.
 ### Do you support function calling?
 
 Yes, function calling is supported for compatible models:
 
 ```python
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     messages=[{"role": "user", "content": "What's the weather?"}],
     tools=[{
         "type": "function",
@@ -200,7 +194,7 @@ Yes, for models that support it:
 
 ```python
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     messages=[{
         "role": "user",
         "content": [
@@ -229,7 +223,7 @@ Yes:
 from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     openai_api_key="sk-your-key",
     openai_api_base="https://api.apertis.ai/v1"
 )
@@ -255,11 +249,11 @@ Yes, just change the base URL and API key. No other code changes needed.
 
 | Use Case | Recommended Model |
 |----------|-------------------|
-| General chat | GPT-5.5 |
-| Fast & cheap | GPT-5.4 mini |
-| Complex reasoning | Claude Opus 4.8 |
-| Long documents | Claude Sonnet 4.6 |
-| Code generation | GPT-5.5 or Claude Sonnet 4.6 |
+| General chat | GPT-6 Sol |
+| Fast & cheap | GPT-5.4 Mini |
+| Complex reasoning | Claude Opus 5.5 |
+| Long documents | Claude Sonnet 5.5 |
+| Code generation | GPT-6 Sol or Claude Sonnet 5.5 |
 
 ### Are model responses the same as direct providers?
 
@@ -271,10 +265,10 @@ Fallback automatically switches to an alternative model if your primary model fa
 
 ```python
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     messages=[...],
     extra_body={
-        "fallback_models": ["claude-sonnet-4-6", "gemini-3.1-pro-preview"]
+        "fallback_models": ["claude-sonnet-5.5", "gemini-3.1-pro-preview"]
     }
 )
 ```

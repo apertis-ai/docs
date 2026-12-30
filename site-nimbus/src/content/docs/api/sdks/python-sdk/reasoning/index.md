@@ -23,7 +23,7 @@ def main():
     client = Apertis()
 
     response = client.chat.completions.create(
-        model="gpt-5.5",  # OpenAI reasoning model
+        model="gpt-6-sol",  # OpenAI reasoning model
         messages=[
             {"role": "user", "content": "Solve this step by step: A train travels from A to B at 60 km/h and returns at 40 km/h. What is the average speed for the round trip?"}
         ]
@@ -44,13 +44,13 @@ def main():
     client = Apertis()
 
     response = client.chat.completions.create(
-        model="claude-sonnet-4-6",
+        model="claude-sonnet-5.5",
         messages=[
             {"role": "user", "content": "Analyze the pros and cons of microservices vs monolithic architecture for a startup."}
         ],
         thinking={
-            "type": "enabled",
-            "budget_tokens": 10000  # Token budget for thinking
+            "type": "adaptive",
+            "display": "summarized"
         }
     )
 
@@ -120,7 +120,7 @@ Find the optimal transportation plan to minimize total cost.
 """
 
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {"role": "user", "content": problem}
         ]
@@ -183,7 +183,7 @@ def main():
     client = Apertis()
 
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {
                 "role": "user",
@@ -224,7 +224,7 @@ Who has which pet and favorite color?
 """
 
     response = client.chat.completions.create(
-        model="gpt-5.5",
+        model="gpt-6-sol",
         messages=[
             {"role": "user", "content": puzzle}
         ]
@@ -268,7 +268,7 @@ if __name__ == "__main__":
 
 | Model | Description |
 |-------|-------------|
-| `gpt-5.5` | Full reasoning capabilities |
+| `gpt-6-sol` | Full reasoning capabilities |
 | `gpt-5.4-mini` | Faster, more cost-effective |
 
 ### DeepSeek Reasoning Models
@@ -281,8 +281,8 @@ if __name__ == "__main__":
 
 | Model | Description |
 |-------|-------------|
-| `claude-sonnet-4-6` | Extended thinking via `thinking` parameter |
-| `claude-opus-4-6` | Extended thinking via `thinking` parameter |
+| `claude-sonnet-5.5` | Extended thinking via `thinking` parameter |
+| `claude-opus-5.5` | Extended thinking via `thinking` parameter |
 
 [View all models →](/api/utilities/models)
 
@@ -298,15 +298,14 @@ if __name__ == "__main__":
 
 ```python
 thinking={
-    "type": "enabled",
-    "budget_tokens": 10000
+    "type": "adaptive"
 }
 ```
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `type` | `str` | `"enabled"` to enable thinking |
-| `budget_tokens` | `int` | Maximum tokens for thinking process |
+| `type` | `str` | `"adaptive"` to let the model decide how much to think |
+| `budget_tokens` | `int` | Only with `"type": "enabled"`, which some Claude models take instead |
 
 ## Best Practices
 

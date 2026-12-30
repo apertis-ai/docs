@@ -76,7 +76,7 @@ curl https://api.apertis.ai/v1/chat/completions \
   -H "Authorization: Bearer sk-your-api-key" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5.5",
+    "model": "gpt-6-sol",
     "messages": [{"role": "user", "content": "Hello!"}]
   }'
 ```
@@ -88,7 +88,7 @@ curl https://api.apertis.ai/v1/messages \
   -H "x-api-key: sk-your-api-key" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "claude-sonnet-4-6",
+    "model": "claude-sonnet-5.5",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "Hello!"}]
   }'
@@ -112,7 +112,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 
@@ -130,7 +130,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: "gpt-5.5",
+  model: "gpt-6-sol",
   messages: [{ role: "user", content: "Hello!" }],
 });
 
@@ -181,7 +181,7 @@ In API fields such as `remain_quota` and `used_quota`, amounts are in internal u
 
 ### Allowed Models
 
-A key can use every model unless you choose some under **Allowed models**. For example, choose `gpt-5.5` and `claude-sonnet-4-6` to refuse requests for any other model.
+A key can use every model unless you choose some under **Allowed models**. For example, choose `gpt-6-sol` and `claude-sonnet-5.5` to refuse requests for any other model.
 
 ### IP Allowlist
 

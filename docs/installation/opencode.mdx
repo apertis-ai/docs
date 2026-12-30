@@ -46,22 +46,22 @@ Create or edit the configuration file at `~/.config/opencode/opencode.json`:
         "apiKey": "your_apertis_api_key"
       },
       "models": {
-        "claude-opus-5.5": {
-          "name": "Claude Opus 5.5"
+        "{{model:claude-opus}}": {
+          "name": "{{name:claude-opus}}"
         },
-        "claude-sonnet-5.5": {
-          "name": "Claude Sonnet 5.5"
+        "{{model:claude-sonnet}}": {
+          "name": "{{name:claude-sonnet}}"
         },
-        "claude-haiku-4.5": {
-          "name": "Claude Haiku 4.5"
+        "{{model:claude-haiku}}": {
+          "name": "{{name:claude-haiku}}"
         },
-        "gemini-3.1-pro-preview": {
-          "name": "Gemini 3.1 Pro Preview"
+        "{{model:gemini-pro}}": {
+          "name": "{{name:gemini-pro}}"
         }
       }
     }
   },
-  "model": "apertis/claude-opus-5.5"
+  "model": "apertis/{{model:claude-opus}}"
 }
 ```
 
@@ -80,23 +80,23 @@ If you prefer not to use the Apertis SDK, you can use the built-in OpenAI-compat
         "apiKey": "your_apertis_api_key"
       },
       "models": {
-        "claude-opus-5.5": {
-          "name": "Claude Opus 5.5"
+        "{{model:claude-opus}}": {
+          "name": "{{name:claude-opus}}"
         },
-        "claude-sonnet-5.5": {
-          "name": "Claude Sonnet 5.5"
+        "{{model:claude-sonnet}}": {
+          "name": "{{name:claude-sonnet}}"
         }
       }
     }
   },
-  "model": "apertis/claude-opus-5.5"
+  "model": "apertis/{{model:claude-opus}}"
 }
 ```
 
 Replace `your_apertis_api_key` with your actual API key from [Apertis Dashboard](https://apertis.ai/setting?tab=keys).
 
 :::warning Retired model IDs
-Claude model IDs with the `code:` prefix or the `-thinking` suffix no longer work. Use the ID without them, for example `claude-opus-5.5`.
+Claude model IDs with the `code:` prefix or the `-thinking` suffix no longer work. Use the ID without them, for example `{{model:claude-opus}}`.
 :::
 
 ### Configuration Fields
@@ -113,10 +113,10 @@ Claude model IDs with the `code:` prefix or the `-thinking` suffix no longer wor
 
 | Model ID | Description |
 |----------|-------------|
-| `claude-opus-5.5` | Claude Opus 5.5 — for the hardest tasks |
-| `claude-sonnet-5.5` | Claude Sonnet 5.5 — balanced speed and capability |
-| `claude-haiku-4.5` | Claude Haiku 4.5 — fastest |
-| `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview |
+| `{{model:claude-opus}}` | {{name:claude-opus}} — for the hardest tasks |
+| `{{model:claude-sonnet}}` | {{name:claude-sonnet}} — balanced speed and capability |
+| `{{model:claude-haiku}}` | {{name:claude-haiku}} — fastest |
+| `{{model:gemini-pro}}` | {{name:gemini-pro}} |
 
 For the full list of available models, check the [Model List](https://apertis.ai/models).
 

@@ -19,7 +19,7 @@ def main():
     client = Apertis()
 
     stream = client.chat.completions.create(
-        model="gpt-5.4-mini",
+        model="{{model:gpt-mini}}",
         messages=[
             {"role": "user", "content": "Write a short poem about coding."}
         ],
@@ -45,7 +45,7 @@ def main():
     client = Apertis()
 
     stream = client.chat.completions.create(
-        model="claude-sonnet-4-6",
+        model="{{model:claude-sonnet}}",
         messages=[
             {"role": "user", "content": "Explain machine learning in 3 sentences."}
         ],
@@ -79,7 +79,7 @@ def main():
     client = Apertis()
 
     with client.chat.completions.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         messages=[
             {"role": "user", "content": "List 5 programming languages and their use cases."}
         ],
@@ -105,7 +105,7 @@ async def main():
     client = AsyncApertis()
 
     stream = await client.chat.completions.create(
-        model="gpt-5.4-mini",
+        model="{{model:gpt-mini}}",
         messages=[
             {"role": "user", "content": "Write a haiku about Python."}
         ],
@@ -133,7 +133,7 @@ def main():
 
     try:
         stream = client.chat.completions.create(
-            model="gpt-5.4-mini",
+            model="{{model:gpt-mini}}",
             messages=[
                 {"role": "user", "content": "Tell me a joke."}
             ],
@@ -164,7 +164,7 @@ def main():
     client = Apertis()
 
     stream = client.chat.completions.create(
-        model="gpt-5.5",
+        model="{{model:gpt}}",
         messages=[
             {"role": "user", "content": "Explain quantum entanglement."}
         ],
@@ -191,11 +191,11 @@ All chat models support streaming:
 
 | Provider | Models |
 |----------|--------|
-| OpenAI | `gpt-5.5`, `gpt-5.4-mini`, `gpt-5.4-nano` |
-| Anthropic | `claude-sonnet-4-6`, `claude-opus-5.5`, `claude-haiku-4.5` |
-| Google | `gemini-3.1-pro-preview`, `gemini-3-flash-preview` |
-| DeepSeek | `deepseek-v3.2` |
-| xAI | `grok-4.7`, `grok-4.3` |
+| OpenAI | `{{model:gpt}}`, `{{model:gpt-mini}}` |
+| Anthropic | `{{model:claude-sonnet}}`, `{{model:claude-opus}}`, `{{model:claude-haiku}}` |
+| Google | `{{model:gemini-pro}}`, `{{model:gemini-flash}}` |
+| DeepSeek | `{{model:deepseek}}` |
+| xAI | `{{model:grok}}` |
 
 [View all models →](/api/utilities/models)
 

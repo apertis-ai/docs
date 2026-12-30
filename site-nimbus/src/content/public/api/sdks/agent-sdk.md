@@ -36,7 +36,7 @@ const getWeather = tool({
 });
 
 const result = callModel({
-  model: "claude-sonnet-4-6",
+  model: "claude-sonnet-5.5",
   input: "What's the weather in San Francisco? Then say done.",
   tools: [getWeather],
   stopWhen: [stepCountIs(10), maxCost(0.5), hasToolCall("done")], // OR — any one stops the loop
@@ -52,7 +52,7 @@ Tools are validated with their Zod schema at runtime; if the model sends bad arg
 ## Streaming
 
 ```typescript
-const result = callModel({ model: "gpt-5.2", input: "Write a haiku." });
+const result = callModel({ model: "gpt-6-sol", input: "Write a haiku." });
 for await (const delta of result.getTextStream()) process.stdout.write(delta);
 ```
 
@@ -90,13 +90,13 @@ const deleteFile = tool({
   requireApproval: true,
 });
 
-const run = callModel({ model: "claude-sonnet-4-6", input: "clean up /tmp", tools: [deleteFile], state });
+const run = callModel({ model: "claude-sonnet-5.5", input: "clean up /tmp", tools: [deleteFile], state });
 
 if (await run.requiresApproval()) {
   const pending = await run.getPendingToolCalls();
   // ...ask a human to approve `pending`...
   const resumed = callModel({
-    model: "claude-sonnet-4-6", input: "clean up /tmp", tools: [deleteFile], state,
+    model: "claude-sonnet-5.5", input: "clean up /tmp", tools: [deleteFile], state,
     approveToolCalls: [pending[0].id], // or rejectToolCalls
   });
   console.log(await resumed.getText());

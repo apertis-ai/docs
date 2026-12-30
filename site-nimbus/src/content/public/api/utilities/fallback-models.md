@@ -20,7 +20,7 @@ You can specify fallback model configuration directly in each API request:
 
 ```json
 {
-  "model": "gpt-5.5",
+  "model": "gpt-6-sol",
   "messages": [
     {"role": "user", "content": "Hello, how are you?"}
   ],
@@ -36,13 +36,13 @@ You can specify fallback model configuration directly in each API request:
 
 ```json
 {
-  "model": "gpt-5.5",
+  "model": "gpt-6-sol",
   "models": ["gpt-5.4-mini", "claude-haiku-4.5"],
   "messages": [{"role": "user", "content": "Hello, how are you?"}]
 }
 ```
 
-This request is handled as primary model `gpt-5.5` with `fallback_models` set to `["gpt-5.4-mini", "claude-haiku-4.5"]`.
+This request is handled as primary model `gpt-6-sol` with `fallback_models` set to `["gpt-5.4-mini", "claude-haiku-4.5"]`.
 
 | You send | Primary model | Fallback models |
 |----------|---------------|-----------------|
@@ -96,7 +96,7 @@ Choose one model for your account under **Default model** in [Preferences](https
 - **Type**: Array of strings
 - **Description**: List of fallback models in priority order
 - **Limit**: Maximum 5 fallback models
-- **Example**: `["gpt-5.4-mini", "claude-haiku-4.5", "gemini-3-flash-preview"]`
+- **Example**: `["gpt-5.4-mini", "claude-haiku-4.5", "gemini-3.1-pro-preview"]`
 
 ### `fallback_timeout`
 - **Type**: Integer
@@ -147,7 +147,7 @@ client = openai.OpenAI(
 
 # Chat request with fallback models
 response = client.chat.completions.create(
-    model="gpt-5.5",
+    model="gpt-6-sol",
     messages=[
         {"role": "user", "content": "Hello, how are you?"}
     ],
@@ -182,7 +182,7 @@ headers = {
 }
 
 payload = {
-    "model": "gpt-5.5",
+    "model": "gpt-6-sol",
     "messages": [
         {"role": "user", "content": "Write a Python function for me"}
     ],
@@ -218,7 +218,7 @@ curl -X POST "https://api.apertis.ai/v1/chat/completions" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
-    "model": "gpt-5.5",
+    "model": "gpt-6-sol",
     "messages": [
       {"role": "user", "content": "Hello, how are you?"}
     ],
@@ -239,7 +239,7 @@ curl -X POST "https://api.apertis.ai/v1/chat/completions" \
   -H "Content-Type: application/json" \
   -D headers.txt \
   -d '{
-    "model": "gpt-5.5",
+    "model": "gpt-6-sol",
     "messages": [
       {"role": "user", "content": "Test fallback mechanism"}
     ],
@@ -260,7 +260,7 @@ When using the fallback model mechanism, the API response includes the following
 | Header Name | Description | Example Value |
 |-------------|-------------|---------------|
 | `X-Fallback-Used` | Whether fallback model was used | `true` / `false` |
-| `X-Fallback-From` | Original requested model name | `gpt-5.5` |
+| `X-Fallback-From` | Original requested model name | `gpt-6-sol` |
 | `X-Actual-Model` | Actually used model name | `gpt-5.4-mini` |
 | `X-Fallback-Reason` | Reason for triggering fallback | `primary_model_failed` |
 

@@ -27,10 +27,9 @@ https://api.apertis.ai/v1
 
 After configuring the API Key, enable the models you want to use by toggling them on in the Models list. The available models through Apertis include:
 
-- **Sonnet 4.6** — Claude Sonnet 4.6
-- **Opus 4.8** — Claude Opus 4.8
-- **GPT-5.3 Codex** — OpenAI GPT-5.3 Codex
-- **GPT-5.4** — OpenAI GPT-5.4
+- **Claude Sonnet 5.5**
+- **Claude Opus 5.5**
+- **GPT-6 Sol**
 
 ![Models List](/assets/images/cursor_models_list-4b7c63e1113f4651.png)
 
@@ -47,15 +46,15 @@ Once enabled, the models will be available in the chat and composer interfaces.
 
 ### Model ID Conflicts
 
-Some model IDs (e.g., `gpt-5.4`) may conflict with Cursor's built-in model routing, causing requests to bypass Apertis entirely.
+Some model IDs (e.g., `gpt-6-sol`) may conflict with Cursor's built-in model routing, causing requests to bypass Apertis entirely.
 
 **Solution:** Add the `apertis/` prefix to the model ID.
 
 | Original | Cursor IDE Version |
 |----------|-------------------|
-| `gpt-5.4` | `apertis/gpt-5.4` |
+| `gpt-6-sol` | `apertis/gpt-6-sol` |
 | `claude-sonnet-5.5` | `apertis/claude-sonnet-5.5` |
-| `gpt-5.4:web` | `apertis/gpt-5.4:web` |
+| `gpt-6-sol:web` | `apertis/gpt-6-sol:web` |
 
 The `apertis/` prefix is automatically stripped at the API layer — billing, logs, and credits are unaffected.
 
