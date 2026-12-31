@@ -255,8 +255,8 @@
     "readingMinutes": 9
   },
   "default:billing/balance-alerts-and-webhooks": {
-    "updated": "2026-12-29T12:49:30Z",
-    "sourceSha256": "4aef5ff4b217768bffcfe5aa4a9a65ec2d99005e2ec3f0b43ab339eb0c413e18",
+    "updated": "2026-12-31T10:13:55Z",
+    "sourceSha256": "bb9a68c22d66d0b766834aae593c602bca00474aede76e2d03564ee6b4d755b5",
     "readingMinutes": 6
   },
   "default:billing/payment-methods": {
