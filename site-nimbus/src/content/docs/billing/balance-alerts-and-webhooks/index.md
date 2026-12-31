@@ -16,7 +16,7 @@ An alert fires once, when a request moves your credits from above the threshold 
 
 When email notifications are on, the alert email shows your current credits and your threshold. Its **Add credits** button opens the credits page in your dashboard.
 
-To stop alert emails, turn off email notifications in **Preferences** or use the unsubscribe link in the email. Webhooks keep working either way.
+To stop alert emails, turn off email notifications in **Preferences** or use the unsubscribe link in the email. An unsubscribe link works for one year. An older link, or one in an email sent before December 30, 2026, asks you to sign in and change the preference. Webhooks keep working either way.
 
 ## Webhooks
 
