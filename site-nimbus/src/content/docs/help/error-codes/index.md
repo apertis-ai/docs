@@ -436,6 +436,12 @@ When a model rejects a parameter or a value in your request, the 400 response ca
 | `invalid_value` | Replace the value with one the message lists as valid. |
 | `unsupported_parameter` | Remove the parameter the message names, for example `max_tokens`, or use the one the message suggests. |
 | `unknown_parameter` | Remove the field the message names, for example `messages[0].content[0].cache_control`. |
+| `integer_below_min_value`, `integer_above_max_value` | Use a number inside the bound the message gives, for example at least 16 for `max_output_tokens`. |
+| `invalid_json_schema` | Correct the schema where the message points, for example add `"additionalProperties": false` to an object in a strict schema. |
+
+On `/v1/chat/completions`, `/v1/completions` and `/v1/responses`, `param` names the parameter the model refused. It is `null` when the error names none.
+
+On an OpenAI model, a `service_tier` value that OpenAI does not document gets a 400 with the code `invalid_value`. The message lists the valid values.
 
 Only messages of the documented shapes, about parameters in your own request body, are passed through in this form. Any other model error keeps the generic message for its status code.
 
