@@ -175,6 +175,9 @@ test('no page names a model version by hand, except the keep list, and every kee
   const hits: string[] = [];
   for (const file of pages('docs', 'docs-api')) {
     linesOf(file).forEach((line, index) => {
+      keep.forEach((entry, i) => {
+        if (entry.file === file && OUT_OF_SCOPE.test(entry.text) && handWritten(entry.text).length === 0 && line.includes(entry.text)) used.add(i);
+      });
       for (const m of handWritten(line)) {
         const covering = keep.flatMap((entry, i) => {
           if (entry.file !== file) return [];
