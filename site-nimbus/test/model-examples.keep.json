@@ -316,27 +316,32 @@
   },
   {
     "file": "docs-api/text-generation/context-compression.md",
-    "text": "\u2192 `gpt-4.1-mini`",
+    "text": "\u2192 `gpt-6-luna`",
     "reason": "Defaults of the compression program"
   },
   {
     "file": "docs-api/text-generation/context-compression.md",
-    "text": "`gpt-4.1-mini` (a `gpt-4.1-mini` target",
+    "text": "`gpt-6-luna` (a `gpt-6-luna` or `gpt-4o-mini` target",
     "reason": "Defaults of the compression program"
   },
   {
     "file": "docs-api/text-generation/context-compression.md",
-    "text": "falls back to `gpt-4.1-mini`",
+    "text": "falls back to `gpt-6-luna`",
     "reason": "Defaults of the compression program"
   },
   {
     "file": "docs-api/text-generation/context-compression.md",
-    "text": "(e.g., `gpt-4.1-mini`, `claude-haiku-4.5`, or `gemini-3-flash-preview`)",
+    "text": "(e.g., `gpt-6-luna`, `claude-haiku-4.5`, or `gemini-3-flash-preview`)",
     "reason": "Defaults of the compression program"
   },
   {
     "file": "docs-api/vision/images-api.md",
     "text": "falls back to `gpt-image-1`, which is no longer offered",
     "reason": "Names the retired default of the gateway so that a caller sets the model"
+  },
+  {
+    "file": "docs-api/text-generation/context-compression.md",
+    "text": "`deepseek-v4-flash` is used instead",
+    "reason": "Defaults of the compression program"
   }
 ]
