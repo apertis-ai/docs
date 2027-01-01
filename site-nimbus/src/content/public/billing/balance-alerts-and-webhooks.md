@@ -172,9 +172,13 @@ def apertis_webhook():
 - Any other answer, a timeout or a connection error is retried with exponential backoff: 1 minute, 2 minutes, 4 minutes and so on, up to 13 attempts over about 3 days. After that the delivery is marked failed.
 - A `webhook.test` event is sent once and not retried.
 - Each retry sends the same `id` and the same body, with a fresh signature. An event can arrive more than once, so deduplicate on `id`.
-- In **Webhooks → Deliveries** you can see each attempt's status and resend any failed or delivered event. A resend uses the same `id` and body.
+- Each endpoint in the list shows the result of its last delivery. **Deliveries** in the endpoint's menu shows each attempt's status and lets you resend any failed or delivered event. A resend uses the same `id` and body.
 - Deliveries are kept for 30 days.
 
-### Rotate or remove an endpoint
+### Edit, rotate or remove an endpoint
+
+Each endpoint has a menu with these actions, and a switch that turns it on or off.
+
+**Edit** changes the URL or the events an endpoint receives. The signing secret stays the same. For a Slack endpoint, leave the URL empty to keep the current one.
 
 **Rotate secret** replaces the signing secret right away. Deploy the new secret to your receiver at the same time. Disabling an endpoint stops new deliveries to it. Deleting an endpoint also removes its delivery history.
