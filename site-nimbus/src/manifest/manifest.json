@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "b7e0ebce07e905320ae227a28ccb95c06738bca1",
-  "buildId": "b7e0ebce07e905320ae227a28ccb95c06738bca1.d2094c99f849",
+  "sourceSha": "9051adcfa5bc276e59719be951c30ec0c4120072",
+  "buildId": "9051adcfa5bc276e59719be951c30ec0c4120072.d2094c99f849",
   "documents": [
     {
       "id": "page:index",
@@ -951,9 +951,9 @@
       },
       "markdown": {
         "path": "/billing/balance-alerts-and-webhooks.md",
-        "sha256": "1dec3134ceed1e7eb94fcf8222bbc7408ca718d059e71f2c0962af2bd45e0eae"
+        "sha256": "cb264fc7a463a613a0ae3c9ad9b1aa0b5b1f39c9bd688855dd083baa7654cbb3"
       },
-      "contentSha256": "1dec3134ceed1e7eb94fcf8222bbc7408ca718d059e71f2c0962af2bd45e0eae"
+      "contentSha256": "cb264fc7a463a613a0ae3c9ad9b1aa0b5b1f39c9bd688855dd083baa7654cbb3"
     },
     {
       "id": "default:billing/payment-methods",

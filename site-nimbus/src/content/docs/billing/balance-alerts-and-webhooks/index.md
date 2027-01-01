@@ -179,7 +179,7 @@ def apertis_webhook():
 - Each endpoint in the list shows the result of its last delivery. **Deliveries** in the endpoint's menu shows each attempt's status and lets you resend any failed or delivered event. A resend uses the same `id` and body.
 - Deliveries are kept for 30 days.
 
-### Edit, rotate or remove an endpoint
+### Rotate or remove an endpoint
 
 Each endpoint has a menu with these actions, and a switch that turns it on or off.
 
