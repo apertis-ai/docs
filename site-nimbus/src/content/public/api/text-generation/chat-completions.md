@@ -84,6 +84,7 @@ console.log(response.choices[0].message.content);
 | `stream` | boolean | Enable streaming. Default: false |
 | `tools` | array | Tools/functions the model can call. The field order and the numbers in `parameters` reach the model as you send them; an integer above 2^53 keeps every digit. The `arguments` of a tool call in the answer, whole or streamed, reach you with the field order and the digits the model's provider sent |
 | `compression` | object | [Context compression](/api/text-generation/context-compression) configuration |
+| `store` | boolean | With `false`, we do not store the prompt or response content of the request. The model, the time and the usage are still recorded |
 
 ### Context Compression
 

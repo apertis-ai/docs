@@ -140,8 +140,8 @@
     "readingMinutes": 3
   },
   "api:text-generation/chat-completions": {
-    "updated": "2026-12-30T08:22:42Z",
-    "sourceSha256": "9014406a417e9b5a04dc81123355a3265abef29e94d1e54ea7e7e6caf3e97418",
+    "updated": "2027-01-01T04:02:50Z",
+    "sourceSha256": "2b0f65e982ec031a3e25f36717e593ad0c7bbf4091dfa9fe60bc819755be7229",
     "readingMinutes": 3
   },
   "api:text-generation/context-compression": {
@@ -160,8 +160,8 @@
     "readingMinutes": 2
   },
   "api:text-generation/responses": {
-    "updated": "2026-12-30T08:22:42Z",
-    "sourceSha256": "57bf6b89f44c58b73d5643d39068ba5c5bcc3e61dcda12459529330cbf974432",
+    "updated": "2027-01-01T04:02:50Z",
+    "sourceSha256": "0a4db96888cc713849917dae1e3f44aa0d139afc3c36207a03703e07f2a1a79e",
     "readingMinutes": 5
   },
   "api:text-generation/streaming": {

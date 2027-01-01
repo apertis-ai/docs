@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "de5b3bb00b466e54ad7c21020b25625c961c0d35",
-  "buildId": "de5b3bb00b466e54ad7c21020b25625c961c0d35.d2094c99f849",
+  "sourceSha": "c32090c010241d214c9dec7ec52eafafcc88dcab",
+  "buildId": "c32090c010241d214c9dec7ec52eafafcc88dcab.d2094c99f849",
   "documents": [
     {
       "id": "page:index",
@@ -537,9 +537,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/chat-completions.md",
-        "sha256": "d0576f2aa2f2b853daee8ecaf6c7f25cf5b4e35bb20f7ce508e2cfd0e6d90cd5"
+        "sha256": "2851bcabed55e61a5dac3290e4592242b12cd7a032cdc67f19da9cfbb1e2ffcc"
       },
-      "contentSha256": "d0576f2aa2f2b853daee8ecaf6c7f25cf5b4e35bb20f7ce508e2cfd0e6d90cd5"
+      "contentSha256": "2851bcabed55e61a5dac3290e4592242b12cd7a032cdc67f19da9cfbb1e2ffcc"
     },
     {
       "id": "api:text-generation/context-compression",
@@ -609,9 +609,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/responses.md",
-        "sha256": "d2cd5d55de558d835ec4a386cee7d6b067379ea75b2dc4279e46ebea61a2e140"
+        "sha256": "9bb22f99b10010328fd98266c1fd7f9ad85f791c0a667995fae00849ed2e6925"
       },
-      "contentSha256": "d2cd5d55de558d835ec4a386cee7d6b067379ea75b2dc4279e46ebea61a2e140"
+      "contentSha256": "9bb22f99b10010328fd98266c1fd7f9ad85f791c0a667995fae00849ed2e6925"
     },
     {
       "id": "api:text-generation/streaming",
