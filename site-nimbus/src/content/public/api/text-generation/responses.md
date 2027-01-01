@@ -86,7 +86,7 @@ console.log(response.output_text);
 | `parallel_tool_calls` | boolean | Whether to allow parallel tool execution |
 | `reasoning` | object | Reasoning configuration (see below) |
 | `text` | object | Text output configuration (see below) |
-| `store` | boolean | Whether to store the response for state management |
+| `store` | boolean | Whether to store the response for state management. With `false`, we do not store the prompt or response content of the request. The model, the time and the usage are still recorded |
 | `previous_response_id` | string | ID of previous response for multi-turn conversations |
 | `truncation` | string | Context overflow handling (e.g., `"auto"`) |
 | `metadata` | object | Request metadata (up to 16 key-value pairs) |
