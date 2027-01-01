@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "c32090c010241d214c9dec7ec52eafafcc88dcab",
-  "buildId": "c32090c010241d214c9dec7ec52eafafcc88dcab.d2094c99f849",
+  "sourceSha": "0ed4bfd2c6ef89d296bdd4f5f95f0a2e8de1322c",
+  "buildId": "0ed4bfd2c6ef89d296bdd4f5f95f0a2e8de1322c.d2094c99f849",
   "documents": [
     {
       "id": "page:index",
@@ -555,9 +555,9 @@
       },
       "markdown": {
         "path": "/api/text-generation/context-compression.md",
-        "sha256": "71421b71af90da73d26c582617b9f460c3d336011639b021d966e2a7813e5efc"
+        "sha256": "df9a4b7b3feda927c7e3707b6f76442ed398f82e21bd0e060c0b5926a17e79c9"
       },
-      "contentSha256": "71421b71af90da73d26c582617b9f460c3d336011639b021d966e2a7813e5efc"
+      "contentSha256": "df9a4b7b3feda927c7e3707b6f76442ed398f82e21bd0e060c0b5926a17e79c9"
     },
     {
       "id": "api:text-generation/messages",
