@@ -63,6 +63,8 @@ Cost = (Input Tokens × Input Rate) + (Output Tokens × Output Rate)
 
 Input tokens read from or written to a prompt cache are charged at the model's cache prices instead of the input rate. The prices are **Cache Read**, **Cache Write (5m)** and **Cache Write (1h)** on the [model's page](https://apertis.ai/models), and they are the same on every route that serves the model.
 
+When a Claude model shortens a long conversation on the server (compaction), the answer reports the tokens of the summary in `usage.iterations`, in the entries with `type: "compaction"`, and not in the top-level counts. Those tokens are charged at the same rates.
+
 ### Model Pricing
 
 For current model rates and pricing, visit the [Subscribe page](https://apertis.ai/subscribe).
