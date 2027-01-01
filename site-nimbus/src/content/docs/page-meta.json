@@ -145,8 +145,8 @@
     "readingMinutes": 3
   },
   "api:text-generation/context-compression": {
-    "updated": "2026-12-30T08:22:42Z",
-    "sourceSha256": "5bbef2014600aed60a341f61eb91d92c9855c89338e7594e62fcf8dfa93abf73",
+    "updated": "2027-01-01T18:06:50Z",
+    "sourceSha256": "64fe82bf759b63e10a6a21b070fe9815e066cef2b4e17203aad0717370cda66e",
     "readingMinutes": 7
   },
   "api:text-generation/messages": {
