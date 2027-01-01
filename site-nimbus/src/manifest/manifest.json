@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "9051adcfa5bc276e59719be951c30ec0c4120072",
-  "buildId": "9051adcfa5bc276e59719be951c30ec0c4120072.d2094c99f849",
+  "sourceSha": "4d3983c47dbc3f2070ba0da1a626377c366523ac",
+  "buildId": "4d3983c47dbc3f2070ba0da1a626377c366523ac.d2094c99f849",
   "documents": [
     {
       "id": "page:index",
@@ -951,9 +951,9 @@
       },
       "markdown": {
         "path": "/billing/balance-alerts-and-webhooks.md",
-        "sha256": "cb264fc7a463a613a0ae3c9ad9b1aa0b5b1f39c9bd688855dd083baa7654cbb3"
+        "sha256": "bb9a68c22d66d0b766834aae593c602bca00474aede76e2d03564ee6b4d755b5"
       },
-      "contentSha256": "cb264fc7a463a613a0ae3c9ad9b1aa0b5b1f39c9bd688855dd083baa7654cbb3"
+      "contentSha256": "bb9a68c22d66d0b766834aae593c602bca00474aede76e2d03564ee6b4d755b5"
     },
     {
       "id": "default:billing/payment-methods",
@@ -987,9 +987,9 @@
       },
       "markdown": {
         "path": "/billing/quota-management.md",
-        "sha256": "b2141fc565854f76040905f7fe514b0a80dd62bde77ee22d0fbe4c389ef83677"
+        "sha256": "da055f8e31697d555e70b6e76e1d2624f971db2e8c72fe066fd94580ec5cff32"
       },
-      "contentSha256": "b2141fc565854f76040905f7fe514b0a80dd62bde77ee22d0fbe4c389ef83677"
+      "contentSha256": "da055f8e31697d555e70b6e76e1d2624f971db2e8c72fe066fd94580ec5cff32"
     },
     {
       "id": "default:billing/rate-limits",

@@ -265,8 +265,8 @@
     "readingMinutes": 7
   },
   "default:billing/quota-management": {
-    "updated": "2026-12-30T08:22:42Z",
-    "sourceSha256": "e3e8e9c3c7cf78346f7bcd3f4ab2170f2d5caf3fcf3abc4d00e3736bc46d7dcd",
+    "updated": "2027-01-01T01:23:46Z",
+    "sourceSha256": "bb5eb7a157f2fc00c411a871590ac1875fc0a077ad4f8b92e4ac777233f11c0f",
     "readingMinutes": 10
   },
   "default:billing/rate-limits": {
