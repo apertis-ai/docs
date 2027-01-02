@@ -14,6 +14,12 @@ export const BLOG_TITLE_SUFFIX = ' | Apertis';
 /** The `<title>` suffix of the page served at `servedPath`; what follows ` | ` is also its og:site_name. */
 export const titleSuffix = (servedPath: string): string => (servedPath.startsWith('/blog/') ? BLOG_TITLE_SUFFIX : TITLE_SUFFIX);
 
+/** Pages whose `<title>` and og:title are written as one whole string instead of title plus suffix. */
+const WHOLE_TITLES: Readonly<Record<string, string>> = {
+  '/installation/claude-code/': 'Use Claude Code with Apertis: Setup and Open-Weight Models | Apertis Docs',
+};
+export const documentTitle = (servedPath: string, title: string): string => WHOLE_TITLES[servedPath] ?? title + titleSuffix(servedPath);
+
 /** Ask Docs page context: `title` is the manifest title (the `<title>` without TITLE_SUFFIX), `href` from the current location. */
 export interface PageContext {
   title: string;

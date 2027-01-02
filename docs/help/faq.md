@@ -257,7 +257,7 @@ Yes, just change the base URL and API key. No other code changes needed.
 
 ### Are model responses the same as direct providers?
 
-Yes, Apertis routes requests to the actual providers. Responses are identical to what you'd get directly.
+We can't confirm that every response matches what the model maker's API returns, because our published report does not compare the two. For open models, the `X-Apertis-Served-Model` and `X-Apertis-Source` response headers show which model and source answered. See the [verification report](https://apertis.ai/verification) for the dated results, and test your application with its required tools before moving it to Apertis.
 
 ### What is fallback models?
 
