@@ -245,8 +245,8 @@
     "readingMinutes": 13
   },
   "default:authentication/organizations": {
-    "updated": "2026-12-25T15:16:54Z",
-    "sourceSha256": "35ffcfe0bb8cfd4094d9222fdc01ed15b74742d7820f4c974e5a9fcb2fef5e7c",
+    "updated": "2027-01-02T12:08:23Z",
+    "sourceSha256": "ecc7513fb6318097353a8eec51183421b0e8a1ab4968bc48de97dd5cd9f64dcf",
     "readingMinutes": 9
   },
   "default:billing/payg": {

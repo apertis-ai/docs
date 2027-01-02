@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "337061530be2b968fb5d7dc42e24d84b21bdb3a7",
-  "buildId": "337061530be2b968fb5d7dc42e24d84b21bdb3a7.a88b072c3108",
+  "sourceSha": "e711de5b684ed77d5c919738b17f3cb3de62970f",
+  "buildId": "e711de5b684ed77d5c919738b17f3cb3de62970f.a88b072c3108",
   "documents": [
     {
       "id": "page:index",
@@ -915,9 +915,9 @@
       },
       "markdown": {
         "path": "/authentication/organizations.md",
-        "sha256": "35ffcfe0bb8cfd4094d9222fdc01ed15b74742d7820f4c974e5a9fcb2fef5e7c"
+        "sha256": "ecc7513fb6318097353a8eec51183421b0e8a1ab4968bc48de97dd5cd9f64dcf"
       },
-      "contentSha256": "35ffcfe0bb8cfd4094d9222fdc01ed15b74742d7820f4c974e5a9fcb2fef5e7c"
+      "contentSha256": "ecc7513fb6318097353a8eec51183421b0e8a1ab4968bc48de97dd5cd9f64dcf"
     },
     {
       "id": "default:billing/payg",
