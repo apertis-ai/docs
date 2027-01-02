@@ -250,8 +250,8 @@
     "readingMinutes": 9
   },
   "default:billing/payg": {
-    "updated": "2026-12-30T08:22:42Z",
-    "sourceSha256": "7e30bc681e1829f37286727416d2b915f16282b38ec105cc0169e6b46f84193d",
+    "updated": "2027-01-02T07:17:54Z",
+    "sourceSha256": "751bc8314695199e6c893b6fb8e6d0b6b81421e752ead07f1c1ca55506b34ac9",
     "readingMinutes": 9
   },
   "default:billing/balance-alerts-and-webhooks": {

@@ -371,7 +371,7 @@ Yes, invoices are available in the Billing section for all top-ups.
 
 ### Is there a minimum amount of credits required?
 
-No minimum is required, but we recommend maintaining at least $5 for uninterrupted service.
+A card top-up is at least $15. You do not have to keep a minimum amount of credits in your account, but we recommend maintaining at least $5 for uninterrupted service.
 
 ## Related Topics
 
