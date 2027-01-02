@@ -27,6 +27,17 @@ Owners can:
 
 Readers can view organization resources but cannot manage billing, members, groups, roles, projects, or keys unless an owner assigns additional custom permissions.
 
+### Monthly member limit
+
+In a team organization, owners and members with billing management permission can cap what one member spends of the organization's credits each month. Open the **Members** tab, then the member's row menu: **Set monthly limit**, **Edit monthly limit** or **Remove monthly limit**. The amount is in US dollars.
+
+- Only that member's own organization API keys count. Service account keys do not.
+- Only spend made while a limit is set counts. A limit removed and set again in the same month keeps the amount already counted.
+- The count resets on the 1st of each month at 00:00 UTC.
+- A request that would go over the limit is refused with `403` and the code `member_budget_exceeded`.
+
+Members without billing management permission see only their own limit and usage.
+
 ## Invitations
 
 Invitations are pending membership requests. An invitation becomes a member only after the recipient accepts it.
