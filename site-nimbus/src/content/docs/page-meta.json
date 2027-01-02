@@ -320,8 +320,8 @@
     "readingMinutes": 9
   },
   "default:help/faq": {
-    "updated": "2026-12-30T08:22:42Z",
-    "sourceSha256": "c6e1fc6696faccd7b1060db373181329a6127ae00c753792390f1747f37cbd5f",
+    "updated": "2027-01-01T19:36:35Z",
+    "sourceSha256": "744aa32b48829b3b862969ecdfc3766325406487bb439ea4dae9e48d1f017f48",
     "readingMinutes": 9
   },
   "default:help/ideas": {
@@ -360,8 +360,8 @@
     "readingMinutes": 2
   },
   "default:installation/claude-code": {
-    "updated": "2026-12-30T08:22:42Z",
-    "sourceSha256": "46c06d757e12c94e56261c440d304a51a1af3574b2b9eef5b6ed3ca42559ef44",
+    "updated": "2027-01-01T19:36:35Z",
+    "sourceSha256": "6e0954180b97c7cef9dfff5df0a4bfbf1da6f99e2aa86d6b2a74307fb183da93",
     "readingMinutes": 6
   },
   "default:installation/cline": {

@@ -1,8 +1,12 @@
 # Claude Code
 
-Connect Claude Code to Apertis: install it, set the configuration variables, pick model IDs and verify the connection.
+Connect Claude Code to Apertis with ANTHROPIC_BASE_URL, then pick a Claude or open-weight model ID. Setup steps, model IDs and checks.
 
 Claude Code is an agentic terminal tool that understands codebases and accelerates development by automating routine tasks, analyzing complex code, and managing git workflows through natural language commands.
+
+**Can I use non-Anthropic models in Claude Code?**
+
+Yes. Claude Code can use open-weight models and other models through Apertis by sending requests in the Anthropic Messages format. Set ANTHROPIC_BASE_URL to https://api.apertis.ai, set ANTHROPIC_AUTH_TOKEN to your Apertis API key, and choose a current model from the [Apertis model catalog](https://apertis.ai/models). See [Open models](https://docs.apertis.ai/installation/claude-code/#open-models) for the configuration and limitations. To review subscription options, see [Apertis Coding Plans](https://apertis.ai/subscribe).
 
 ## Prerequisites
 

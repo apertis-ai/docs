@@ -9,7 +9,7 @@ import type { ManifestDocument } from '../contracts/manifest.ts';
 import { MANIFEST_SITE } from '../contracts/manifest.ts';
 import { bylineParts } from '../contracts/articles.ts';
 import defaultCard from '../assets/brand/docs-card.png';
-import { PAGE_META, blogLd, bylineAuthor, safeJsonLd, servedUrl, titleSuffix, type SeoProps } from '../contracts/page.ts';
+import { PAGE_META, blogLd, bylineAuthor, safeJsonLd, servedUrl, documentTitle, titleSuffix, type SeoProps } from '../contracts/page.ts';
 
 interface Props extends SeoProps {
   doc: ManifestDocument;
@@ -18,7 +18,7 @@ interface Props extends SeoProps {
 const { doc, buildId, description = null, updated, article = false, trail = [], post, blog } = Astro.props;
 const url = doc.canonicalUrl ? servedUrl(doc.canonicalUrl) : null;
 const suffix = titleSuffix(doc.servedPath);
-const fullTitle = doc.title + suffix;
+const fullTitle = documentTitle(doc.servedPath, doc.title);
 const desc = description?.replace(/\s+/g, ' ').trim() || null;
 // A native article is shared as a post: its own title without the site suffix, a large card, a byline.
 const socialTitle = post ? doc.title : fullTitle;

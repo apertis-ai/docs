@@ -1,8 +1,8 @@
 {
   "manifestVersion": 1,
   "site": "https://docs.apertis.ai",
-  "sourceSha": "0ed4bfd2c6ef89d296bdd4f5f95f0a2e8de1322c",
-  "buildId": "0ed4bfd2c6ef89d296bdd4f5f95f0a2e8de1322c.3c7918830a4c",
+  "sourceSha": "bd33d61d5124abbdbf4a3b6186301e4e2dbc2a43",
+  "buildId": "bd33d61d5124abbdbf4a3b6186301e4e2dbc2a43.8d942bb9a33c",
   "documents": [
     {
       "id": "page:index",
@@ -1185,9 +1185,9 @@
       },
       "markdown": {
         "path": "/help/faq.md",
-        "sha256": "2fbfddcd5e464697947010b1e91d005b6ea4d8bea02d6159de9854de05603151"
+        "sha256": "c8cc1cc7dfb9bdf32a850a56ed40f42d821b5bec09f0d724e35addd2b607a811"
       },
-      "contentSha256": "2fbfddcd5e464697947010b1e91d005b6ea4d8bea02d6159de9854de05603151"
+      "contentSha256": "c8cc1cc7dfb9bdf32a850a56ed40f42d821b5bec09f0d724e35addd2b607a811"
     },
     {
       "id": "default:help/ideas",
@@ -1329,9 +1329,9 @@
       },
       "markdown": {
         "path": "/installation/claude-code.md",
-        "sha256": "426058235e60dc9d31dd592fa5509da00b71358e4fa63492d851d1e9884bf9c4"
+        "sha256": "c0c2624403440126b7eb5de1a19af9ac350a42f0bbc9fdd466730c5e9f9f6fde"
       },
-      "contentSha256": "426058235e60dc9d31dd592fa5509da00b71358e4fa63492d851d1e9884bf9c4"
+      "contentSha256": "c0c2624403440126b7eb5de1a19af9ac350a42f0bbc9fdd466730c5e9f9f6fde"
     },
     {
       "id": "default:installation/cline",
