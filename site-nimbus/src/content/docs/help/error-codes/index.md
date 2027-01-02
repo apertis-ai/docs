@@ -436,8 +436,10 @@ When a model rejects a parameter or a value in your request, the 400 response ca
 | `invalid_value` | Replace the value with one the message lists as valid. |
 | `unsupported_parameter` | Remove the parameter the message names, for example `max_tokens`, or use the one the message suggests. |
 | `unknown_parameter` | Remove the field the message names, for example `messages[0].content[0].cache_control`. |
+| `invalid_type` | Send the field that `param` names with the type the message gives, for example a number for `temperature`. |
 | `integer_below_min_value`, `integer_above_max_value` | Use a number inside the bound the message gives, for example at least 16 for `max_output_tokens`. |
 | `invalid_json_schema` | Correct the schema where the message points, for example add `"additionalProperties": false` to an object in a strict schema. |
+| `invalid_function_parameters` | Correct the `parameters` schema of the tool that the message names. |
 
 On `/v1/chat/completions`, `/v1/completions` and `/v1/responses`, `param` names the parameter the model refused. It is `null` when the error names none.
 
